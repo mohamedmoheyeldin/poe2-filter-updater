@@ -1,5 +1,9 @@
 # Your Steps, In Order (Mohamed)
 
+> **Secrets:** every secret (app update signing, Cloudflare, GGG), where it lives and the exact
+> command to set it is in [SECRETS.md](SECRETS.md). Pending right now: the two app-signing secrets
+> (needed before releasing v0.2.0).
+
 Claude Code does the coding. These are the things only you can do.
 
 ## Now
