@@ -208,3 +208,13 @@
 - "Undo all changes" now also clears mod lists and font size changes.
 - Presets use the shared class/weapon list.
 - Changelog "What moved": new `GET /api/editor/moved?level&style` compares the newest stored NeverSink release of that filter with the one before (from R2, result cached next to the file, so it goes away with release pruning). The editor lists the moves per item group and marks items the player placed themselves. Test: `cloud/test/moved.test.ts`.
+
+## 2026-12-07 — admin panel
+- `/admin` (React) and `/api/admin/*`: only testers named in the `ADMIN_TESTERS` var (set to `eldin` in wrangler.jsonc), with their tester pass; changes must come from this site (Origin check).
+- `/beta` now works with the gate off too (`/beta?next=/admin` sends you back to the admin page).
+- Sources: list, pause/resume (a paused NeverSink source skips the release check), "Check now", import history, add/delete URL sources (https only, 5 MB cap, must look like a filter, polite user-agent, own interval 1-24 h, run from the 30-minute cron, a few per run). Stored in R2 under `sources/{id}/`.
+- NeverSink releases are logged in `source_imports` when they become current; history older than 90 days is pruned daily.
+- Reports queue: dismiss, or take the filter down (closes every open report on it).
+- Numbers: community filters, needing attention, versions, downloads today, ratings, open reports, accounts.
+- Tests: `cloud/test/admin.test.ts` (158 pass).
+- Not built yet: using URL sources as editor bases (they are stored and tracked only).

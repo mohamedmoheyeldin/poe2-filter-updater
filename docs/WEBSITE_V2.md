@@ -121,7 +121,10 @@ Status: ✅ done · 🟡 partial · ⬜ to do · ❓ needs a decision from the o
 
 | Feature | Status |
 |---|---|
-| Changelog tab: NeverSink release notes, plus which items moved tiers in the new release | 🟡 (notes + your changes; "items that moved" ⬜) |
+| Changelog tab: NeverSink release notes, plus which items moved tiers in the new release | ✅ ("What moved" compares the two newest stored releases) |
+| Version history: restorable copies saved on download, save to file, publish, or by hand | ✅ (in this browser, 30 per filter) |
+| First visit: three questions (stage, class, look), then the Preview | ✅ |
+| Admin panel (`/admin`): sources (pause, check now, history, add a URL source), reports queue, numbers | ✅ (testers named in `ADMIN_TESTERS`) |
 | Settings: game folder, label size, reset, account | ✅ |
 | Keyboard: Ctrl+S save/sync · Ctrl+Z/Y undo/redo · P/F/T/C/O/V tab keys · Ctrl+V paste item | ✅ |
 | Undo/redo, "My changes" review list | ✅ (FilterBlade has "Review changes"; poe2filter doesn't) |
