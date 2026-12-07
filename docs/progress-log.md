@@ -45,9 +45,9 @@
 | # | Task | Status |
 |---|---|---|
 | 0 | Progress log, research notes, spec in repo | done |
-| 1 | Shared manifest schema, fixed lists, slugs; normalizer + fingerprints + diff summary | in progress |
-| 2 | Unit tests for the filter engine with fixtures | to do |
-| 3 | Save and publish pipeline (validation, duplicates, R2 layout, changes feed) | to do |
+| 1 | Shared manifest schema, fixed lists, slugs; normalizer + fingerprints + diff summary | done (`cloud/src/shared`, `cloud/src/filter/fingerprint.ts`, `summary.ts`) |
+| 2 | Unit tests for the filter engine with fixtures | done (`test/filter-engine.test.ts`, `test/manifest.test.ts`: 29 tests) |
+| 3 | Save and publish pipeline (validation, duplicates, R2 layout, changes feed) | in progress |
 | 4 | Community: filter pages, browse/search, downloads, ratings, reports, charts | to do |
 | 5 | Admin panel: sources, import history, pause/re-run | to do |
 | 6 | Previews: sounds, more backgrounds, compare mode, item search; shared component | to do |
@@ -61,3 +61,8 @@
 - **2026-12-07:** Merged `origin/main` (Dependabot updates) into `website-v2`. Wrote this log, put
   the spec in `docs/`, and wrote the competitor notes from the screenshots and public page text.
   Browser automation was blocked, so it's logged as a blocker.
+- **2026-12-07:** Task 1: shared lists (classes, ascendancies, purposes, strictness), the manifest
+  schema with field checks and generated slugs, the normalizer and fingerprints (comments, spacing
+  and line order inside a rule don't count; rule order does), and plain-language diff summaries
+  (from a recipe or from two texts). Task 2: 29 unit tests on a NeverSink-format fixture plus broken
+  examples. Run them with `cd cloud && npx vitest run`.
