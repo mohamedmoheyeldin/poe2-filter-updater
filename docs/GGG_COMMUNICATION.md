@@ -31,7 +31,7 @@ What that means for you:
 - [ ] **Contact email** (also used in the User-Agent)
 - [ ] **Client type:** confidential
 - [ ] **Grant types:** authorization_code (with PKCE) and refresh_token
-- [ ] **Redirect URIs:** `https://poe2filters.com/oauth/callback` and `https://staging.poe2filters.com/oauth/callback`
+- [ ] **Redirect URIs:** `https://poe2filters.com/oauth/callback`
 - [ ] **Scopes:** `account:profile`, `account:item_filter`
 - [ ] Your safeguards list (in the email below)
 - [ ] **Reviewer tester code:** the site is a private beta, so GGG needs a code to see past the
@@ -49,11 +49,13 @@ What that means for you:
 >
 > - Website: https://poe2filters.com (privacy: https://poe2filters.com/privacy)
 > - The site is in a private beta while I wait for approval. Reviewer access code: `<REVIEWER CODE>`
->   (enter it on the "Private beta" page, or in the desktop app's Cloud Sync panel).
+>   (enter it on the "Private beta" page, or in the desktop app's Cloud Sync panel). Until you approve
+>   the app, "Connect Path of Exile" uses a clearly labelled practice sign-in and a simulated API,
+>   so you can try the whole flow; nothing touches your servers.
 > - Source: <GitHub link>
 > - Client type: confidential (all API calls are made server-side; the desktop app never contacts your API and contains no credentials)
 > - Grants: authorization_code with PKCE, refresh_token
-> - Redirect URIs: https://poe2filters.com/oauth/callback, https://staging.poe2filters.com/oauth/callback
+> - Redirect URI: https://poe2filters.com/oauth/callback
 > - Scopes: account:profile, account:item_filter
 >
 > **How it uses the API**
@@ -77,8 +79,8 @@ What that means for you:
 
 ## 4. After approval
 
-1. Add `GGG_CLIENT_ID` to `wrangler.jsonc` vars, and run `npx wrangler secret put GGG_CLIENT_SECRET` (prod + staging). **Never** put the secret anywhere else.
-2. Deploy staging, connect your own account, and run the real-account tests (spec §10): filter cap, size, name rules, 202 behavior, real rate-limit headers. Write the results in `docs/api-notes.md` and set `ACCOUNT_FILTER_CAP_DEFAULT`.
+1. Add `GGG_CLIENT_ID` to `wrangler.jsonc` vars, set `GGG_DEMO` to `"off"`, and run `npx wrangler secret put GGG_CLIENT_SECRET`. **Never** put the secret anywhere else.
+2. Push (deploys poe2filters.com; the tester gate stays on), connect your own account, and run the real-account tests (spec §10): filter cap, size, name rules, 202 behavior, real rate-limit headers. Write the results in `docs/api-notes.md` and set `ACCOUNT_FILTER_CAP_DEFAULT`.
 3. Start with `max_concurrency: 1`. Raise throughput only after you see real headers, or after GGG gives you higher limits.
 4. Launch small (friends, a subreddit post), then watch 429s, the DLQ and errors for a week before announcing widely.
 5. **Scaling:** before you pass a few thousand users, email GGG with real numbers (users, calls per release, peak rate) and ask for a limit increase. Never try to get around limits with multiple clients. That breaks the one-product rule.
