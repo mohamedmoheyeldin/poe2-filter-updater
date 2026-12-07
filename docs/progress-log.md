@@ -57,7 +57,7 @@
 | 5b | Design system: PoE2 theme tokens, Untitled UI free (React + Tailwind v4 + React Aria), `/design-system` page | done: open http://localhost:8788/design-system (component tests: next) |
 | 6 | Previews: sounds, more backgrounds, compare mode, item search; shared component | to do |
 | 7 | Builder: simple mode, raw view, version history, onboarding (3 questions) | to do |
-| 8 | Wording: account sync "Coming soon", About page | About done (`/about`, public); home page wording next |
+| 8 | Wording: account sync "Coming soon", About page | done: new home page `/` (React) and `/about` |
 | 9 | Local app: community filters, changes feed, local edit detection | to do |
 | 10 | Dispatch-only workflows (website tests, preview deploy) | to do |
 
@@ -137,3 +137,30 @@
 - **Dev seeding:** `cloud/scripts/dev-seed.mjs` signs in practice accounts and publishes 3 sample
   filters through the real publish API (localhost only). It also showed the pipeline refusing a
   sample that only changed a tier missing at that strictness ("same as NeverSink's").
+- **2026-12-07:** The owner's new logo (from `Downloads\poe2filters.png`) is now used everywhere:
+  - **Preparing the image:** the picture had a checkerboard painted in instead of real transparency.
+    It was cut out with a one-off script (flood fill of the grey/white squares from the edges; not in
+    the repo).
+  - **Two versions:** the full logo for headers and installers; the shield emblem alone for favicons
+    and app icons, where text can't be read.
+  - **Website:** `favicon.ico` (16-64), `favicon-32.png`, `apple-touch-icon.png`, `img/logo.png`,
+    `img/logo-emblem.png`, `img/icon-512.png`. Every page has the favicon and header mark. The old
+    crest SVG is removed.
+  - **Desktop app:** icons regenerated with `tauri icon` (only the desktop sizes kept), the header
+    image is `ui/logo.png`, and the bundle description now says PoE2 Filters.
+  - **Installers:** the NSIS installer gets the emblem icon, a sidebar with the full logo and a header
+    with the emblem; the MSI gets a banner and dialog image (`src-tauri/windows/*.bmp`). All keys
+    were checked against Tauri's config schema.
+  - **Pillow** (Python imaging) was installed for the user only, to make the images; it isn't a
+    project dependency.
+- **2026-12-07:** New home page at `/` (React), replacing the old static one (the owner asked to
+  stop showing the old site):
+  - **Sections:** hero with two actions, a live loot preview, features, top filters, desktop app
+    downloads, and the "Account sync is coming" note. No big logo in the middle (owner's request).
+  - **Fallbacks:** if the React build is missing (tests, CI), the Worker serves the old static page.
+    The app shell has a `<noscript>` block with the notice, NeverSink credit, downloads and the
+    tester form.
+- **2026-12-07:** The old editor talks to the new community API:
+  - Gallery lists `/api/filters`; Use, Follow and the update check work.
+  - `/editor#fork=<id>` opens a copy of a community filter ("Fork and customize").
+  - "Publish" goes to `/publish`, which is still to do (next).
