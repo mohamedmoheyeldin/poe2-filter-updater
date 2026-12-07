@@ -8,7 +8,7 @@ script filter, Pecham's filter, and the Maxroll, Mobalytics, boostmatch and exit
 |---|---|---|---|
 | 1 | Search and share cards: robots, sitemap, per-page titles, Open Graph, JSON-LD | everyone with traffic | done (`cloud/src/seo.ts`) |
 | 2 | Install guide + "which strictness?" | Mobalytics, Maxroll | done (`/guide`, `cloud/src/shared/guide.ts`) |
-| 3 | Visible prices, history, tier changes | poe2filter.com | done (`/prices`, `/api/prices/history`) |
+| 3 | Visible prices, history, tier changes | poe2filter.com | done inside filters: league, source and update time on filter and publish pages and in the editor (Eldin removed the separate /prices page) |
 | 4 | Console via account sync | FilterBlade, poe2filter.com | blocked on GGG (FUTURE-GGG.md) |
 | 5 | Custom price cutoffs, economy per filter (league, HC, SSF) | poe2filter.com | templates thread |
 | 6 | Price and trend on the preview hover card | poe2filter.com | preview thread |
