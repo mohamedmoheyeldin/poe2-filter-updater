@@ -34,6 +34,9 @@ What that means for you:
 - [ ] **Redirect URIs:** `https://poe2filters.com/oauth/callback` and `https://staging.poe2filters.com/oauth/callback`
 - [ ] **Scopes:** `account:profile`, `account:item_filter`
 - [ ] Your safeguards list (in the email below)
+- [ ] **Reviewer tester code:** the site is a private beta, so GGG needs a code to see past the
+      "Private beta" page. Make one just for them (in `cloud/`): `npm run tester-code -- ggg-review`.
+      Put it in the email (below). Remove it after approval: `npm run tester-code -- --remove ggg-review`.
 - [ ] Rough expected user numbers, and how many API calls per user per release (≈ 1 list + 1 update per selected filter)
 
 ## 3. Email / application text
@@ -45,6 +48,8 @@ What that means for you:
 > I'm Mohamed (PoE account: <account name>). I'd like to register a confidential OAuth client for <AppName>, a free website and companion desktop app that keeps NeverSink's PoE2 item filters up to date on players' accounts, including for console players.
 >
 > - Website: https://poe2filters.com (privacy: https://poe2filters.com/privacy)
+> - The site is in a private beta while I wait for approval. Reviewer access code: `<REVIEWER CODE>`
+>   (enter it on the "Private beta" page, or in the desktop app's Cloud Sync panel).
 > - Source: <GitHub link>
 > - Client type: confidential (all API calls are made server-side; the desktop app never contacts your API and contains no credentials)
 > - Grants: authorization_code with PKCE, refresh_token
