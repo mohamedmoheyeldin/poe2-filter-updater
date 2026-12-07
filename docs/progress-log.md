@@ -5,8 +5,12 @@
 - **Working branch:** `website-v2`, pushed to GitHub after each task. Never merged into `main`,
   nothing deployed. Pushing this branch triggers no GitHub Actions (they run on `main`, tags and pull
   requests only).
-- **Try it locally:** `cd cloud && npx wrangler dev --port 8788 --var BETA_GATE:off`, then open
-  http://localhost:8788/editor (filter editor) and http://localhost:8788/ (site).
+- **Try it locally:**
+  - `cd cloud && npm run dev:local` starts the site on http://localhost:8788.
+  - `cd web && npx vite build --watch` rebuilds the React pages as they change.
+  - `cd cloud && npm run dev:seed` adds sample community filters.
+  - Pages: `/filters`, `/f/<id>`, `/charts`, `/about`, `/design-system` (React), `/editor` (older editor).
+  - `.dev.vars` needs `PUBLIC_ORIGIN=http://localhost:8788`.
 - **Spec:** [docs/POE2 Filters Product Spec.md](<POE2 Filters Product Spec.md>) (the owner's spec, 2026-12-07). Feature
   inventory against competitors: [docs/WEBSITE_V2.md](WEBSITE_V2.md).
 - **Blockers for the owner:** [docs/competitor-research/blockers.md](competitor-research/blockers.md)
@@ -48,12 +52,12 @@
 | 1 | Shared manifest schema, fixed lists, slugs; normalizer + fingerprints + diff summary | done (`cloud/src/shared`, `cloud/src/filter/fingerprint.ts`, `summary.ts`) |
 | 2 | Unit tests for the filter engine with fixtures | done (`test/filter-engine.test.ts`, `test/manifest.test.ts`: 29 tests) |
 | 3 | Save and publish pipeline (validation, duplicates, R2 layout, changes feed) | done (API: `/api/publish`, `/api/filters`, `/download/filter/<id>`, ratings, reports, charts, `/api/changes`; 7 integration tests) |
-| 4 | Community: filter pages, browse/search, downloads, ratings, reports, charts | API done; pages to do (React, after the design system) |
+| 4 | Community: filter pages, browse/search, downloads, ratings, reports, charts | done: `/filters`, `/f/<id>`, `/charts` (React, stacked full width) |
 | 5 | Admin panel: sources, import history, pause/re-run | to do |
 | 5b | Design system: PoE2 theme tokens, Untitled UI free (React + Tailwind v4 + React Aria), `/design-system` page | done: open http://localhost:8788/design-system (component tests: next) |
 | 6 | Previews: sounds, more backgrounds, compare mode, item search; shared component | to do |
 | 7 | Builder: simple mode, raw view, version history, onboarding (3 questions) | to do |
-| 8 | Wording: account sync "Coming soon", About page | to do |
+| 8 | Wording: account sync "Coming soon", About page | About done (`/about`, public); home page wording next |
 | 9 | Local app: community filters, changes feed, local edit detection | to do |
 | 10 | Dispatch-only workflows (website tests, preview deploy) | to do |
 
@@ -116,3 +120,20 @@
     Untitled components we may not use; pruning is a later clean-up.
   - **Local:** http://localhost:8788 runs `wrangler dev`, plus `vite build --watch` in `web/`, so
     React changes appear there on refresh.
+- **2026-12-07:** Community pages in React (`web/src/pages/`), all stacked full width (owner's rule):
+  - **`/filters`:** search; class, ascendancy, purpose, strictness and sort; filters or skins;
+    paging; loading skeletons, empty and error states.
+  - **`/f/<id>`:** live preview with the shared matcher (sample drops at a chosen area level, 6
+    backgrounds, click for sound), what it changes, version history, rating (sign-in), report,
+    download, "Fork and customize".
+  - **`/charts`:** top 10, trending, per class and purpose.
+  - **`/about`:** public, with the spec's "Account sync is coming" note.
+- **Local dev fixes:**
+  - `wrangler dev` rewrote requests to look like they came from the production domain (custom-domain
+    routes), so every browser write on localhost failed its origin check. Fixed with
+    `--local-upstream localhost:8788` (`npm run dev:local`).
+  - The dev build now watches all of `src/`.
+  - Vite keeps its output folder while watching, so wrangler keeps serving new files.
+- **Dev seeding:** `cloud/scripts/dev-seed.mjs` signs in practice accounts and publishes 3 sample
+  filters through the real publish API (localhost only). It also showed the pipeline refusing a
+  sample that only changed a tier missing at that strictness ("same as NeverSink's").
