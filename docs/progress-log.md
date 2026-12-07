@@ -1,0 +1,63 @@
+# Progress log (branch `website-v2`)
+
+## Summary (read this first)
+
+- **Working branch:** `website-v2`, pushed to GitHub after each task. Never merged into `main`,
+  nothing deployed. Pushing this branch triggers no GitHub Actions (they run on `main`, tags and pull
+  requests only).
+- **Try it locally:** `cd cloud && npx wrangler dev --port 8788 --var BETA_GATE:off`, then open
+  http://localhost:8788/editor (filter editor) and http://localhost:8788/ (site).
+- **Spec:** [docs/product-spec.md](product-spec.md) (the owner's spec, 2026-12-07). Feature
+  inventory against competitors: [docs/WEBSITE_V2.md](WEBSITE_V2.md).
+- **Blockers for the owner:** [docs/competitor-research/blockers.md](competitor-research/blockers.md)
+  (browser research needs your OK; REA install; sign-in providers for ratings).
+
+## Audit of what existed at the start (2026-12-07)
+
+| Area | State | Gap against the spec |
+|---|---|---|
+| Desktop app (Tauri) | Installs and auto-updates NeverSink filters; daily app-update check | No community filters, changes feed or local-edit upload yet (Phase 7) |
+| Website (Worker) | Home, dashboard, tester-gated cloud sync in demo mode, downloads | No community, no filter pages, no admin panel |
+| Filter engine `cloud/src/filter` | Parser (lossless), recipe (edits as a layer on a base), validator, item matcher, .filter import | Needs unit tests, a normalizer and fingerprints, a diff summary, a manifest schema |
+| Editor `/editor` (this branch) | poe2filter.com-style tabs, S–F tiers, cosmetic, preview, selector, gallery | No sounds, compare mode, simple mode, raw view or version history |
+| Source import | NeverSink from GitHub, in parts through the queue, every 30 min | Only one hard-coded source; no admin panel |
+
+## Decisions
+
+- **Shared package:** `cloud/src/filter` (engine) and `cloud/src/shared` (manifest schema, fixed
+  lists, slugs) are the one source of truth. The Worker and the website editor import them directly;
+  the desktop app gets the same code as a bundle (`ui/vendor/poe2f-shared.js`), built by
+  `cloud/scripts/build-editor.mjs`. Moving them into a separate npm workspace can come later; today
+  it would only add build steps.
+- **Untitled UI (owner's question):** not used. It's a React + Tailwind SaaS kit (paid for the full
+  version); our site is plain TypeScript with a Path of Exile look. We take its good habits instead
+  (spacing scale, focus states, designed empty, loading and error states) in our own small design
+  system.
+- **Existing GitHub workflows stay as they are** (they're required checks on `main`). New workflows
+  are added with `workflow_dispatch` only, as the spec asks.
+- **Sounds:** we can't ship the game's sound files. Previews play our own synthesized tones, one per
+  alert number, labelled "approximate".
+- **Sign-in for ratings:** Path of Exile sign-in (demo mode) is used until the owner registers
+  Discord or GitHub OAuth apps (blocker 4).
+
+## Tasks
+
+| # | Task | Status |
+|---|---|---|
+| 0 | Progress log, research notes, spec in repo | done |
+| 1 | Shared manifest schema, fixed lists, slugs; normalizer + fingerprints + diff summary | in progress |
+| 2 | Unit tests for the filter engine with fixtures | to do |
+| 3 | Save and publish pipeline (validation, duplicates, R2 layout, changes feed) | to do |
+| 4 | Community: filter pages, browse/search, downloads, ratings, reports, charts | to do |
+| 5 | Admin panel: sources, import history, pause/re-run | to do |
+| 6 | Previews: sounds, more backgrounds, compare mode, item search; shared component | to do |
+| 7 | Builder: simple mode, raw view, version history, onboarding (3 questions) | to do |
+| 8 | Wording: account sync "Coming soon", About page | to do |
+| 9 | Local app: community filters, changes feed, local edit detection | to do |
+| 10 | Dispatch-only workflows (website tests, preview deploy) | to do |
+
+## Log
+
+- **2026-12-07:** Merged `origin/main` (Dependabot updates) into `website-v2`. Wrote this log, put
+  the spec in `docs/`, and wrote the competitor notes from the screenshots and public page text.
+  Browser automation was blocked, so it's logged as a blocker.
