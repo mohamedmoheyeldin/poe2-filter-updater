@@ -9,7 +9,7 @@
 Phase 1, preview overhaul (plan section 7). The new scene is in. Next steps, in order:
 
 0. Owner wants the editor to have everything FilterBlade has and look better: work through ROADMAP "Editor: everything FilterBlade has" (open items).
-0. Follow [DESIGN-RULES.md](DESIGN-RULES.md) on every page. Editor tabs are done; next: the website's filters, charts, about, publish and publisher pages. Screenshot the editor with `/editor?tour=0#<tab>` (skips the first-visit questions); wait ~15 s between shots or the local rate limit answers 429.
+0. Follow [DESIGN-RULES.md](DESIGN-RULES.md) on every page. Editor tabs and the website's filters, filter, charts, about, publish and publisher pages are done, all on `cloud/public/tokens.css`. /filters also lists NeverSink's own filters and starter filters by poe2filters.com (`cloud/src/community/listed.ts`, migration 0011). Screenshot the editor with `/editor?tour=0#<tab>` (skips the first-visit questions); wait ~15 s between shots or the local rate limit answers 429.
 1. Mohamed reviews the preview at http://localhost:8788 (home page and editor › Preview) and sends an in-game screenshot for the side-by-side comparison (`docs/preview/`).
 2. Phone-width pass (scene height, label scale, minimap size at 375 px).
 3. Controls the plan asks for on the scene itself: strictness, style and phase switches (the editor has them in Presets; the home/filter pages don't yet).
