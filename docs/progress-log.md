@@ -184,3 +184,20 @@
   - **No game art:** grounds are drawn (`cloud/src/filter/ground.ts`, shared with the website).
     Players can use their own screenshot, and `cloud/public/img/grounds/` takes owner-approved
     images.
+- **2026-12-07:** Wording pass across the whole site (owner's request): PoE2 Filters speaks in the
+  owner's own voice ("I"), never "we".
+  - **Shared text** (`web/src/lib/copy.ts`): "Account sync is coming" (core features first, then work
+    with Grinding Gear Games on free account sync) and "One developer, no price tag" (why some things
+    take longer and why costs stay low: no player should ever pay). Used on the home and About pages.
+  - **Privacy policy rewritten:** first person, and it now covers published filters (public, with the
+    author's name), ratings, reports, hashed download counting (deleted after 8 days), and
+    browser-only drafts and screenshots.
+  - **Terms rewritten:** published filters, content rules, removal; account sync "coming later".
+  - **Contact:** first person.
+  - **Server messages fixed:** the "waiting for approval" sign-in text and the filter-limit message.
+- **Footer:** one clean footer on every page (React and static): links (About, Privacy, Terms,
+  Contact, GitHub), "Base filters by NeverSink. Built with open-source software. Credits", and the
+  required notice once.
+- **About:** a Credits section lists every public work used, with licences checked from the packages:
+  NeverSink MIT, Untitled UI MIT, React MIT, React Aria Apache-2.0, Tailwind MIT, Vite MIT,
+  Tauri MIT/Apache-2.0, fonts SIL OFL.
