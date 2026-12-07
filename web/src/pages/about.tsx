@@ -1,21 +1,16 @@
 /** /about: who runs this (one developer), free forever, open to contributors, not affiliated with GGG. Public. */
 import { Disclosure, LinkCards, PageHeader, Panel, Section, SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/base/buttons/button";
+import { CREDITS, PALETTE_CREDITS, type Credit } from "@shared/credits";
 import { SOLO_TEXT, SOLO_TITLE, SYNC_TEXT, SYNC_TITLE } from "@/lib/copy";
 
-const CREDITS = [
-  { name: "NeverSink's PoE2 filters", what: "NeverSink's own filters, listed here unchanged, and the item tiers (which items show, and how good they are) under the site's own filters", license: "MIT", href: "https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2" },
-  { name: "Grinding Gear Games", what: "the item art in hover cards and lists, shown with thanks. It loads straight from GGG's own image server (web.poecdn.com), is never copied or hosted here, and is for display on this website only: a .filter can't carry images, so nothing changes in the game", license: "item art © GGG", href: "https://www.pathofexile.com" },
-  { name: "poe.ninja", what: "the trade prices our filters sort currency, omens, essences, fragments, runes and soul cores by", license: "public API", href: "https://poe.ninja/poe2/economy" },
-  { name: "Untitled UI React", what: "interface components and icons", license: "MIT", href: "https://github.com/untitleduico/react" },
-  { name: "React", what: "website framework", license: "MIT", href: "https://react.dev" },
-  { name: "React Aria", what: "accessible interface building blocks", license: "Apache-2.0", href: "https://react-spectrum.adobe.com/react-aria/" },
-  { name: "Tailwind CSS", what: "styling", license: "MIT", href: "https://tailwindcss.com" },
-  { name: "Vite", what: "website build tool", license: "MIT", href: "https://vite.dev" },
-  { name: "Tauri", what: "the desktop app", license: "MIT or Apache-2.0", href: "https://tauri.app" },
-  { name: "Inter, Cinzel and Alegreya SC", what: "fonts", license: "SIL Open Font License", href: "https://fonts.google.com" },
-  { name: "Cloudflare", what: "hosting for the website and filters", license: "service", href: "https://www.cloudflare.com" },
-];
+/** A credit as a link card: "MIT license", "Public API" and so on. */
+const card = (c: Credit) => ({
+  href: c.href,
+  title: c.name,
+  text: c.what.charAt(0).toUpperCase() + c.what.slice(1) + ".",
+  tag: /licen[cs]e|©|scheme|service|API/i.test(c.license) ? c.license.charAt(0).toUpperCase() + c.license.slice(1) : `${c.license} license`,
+});
 
 const FAQ: [string, string][] = [
   ["Is it really free?", "Yes. Every filter and every feature, for every player. There are no ads, no paid tiers and no locked features, and I don't collect money from players."],
@@ -57,11 +52,16 @@ export default function About() {
         </div>
       </Section>
       <Section id="credits" last title="Credits" lead="PoE2 Filters stands on the work of others. Thank you to everyone behind these projects.">
-        <LinkCards items={CREDITS.map((c) => ({ href: c.href, title: c.name, text: c.what.charAt(0).toUpperCase() + c.what.slice(1) + ".", tag: c.license === "service" || c.license === "public API" ? c.license.charAt(0).toUpperCase() + c.license.slice(1) : /licen[cs]e|©/i.test(c.license) ? c.license.replace(/^item/, "Item") : `${c.license} license` }))} />
+        <LinkCards items={CREDITS.map(card)} />
+        <h3 className="text-center text-lg font-semibold text-primary">Color themes</h3>
+        <p className="mx-auto max-w-3xl text-center text-md text-tertiary">
+          Some of our looks take their colors from these open-source color themes. Each filter built with one of them also names it, with its license, in the file's credits.
+        </p>
+        <LinkCards items={PALETTE_CREDITS.map(card)} />
         <p className="mx-auto max-w-3xl text-center text-md text-tertiary">
           Path of Exile is a trademark of Grinding Gear Games. PoE2 Filters isn't affiliated with or endorsed by Grinding Gear Games.
           Item pictures are Grinding Gear Games' own art, shown with thanks for display on this website only and loaded from their image
-          server (the item lists come from poe.ninja). Everything else, including the labels, map icons, backgrounds and logo, is our own
+          server (the list of pictures comes from poe.ninja). Everything else, including the labels, map icons, backgrounds and logo, is our own
           drawing; we use no game logos or official fonts.
         </p>
       </Section>
