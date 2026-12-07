@@ -33,7 +33,10 @@ Plan: [MASTER-PLAN.md](MASTER-PLAN.md) (v3). Phase 0 done, Phase 1 (preview) in 
 - **Admin panel** (`/admin`): sources, import history, reports queue (dismiss, hide, take down), published filters (hide / show again), numbers (incl. publishers). Tester code + `ADMIN_TESTERS`. Signed-in view not yet checked by Mohamed.
 - **NeverSink release tracking:** 30-minute cron, release stored in parts through the queue, keeps 3 releases, "what moved" between the last two.
 - **Desktop app:** NeverSink downloads and installs, update checks.
-- **Tests:** 168 Worker tests (`cloud`, `npx vitest run`), 15 web tests (`web`, `npx vitest run`). Typechecks: `cloud: npm run typecheck`, `web: npx tsc -b`.
+- **Design rules:** [DESIGN-RULES.md](DESIGN-RULES.md). Home page is a story (`web/src/components/poe2/story.tsx`). Preview: pile and stacked layouts, proximity glow, strictness/style/stage switches on the home page.
+- **Cloudflare Access for admin:** `cloud/src/admin/access.ts`, off until `ACCESS_TEAM_DOMAIN` + `ACCESS_AUD` are set.
+- **Desktop app publisher key:** import, check, keychain (`src-tauri/src/cloud.rs`, `publisher_*` commands).
+- **Tests:** 170 Worker tests (`cloud`, `npx vitest run`), 15 web tests (`web`, `npx vitest run`). Typechecks: `cloud: npm run typecheck`, `web: npx tsc -b`.
 
 ## Parked (behind `FEATURE_POE_SYNC`, off)
 
@@ -43,8 +46,8 @@ pathofexile.com sign-in (real and practice), account sync, the old dashboard flo
 
 ## In progress / not built
 
-- Preview "done means" (section 7.4): side-by-side screenshots against an in-game shot (needs an in-game screenshot from Mohamed), phone-width check, desktop app use.
-- Turnstile keys (Mohamed sets them; off until then), Cloudflare Access for admin, canonical hash per section 5, content-addressed R2.
+- Preview "done means" (section 7.4): side-by-side screenshots against an in-game shot (needs an in-game screenshot from Mohamed), real-phone check (headless Chrome can't go below ~500px), desktop app use.
+- Turnstile keys and Cloudflare Access settings (Mohamed sets them; off until then), canonical hash per section 5, content-addressed R2.
 - Desktop app: filter browser, follow + ETag updates, what-changed diff, preview, publisher key import.
 - Builder simple/raw modes, compare mode, CodeMirror editor, build importers (Phase 5), game-data package.
 - Playwright (waiting for Mohamed's OK), price data (Mohamed to choose a source).

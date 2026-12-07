@@ -27,16 +27,20 @@ Dated. **Open** items need Mohamed's answer; nothing irreversible is decided wit
   - Admin "hide" is a new filter status `hidden` (reversible); "take down" still sets `removed`.
 - **To switch Turnstile on** (Mohamed): in the Cloudflare dashboard, Turnstile › Add widget for poe2filters.com (managed mode). Put the site key in `cloud/wrangler.jsonc` as `TURNSTILE_SITE_KEY`, then run `cd cloud` and `npx wrangler secret put TURNSTILE_SECRET` and paste the secret key when asked.
 
+- **Cloudflare Access for admin** (code ready, 2026-12-07): when `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD` are set, `/api/admin/*` only accepts a verified Access login (RS256 token checked in `cloud/src/admin/access.ts`), optionally only `ACCESS_ADMINS` emails. To switch it on (Mohamed): Cloudflare dashboard › Zero Trust › Access › Applications › Add a self-hosted application for `poe2filters.com/admin` and `poe2filters.com/api/admin`, policy "Allow" your email. Copy the Application Audience (AUD) tag and your team domain (`https://<team>.cloudflareaccess.com`) into `cloud/wrangler.jsonc` (`ACCESS_AUD`, `ACCESS_TEAM_DOMAIN`, and your email in `ACCESS_ADMINS`). None of these are secrets.
+- **Design rules** written down in [DESIGN-RULES.md](DESIGN-RULES.md) (owner's request): headings in the home hero's Cinzel style, body text 18px everywhere.
+- **Home page as a story** (owner's request, modelled on poe2filter.com's anniversary page): chapters of what really happened, no invented stats or dates.
+- **Preview pile layout** like poe2filter.com/preview's (labels stacked in columns beside the player, stacked-rows switch), built with our own code and art.
+
 ### Open
 1. **"Account sync is coming" on the About page.** Plan 0.6 says no "coming soon" sync promises unless you ask; you asked for this text earlier. Keep it or remove it? It's still there, plus the FAQ "Can I sync filters to my Path of Exile account?".
 2. **Fontin** for labels: check exljbris's licence for web embedding; switch only if it allows it.
-3. **Admin access:** tester codes now; Cloudflare Access before public launch (plan section 2). Needs your Cloudflare account.
-4. **Price data source:** poe.ninja PoE2 economy data (check its API terms, credit it) now, or wait for GGG's currency exchange API (future phase). Until then tiers come from NeverSink.
-5. **Playwright:** OK to install browsers for end-to-end and visual tests?
-6. **Data model differences vs plan section 11** (working code kept):
+3. **Price data source:** poe.ninja PoE2 economy data (check its API terms, credit it) now, or wait for GGG's currency exchange API (future phase). Until then tiers come from NeverSink.
+4. **Playwright:** OK to install browsers for end-to-end and visual tests?
+5. **Data model differences vs plan section 11** (working code kept):
    - Owners: `publishers` now exists (Phase 4 brought forward); each publisher is also a `users` row, so `filters.owner_uuid` covers publishers and the parked GGG accounts.
    - R2 layout is `filters/{id}/versions/{v}/filter.filter`, not content-addressed `filters/{raw_hash}.filter`. Duplicates are already refused through the `content_hashes` table, so content-addressing would only save storage. Change it?
    - Fingerprint (`cloud/src/filter/fingerprint.ts`) sorts the lines inside a rule but not the values inside a list, and doesn't normalize keyword case or store a raw hash. Phase 2 will bring it to section 5.
    - Downloads are counted in `download_days` (one row per person per day, hashed IP) rather than one aggregated count per filter per day.
-7. **Queues:** the Worker already uses Cloudflare Queues (release download in parts, sync jobs, rebases). Plan section 3 says no queues unless needed: they're needed because a release has more files than one invocation may fetch. Keep?
-8. **Editor:** the plan's section 9 asks for CodeMirror 6 with the preview beside it; the current editor follows poe2filter.com's tabbed layout (your earlier direction). Add a CodeMirror "raw" mode inside it (planned "raw mode"), or replace the editor?
+6. **Queues:** the Worker already uses Cloudflare Queues (release download in parts, sync jobs, rebases). Plan section 3 says no queues unless needed: they're needed because a release has more files than one invocation may fetch. Keep?
+7. **Editor:** the plan's section 9 asks for CodeMirror 6 with the preview beside it; the current editor follows poe2filter.com's tabbed layout (your earlier direction). Add a CodeMirror "raw" mode inside it (planned "raw mode"), or replace the editor?

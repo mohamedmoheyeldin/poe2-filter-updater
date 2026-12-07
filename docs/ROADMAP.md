@@ -37,8 +37,8 @@ Phases from [MASTER-PLAN.md](MASTER-PLAN.md) section 12. ✅ done · 🟡 in pro
 - [x] Publish, ratings and reports without accounts; creator pages (`/p/<id>`); "your filter" actions
 - [x] Admin: hide and show filters, hide from a report, publisher count
 - [ ] Turnstile keys set in Cloudflare (Mohamed)
-- [ ] Admin behind Cloudflare Access (Mohamed's Cloudflare account)
-- [ ] Desktop app: import the key (with the Phase 2/3 app work)
+- [x] Admin behind Cloudflare Access: code ready (`cloud/src/admin/access.ts`); switch on in the dashboard (Mohamed)
+- [x] Desktop app: import the key (keychain)
 
 ## Phase 5: build-based filters ⬜
 ## Phase 6: GGG integration (future only, see FUTURE-GGG.md) ⏸
