@@ -5,7 +5,7 @@ Sources, in order of trust:
    the Filter selector dialogs), 2026-12-07.
 2. Public page text fetched without a browser (2026-12-07): poe2filter.com's help text, and
    FilterBlade's app text on `/?game=Poe2`. FilterBlade `/About` answered 403.
-3. The initial findings in [docs/product-spec.md](../product-spec.md).
+3. The initial findings in [the product spec](<../POE2 Filters Product Spec.md>).
 
 A full click-through of both sites in a real browser (every tab, every dialog, network calls and
 sounds) has **not** been done yet. Browser automation was blocked in this run (see [blockers.md](blockers.md)).

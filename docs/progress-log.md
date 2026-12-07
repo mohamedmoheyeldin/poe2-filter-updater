@@ -7,7 +7,7 @@
   requests only).
 - **Try it locally:** `cd cloud && npx wrangler dev --port 8788 --var BETA_GATE:off`, then open
   http://localhost:8788/editor (filter editor) and http://localhost:8788/ (site).
-- **Spec:** [docs/product-spec.md](product-spec.md) (the owner's spec, 2026-12-07). Feature
+- **Spec:** [docs/POE2 Filters Product Spec.md](<POE2 Filters Product Spec.md>) (the owner's spec, 2026-12-07). Feature
   inventory against competitors: [docs/WEBSITE_V2.md](WEBSITE_V2.md).
 - **Blockers for the owner:** [docs/competitor-research/blockers.md](competitor-research/blockers.md)
   (browser research needs your OK; REA install; sign-in providers for ratings).
@@ -47,9 +47,10 @@
 | 0 | Progress log, research notes, spec in repo | done |
 | 1 | Shared manifest schema, fixed lists, slugs; normalizer + fingerprints + diff summary | done (`cloud/src/shared`, `cloud/src/filter/fingerprint.ts`, `summary.ts`) |
 | 2 | Unit tests for the filter engine with fixtures | done (`test/filter-engine.test.ts`, `test/manifest.test.ts`: 29 tests) |
-| 3 | Save and publish pipeline (validation, duplicates, R2 layout, changes feed) | in progress |
-| 4 | Community: filter pages, browse/search, downloads, ratings, reports, charts | to do |
+| 3 | Save and publish pipeline (validation, duplicates, R2 layout, changes feed) | done (API: `/api/publish`, `/api/filters`, `/download/filter/<id>`, ratings, reports, charts, `/api/changes`; 7 integration tests) |
+| 4 | Community: filter pages, browse/search, downloads, ratings, reports, charts | API done; pages to do (React, after the design system) |
 | 5 | Admin panel: sources, import history, pause/re-run | to do |
+| 5b | Design system: PoE2 theme tokens, Untitled UI free (React + Tailwind v4 + React Aria), `/design-system` page | next |
 | 6 | Previews: sounds, more backgrounds, compare mode, item search; shared component | to do |
 | 7 | Builder: simple mode, raw view, version history, onboarding (3 questions) | to do |
 | 8 | Wording: account sync "Coming soon", About page | to do |
@@ -66,3 +67,25 @@
   and line order inside a rule don't count; rule order does), and plain-language diff summaries
   (from a recipe or from two texts). Task 2: 29 unit tests on a NeverSink-format fixture plus broken
   examples. Run them with `cd cloud && npx vitest run`.
+- **2026-12-07:** The owner pushed the spec as `docs/POE2 Filters Product Spec.md` (now the one copy).
+  The spec now asks for Untitled UI's free React components with PoE2 theme tokens, a clean product
+  look (Inter for UI text, Cinzel for headings only, no heavy glows), and a `/design-system` page.
+  **Decision:** follow the spec. This replaces my earlier "Untitled UI isn't a good fit" note and the
+  all-small-caps, glowing look of the first editor. The editor and site pages move to React once the
+  design system exists; the filter engine (`cloud/src/filter`, `cloud/src/shared`) stays and is
+  shared by both.
+- **2026-12-07:** Task 3, the publish pipeline (`cloud/src/community/`, migration `0008_community.sql`):
+  - Required fields → syntax check with line numbers → limits (1.5 MB, 4000 rules, no custom sound
+    files yet).
+  - Fingerprint → refuse a copy of the NeverSink base, exact duplicates (with a link) and
+    "unchanged since x.y.z"; warn about near-duplicates (at most 2 differing rules) until confirmed.
+  - Plain-language diff summary → R2 files (`filters/{id}/versions/{v}/…`, `latest.json`) → D1 →
+    hourly changes feed.
+  - Re-basing: a new NeverSink release queues one "rebase" job per filter. Filters whose changes no
+    longer fit are flagged with the reason ("attention").
+  - Charts are rebuilt every 30 min (one vote can't top a chart; ratings count from 3 votes).
+    Downloads count once per person per day.
+  - The earlier `shared_filters` gallery table is folded into `filters` (skins are `kind = 'skin'`).
+  - **Known gap:** the current editor's Gallery and Publish buttons still call the old gallery API.
+    They're rebuilt on the new API in the React pages (task 5b/4).
+  - Tests: `npx vitest run` (150 pass). Local database migrated; http://localhost:8788 restarted.
