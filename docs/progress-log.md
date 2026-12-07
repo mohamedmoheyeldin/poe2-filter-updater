@@ -207,3 +207,4 @@
 - First visit to the editor: three questions (where you are in the game, class, look), then the Preview opens. Shown once; skipped for forks and saved filters.
 - "Undo all changes" now also clears mod lists and font size changes.
 - Presets use the shared class/weapon list.
+- Changelog "What moved": new `GET /api/editor/moved?level&style` compares the newest stored NeverSink release of that filter with the one before (from R2, result cached next to the file, so it goes away with release pruning). The editor lists the moves per item group and marks items the player placed themselves. Test: `cloud/test/moved.test.ts`.
