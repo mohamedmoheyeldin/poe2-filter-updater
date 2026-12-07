@@ -19,7 +19,7 @@ filters up to date for players, including on Xbox and PlayStation.
 **What it is**
 
 - **Website:** https://poe2filters.com (privacy policy: https://poe2filters.com/privacy, terms: https://poe2filters.com/terms)
-- **Source code:** https://github.com/mohamedmoheyeldin/poe2-filter-updater (open source)
+- **Source code:** https://github.com/mohamedmoheyeldin/poe2-filters (open source)
 - **What it does:** a player signs in with their Path of Exile account, picks NeverSink filter styles and strictness
   levels, and the service keeps those filters on their account up to date whenever NeverSink publishes a new
   version. There's also a desktop app that installs the filters in the local filter folder. The desktop app never
