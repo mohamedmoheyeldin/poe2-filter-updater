@@ -47,7 +47,7 @@ cd cloud && npm run dev:seed         # 3 sample publishers + community filters (
 - `web/src/pages/embed-preview.tsx` + `cloud/src/editor/views/preview.ts`: the editor shows the scene in a frame (postMessage).
 - `cloud/src/index.ts`, `cloud/src/util/http.ts`: `/embed/` may be framed by this site only; `FEATURE_POE_SYNC` switch.
 - `web/src/lib/preview.ts`: sample loot and rarity colors; `cloud/src/filter/loot.ts`: random drops (New drop).
-- Item art (website only, display only): `cloud/src/prices/ninja.ts` stores poe.ninja's GGG CDN image paths in R2 `prices/icons.json`, `GET /api/icons` serves them, `web/src/lib/item-art.ts` hotlinks them from web.poecdn.com in hover cards and the editor. Never self-host them; credit "Item art © Grinding Gear Games, shown with thanks" (footer, /about#credits). See DESIGN-RULES "Art".
+- Item art (website only, display only): `cloud/src/art/icons.ts` reads GGG's public trade data daily and stores its web.poecdn.com image paths in R2 `art/icons.json` (stackable items only; uniques and bases use our drawn icons), `GET /api/icons` serves them, `web/src/lib/item-art.ts` hotlinks them from web.poecdn.com in hover cards and the editor. Never self-host them; credit "Item art © Grinding Gear Games, shown with thanks" (footer, /about#credits). See DESIGN-RULES "Art".
 - /filters: `web/src/components/poe2/filters-preview.tsx` (your filter or a picked one, look picker `?skin=`), `web/src/lib/filter-build.ts` (build and download a filter in any look in the browser).
 
 ## Open questions for Mohamed

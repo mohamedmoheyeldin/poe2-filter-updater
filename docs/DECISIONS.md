@@ -35,7 +35,7 @@ Dated. **Open** items need Mohamed's answer; nothing irreversible is decided wit
 ### Open
 1. **"Account sync is coming" on the About page.** Plan 0.6 says no "coming soon" sync promises unless you ask; you asked for this text earlier. Keep it or remove it? It's still there, plus the FAQ "Can I sync filters to my Path of Exile account?".
 2. **Fontin** for labels: check exljbris's license for web embedding; switch only if it allows it.
-3. **Price data source:** poe.ninja PoE2 economy data (check its API terms, credit it) now, or wait for GGG's currency exchange API (future phase). Until then tiers come from NeverSink.
+3. **Price data source:** decided by Eldin (2026-12-07): nothing from poe.ninja or other third-party sites. Trade prices are removed and tiers come from NeverSink. GGG's own public Currency Exchange history (web.poecdn.com/api/currency-exchange/poe2) is the only candidate if prices come back.
 4. **Playwright:** OK to install browsers for end-to-end and visual tests?
 5. **Data model differences vs plan section 11** (working code kept):
    - Owners: `publishers` now exists (Phase 4 brought forward); each publisher is also a `users` row, so `filters.owner_uuid` covers publishers and the parked GGG accounts.
