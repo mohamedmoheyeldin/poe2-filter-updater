@@ -31,7 +31,7 @@ What that means for you:
 - [ ] **Contact email** (also used in the User-Agent)
 - [ ] **Client type:** confidential
 - [ ] **Grant types:** authorization_code (with PKCE) and refresh_token
-- [ ] **Redirect URIs:** `https://<DOMAIN>/oauth/callback` and `https://staging.<DOMAIN>/oauth/callback`
+- [ ] **Redirect URIs:** `https://poe2filters.com/oauth/callback` and `https://staging.poe2filters.com/oauth/callback`
 - [ ] **Scopes:** `account:profile`, `account:item_filter`
 - [ ] Your safeguards list (in the email below)
 - [ ] Rough expected user numbers, and how many API calls per user per release (≈ 1 list + 1 update per selected filter)
@@ -44,11 +44,11 @@ What that means for you:
 >
 > I'm Mohamed (PoE account: <account name>). I'd like to register a confidential OAuth client for <AppName>, a free website and companion desktop app that keeps NeverSink's PoE2 item filters up to date on players' accounts, including for console players.
 >
-> - Website: https://<DOMAIN> (privacy: https://<DOMAIN>/privacy)
+> - Website: https://poe2filters.com (privacy: https://poe2filters.com/privacy)
 > - Source: <GitHub link>
 > - Client type: confidential (all API calls are made server-side; the desktop app never contacts your API and contains no credentials)
 > - Grants: authorization_code with PKCE, refresh_token
-> - Redirect URIs: https://<DOMAIN>/oauth/callback, https://staging.<DOMAIN>/oauth/callback
+> - Redirect URIs: https://poe2filters.com/oauth/callback, https://staging.poe2filters.com/oauth/callback
 > - Scopes: account:profile, account:item_filter
 >
 > **How it uses the API**
