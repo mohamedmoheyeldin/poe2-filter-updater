@@ -33,11 +33,11 @@ Plan: [MASTER-PLAN.md](MASTER-PLAN.md) (v3). Phase 0 done, Phase 1 (preview) in 
 - **Admin panel** (`/admin`): sources, import history, reports queue (dismiss, hide, take down), published filters (hide / show again), numbers (incl. publishers). Tester code + `ADMIN_TESTERS`. Signed-in view not yet checked by Mohamed.
 - **NeverSink release tracking:** 30-minute cron, release stored in parts through the queue, keeps 3 releases, "what moved" between the last two.
 - **Desktop app:** NeverSink downloads and installs, update checks.
-- **Customization like FilterBlade (and more):** Themes tab (`cloud/src/editor/views/themes.ts`; engine `applyGlobal` in `cloud/src/filter/recipe.ts`), endgame build preset (`applyEndgameRules` in presets.ts), group reset in Rules. Also: Rules categories, click-to-edit in Preview, Advanced tab (`views/advanced.ts`: modules, test a file, structure), Get started cards, game mode. Gaps left: see ROADMAP.
+- **Customization like FilterBlade (and more):** Themes tab (`cloud/src/editor/views/themes.ts`; engine `applyGlobal` in `cloud/src/filter/recipe.ts`), endgame build preset (`applyEndgameRules` in presets.ts), group reset in Rules. Also: modules can be published (kind `module` in the publish pipeline, keeps only tiers/styles/mods/rules/global), group icons (`cloud/src/editor/group-icons.ts`), feature/medal pickers for stage and style (presets.ts `feature`, `medalRow`), Rules categories, click-to-edit in Preview, Advanced tab (`views/advanced.ts`: modules, test a file, structure), Get started cards, game mode. Gaps left: see ROADMAP.
 - **Design rules:** [DESIGN-RULES.md](DESIGN-RULES.md). Home page is a story (`web/src/components/poe2/story.tsx`). Preview: pile and stacked layouts, proximity glow, strictness/style/stage switches on the home page.
 - **Cloudflare Access for admin:** `cloud/src/admin/access.ts`, off until `ACCESS_TEAM_DOMAIN` + `ACCESS_AUD` are set.
 - **Desktop app publisher key:** import, check, keychain (`src-tauri/src/cloud.rs`, `publisher_*` commands).
-- **Tests:** 176 Worker tests (`cloud`, `npx vitest run`), 15 web tests (`web`, `npx vitest run`). Typechecks: `cloud: npm run typecheck`, `web: npx tsc -b`.
+- **Tests:** 177 Worker tests (`cloud`, `npx vitest run`), 15 web tests (`web`, `npx vitest run`). Typechecks: `cloud: npm run typecheck`, `web: npx tsc -b`.
 
 ## Parked (behind `FEATURE_POE_SYNC`, off)
 

@@ -21,7 +21,7 @@ Phase 1, preview overhaul (plan section 7). The new scene is in. Next steps, in 
 ```
 # Worker + editor (cloud/)
 npm run typecheck            # Worker and editor
-npx vitest run               # 176 tests, Workers runtime, mock GGG + GitHub
+npx vitest run               # 177 tests, Workers runtime, mock GGG + GitHub
 npx wrangler d1 migrations apply DB --local   # after adding a migration (local only)
 SKIP_WEB_BUILD=1 node scripts/build-editor.mjs   # editor bundle only
 

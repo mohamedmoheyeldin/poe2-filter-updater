@@ -54,7 +54,9 @@ Compared with filterblade.xyz (PoE2), tab by tab:
 - [x] Game mode switch: Trade league / Solo Self-Found (Hardcore drops are the same as Softcore, so no separate filter)
 - [x] "Get started" cards at the top of Presets
 - [x] Modules (saved in the browser, added to any filter)
-- [ ] Share modules with others (publisher keys), item art icons for each rule group (our own drawings)
+- [x] Share modules with others (publisher keys): publish from Advanced, "Community modules" list, `/f/<id>` "Add to my filter"
+- [x] Our own icons for each rule group (Rules tab)
+- [x] Stage and filter style pickers in the class picker's look (featured panel + medallions)
 
 ## Phase 5: build-based filters ⬜
 ## Phase 6: GGG integration (future only, see FUTURE-GGG.md) ⏸
