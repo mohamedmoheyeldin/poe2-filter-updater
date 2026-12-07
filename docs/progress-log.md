@@ -164,3 +164,23 @@
   - Gallery lists `/api/filters`; Use, Follow and the update check work.
   - `/editor#fork=<id>` opens a copy of a community filter ("Fork and customize").
   - "Publish" goes to `/publish`, which is still to do (next).
+- **2026-12-07:** **Owner direction:** poe2filter.com's editor and preview are the baseline; the owner
+  will refine from there. A read-only study of its preview is in
+  `docs/competitor-research/poe2filter-tech.md`.
+  - **Rebuilt in our own code, in both previews** (filter pages and the editor's Preview tab):
+    - slanted piles of 6, beams on a layer behind the labels with puff-in and puff-out phases;
+    - hovering focuses one item (the other beams puff out, the other labels step back);
+    - a glow in the label's own colour;
+    - hover cards: item, rarity and class, "Shown by <section>, <tier>", beam, icon and sound;
+    - Hold Alt shows hidden items; optional alert sounds on hover; Ctrl+click opens the rule (the
+      editor jumps to it in Filter Output).
+  - **The editor's Preview tab now follows their layout:**
+    - left: Item Library (paste, Design item dialog, Clear), Random Loot (area level or Any, size,
+      identified, Generate), Drop Tiers (currency, uniques, gold), Levelling examples (for the
+      chosen class), Custom rules;
+    - right: the scene, the options row and the background thumbnails.
+  - **Kept as their baseline on purpose:** the preview's sidebar sits beside the scene. This differs
+    from the standing "stack everything" rule; the owner can ask to stack it.
+  - **No game art:** grounds are drawn (`cloud/src/filter/ground.ts`, shared with the website).
+    Players can use their own screenshot, and `cloud/public/img/grounds/` takes owner-approved
+    images.
