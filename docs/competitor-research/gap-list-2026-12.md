@@ -12,7 +12,7 @@ script filter, Pecham's filter, and the Maxroll, Mobalytics, boostmatch and exit
 | 4 | Console via account sync | FilterBlade, poe2filter.com | blocked on GGG (FUTURE-GGG.md) |
 | 5 | Custom price cutoffs, economy per filter (league, HC, SSF) | poe2filter.com | templates thread |
 | 6 | Price and trend on the preview hover card | poe2filter.com | preview thread |
-| 7 | Colour-blind and minimal looks | Demon Filter | done (Clear Sight, Ashen Minimal) |
+| 7 | Color-blind and minimal looks | Demon Filter | done (Clear Sight, Ashen Minimal) |
 | 8 | Rule search, wiki links, folders | AnnulFilter | editor thread |
 | 9 | Quest and gem tracker | poe2filter.com | campaign rewards done (`/campaign`); gem unlocks after 1.0 |
 | 10 | One-click save to the file on disk | poe2filter.com | done (filter pages, `web/src/lib/game-folder.ts`) |

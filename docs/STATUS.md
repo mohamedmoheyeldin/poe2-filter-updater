@@ -16,15 +16,15 @@ Plan: [MASTER-PLAN.md](MASTER-PLAN.md) (v3). Phase 0 done, Phase 1 (preview) in 
 
 ## What works
 
-- **One theme:** React pages and the editor share header, fonts (Inter, Cinzel; Alegreya SC for labels), colours, buttons and footer. Same tab title on every page and the app window.
+- **One theme:** React pages and the editor share header, fonts (Inter, Cinzel; Alegreya SC for labels), colors, buttons and footer. Same tab title on every page and the app window.
 - **Filter header:** `cloud/src/filter/header.ts` brands every generated filter (name, version, author, co-author, links, NeverSink MIT notice). Editor › Settings › Filter details.
 - **Class medallions:** `cloud/src/shared/class-emblems.ts`, editor presets, onboarding, React `ClassMedal`.
 
 - **Preview (new, 2026-12-07):** one scene for the home page, filter pages, publish page and the editor.
   - Loot scattered over our own canvas ground (6 scenes, plus the player's own screenshot).
-  - Labels pushed apart like in game, with game rarity colours when the filter doesn't set one.
+  - Labels pushed apart like in game, with game rarity colors when the filter doesn't set one.
   - Glowing beams rising from the drop points (temporary beams fade unless "Always show beams" is on).
-  - Minimap with map icons, Hold Alt or a tickbox to show hidden items, hover card with the rule.
+  - Minimap with map icons, Hold Alt or a checkbox to show hidden items, hover card with the rule.
   - Click to hear the sound (our own synthesized chimes), Ctrl+click to see the rule.
   - The home page runs NeverSink's real strict filter on about 40 sample drops, falling back to a hand-made pile.
 - **Editor:** presets, rules, tier lists (S–F board, mods), custom rules, cosmetic, preview, changelog (what moved, version history), settings, first-visit questions, import/export, share links, game-folder saving (Chrome/Edge), Filter Output dock.

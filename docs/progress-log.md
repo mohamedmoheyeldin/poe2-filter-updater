@@ -40,7 +40,7 @@
 - **Existing GitHub workflows stay as they are** (they're required checks on `main`). New workflows
   are added with `workflow_dispatch` only, as the spec asks.
 - **Sounds:** we can't ship the game's sound files. Previews play our own synthesized tones, one per
-  alert number, labelled "approximate".
+  alert number, labeled "approximate".
 - **Sign-in for ratings:** Path of Exile sign-in (demo mode) is used until the owner registers
   Discord or GitHub OAuth apps (blocker 4).
 
@@ -103,7 +103,7 @@
     - Two vendor fixes: removed their unused `rtl-demo.tsx`; table row props needed
       `onBlur`/`onFocus` omitted for the current React Aria types.
   - **Tokens:** `web/src/styles/poe2-theme.css` is the one token file: warm neutral and bronze
-    scales override Untitled's, plus status, rarity, beam and map-icon colours, fonts (Inter UI,
+    scales override Untitled's, plus status, rarity, beam and map-icon colors, fonts (Inter UI,
     Cinzel headings, Alegreya SC labels; all OFL, self-hosted) and a reduced-motion rule.
   - **Custom components** (`web/src/components/poe2/`): ItemLabel, MinimapIcon, BeamEffect,
     SoundPicker/SoundPlayButton (synthesized approximate chimes), ColorPicker, LootPreview
@@ -139,7 +139,7 @@
   sample that only changed a tier missing at that strictness ("same as NeverSink's").
 - **2026-12-07:** The owner's new logo (from `Downloads\poe2filters.png`) is now used everywhere:
   - **Preparing the image:** the picture had a checkerboard painted in instead of real transparency.
-    It was cut out with a one-off script (flood fill of the grey/white squares from the edges; not in
+    It was cut out with a one-off script (flood fill of the gray/white squares from the edges; not in
     the repo).
   - **Two versions:** the full logo for headers and installers; the shield emblem alone for favicons
     and app icons, where text can't be read.
@@ -170,13 +170,13 @@
   - **Rebuilt in our own code, in both previews** (filter pages and the editor's Preview tab):
     - slanted piles of 6, beams on a layer behind the labels with puff-in and puff-out phases;
     - hovering focuses one item (the other beams puff out, the other labels step back);
-    - a glow in the label's own colour;
+    - a glow in the label's own color;
     - hover cards: item, rarity and class, "Shown by <section>, <tier>", beam, icon and sound;
     - Hold Alt shows hidden items; optional alert sounds on hover; Ctrl+click opens the rule (the
       editor jumps to it in Filter Output).
   - **The editor's Preview tab now follows their layout:**
     - left: Item Library (paste, Design item dialog, Clear), Random Loot (area level or Any, size,
-      identified, Generate), Drop Tiers (currency, uniques, gold), Levelling examples (for the
+      identified, Generate), Drop Tiers (currency, uniques, gold), Leveling examples (for the
       chosen class), Custom rules;
     - right: the scene, the options row and the background thumbnails.
   - **Kept as their baseline on purpose:** the preview's sidebar sits beside the scene. This differs
@@ -198,7 +198,7 @@
 - **Footer:** one clean footer on every page (React and static): links (About, Privacy, Terms,
   Contact, GitHub), "Base filters by NeverSink. Built with open-source software. Credits", and the
   required notice once.
-- **About:** a Credits section lists every public work used, with licences checked from the packages:
+- **About:** a Credits section lists every public work used, with licenses checked from the packages:
   NeverSink MIT, Untitled UI MIT, React MIT, React Aria Apache-2.0, Tailwind MIT, Vite MIT,
   Tauri MIT/Apache-2.0, fonts SIL OFL.
 

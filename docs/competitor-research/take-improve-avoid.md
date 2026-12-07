@@ -4,7 +4,7 @@
 
 - **Take:**
   - Stage-based presets (Campaign → Very Late Endgame).
-  - S–F tier columns with coloured headers and categories.
+  - S–F tier columns with colored headers and categories.
   - Cosmetic drop-tier rows.
   - The docked live Filter Output.
   - Paste an item (Ctrl+C in game) to test it.

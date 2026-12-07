@@ -120,7 +120,7 @@ export function Embers() {
 
 /**
  * The page title band (DESIGN-RULES "Text" and "Layout"): full width, lit from above with drifting
- * embers, everything centred: an optional gold kicker between two short rules, one gilded Cinzel h1
+ * embers, everything centered: an optional gold kicker between two short rules, one gilded Cinzel h1
  * (36 to 48px), an 18px lead line, then the actions in a row under it. `back` is a small link above
  * the title; `children` sit under the lead (badges, meta lines).
  */
@@ -149,7 +149,7 @@ export function PageHeader({ title, lead, actions, kicker, back, children }: {
   );
 }
 
-/** A full-width section: a centred Cinzel h2 (24px) with its lead and actions, then its content. */
+/** A full-width section: a centered Cinzel h2 (24px) with its lead and actions, then its content. */
 export function Section({ id, title, lead, actions, children, last, label }: {
   id?: string;
   title?: ReactNode;
@@ -177,12 +177,12 @@ export function Section({ id, title, lead, actions, children, last, label }: {
   );
 }
 
-/** A box: 12px corners, a 1px line-colour border, on the surface colour; optional Cinzel h3. */
+/** A box: 12px corners, a 1px line-color border, on the surface color; optional Cinzel h3. */
 export function Panel({ title, children, className, tone, role, label }: {
   title?: ReactNode;
   children?: ReactNode;
   className?: string;
-  /** A coloured border for alerts and notices. */
+  /** A colored border for alerts and notices. */
   tone?: "brand" | "error" | "warning";
   role?: string;
   label?: string;

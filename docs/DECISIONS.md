@@ -7,13 +7,13 @@ Dated. **Open** items need Mohamed's answer; nothing irreversible is decided wit
 ### Made (reversible)
 - **pathofexile.com sign-in parked** (plan 0.6). `FEATURE_POE_SYNC` var, off in `wrangler.jsonc`, on in tests. Off: `/oauth/*` and `/demo/*` return 404; the editor's "Log in on pathofexile.com", "Log in to sync", the Account settings panel and sign-in texts are hidden; the site header has no "Sign in". Code and tests kept. Turn back on by setting the var to `"on"`.
 - **One preview component.** The React `LootPreview` is used on the website. The editor (vanilla TS) shows it through `/embed/preview` in a same-site frame (postMessage), not a second copy. `/embed/*` pages allow `frame-ancestors 'self'`; every other page stays `'none'`. The desktop app can load the same page.
-- **Preview font:** Alegreya SC (SIL OFL), already self-hosted. Fontin is the game's look but its licence must be checked first (see Open).
+- **Preview font:** Alegreya SC (SIL OFL), already self-hosted. Fontin is the game's look but its license must be checked first (see Open).
 - **Preview sounds:** our own synthesized chimes (WebAudio), no game audio.
 - **Preview grounds:** our own canvas art; the player's own screenshot (kept in their browser); `/img/grounds/` only for images Mohamed has the rights to. No game screenshots shipped.
 - **Desktop app stack (plan section 3):** Tauri 2 (web front end), so it can show the shared preview page directly.
 - **Home page preview** fetches NeverSink's real strict filter from `/api/editor/base`. While the beta gate is on in production that route is closed to the public, so visitors see the hand-made fallback pile.
 
-- **Filter header (owner's request):** filters made here get our header (name, version from 0.1.0, author PoE2 Filters, co-author the player, our links). NeverSink's filter is MIT-licensed, which requires keeping his copyright line and the licence text in copies, so they stay in a "Based on" section at the end of the header. Plain NeverSink downloads (desktop app) keep his original header.
+- **Filter header (owner's request):** filters made here get our header (name, version from 0.1.0, author PoE2 Filters, co-author the player, our links). NeverSink's filter is MIT-licensed, which requires keeping his copyright line and the license text in copies, so they stay in a "Based on" section at the end of the header. Plain NeverSink downloads (desktop app) keep his original header.
 - **Class medallions** are our own symbols drawn in the game site's style. GGG's class art and emblems aren't used (no permission).
 - **Privacy policy and terms** rewritten to match the product with sign-in parked (no accounts). Real-money trading lines removed at the owner's request.
 
@@ -29,12 +29,12 @@ Dated. **Open** items need Mohamed's answer; nothing irreversible is decided wit
 
 - **Cloudflare Access for admin** (code ready, 2026-12-07): when `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD` are set, `/api/admin/*` only accepts a verified Access login (RS256 token checked in `cloud/src/admin/access.ts`), optionally only `ACCESS_ADMINS` emails. To switch it on (Mohamed): Cloudflare dashboard › Zero Trust › Access › Applications › Add a self-hosted application for `poe2filters.com/admin` and `poe2filters.com/api/admin`, policy "Allow" your email. Copy the Application Audience (AUD) tag and your team domain (`https://<team>.cloudflareaccess.com`) into `cloud/wrangler.jsonc` (`ACCESS_AUD`, `ACCESS_TEAM_DOMAIN`, and your email in `ACCESS_ADMINS`). None of these are secrets.
 - **Design rules** written down in [DESIGN-RULES.md](DESIGN-RULES.md) (owner's request): headings in the home hero's Cinzel style, body text 18px everywhere.
-- **Home page as a story** (owner's request, modelled on poe2filter.com's anniversary page): chapters of what really happened, no invented stats or dates.
+- **Home page as a story** (owner's request, modeled on poe2filter.com's anniversary page): chapters of what really happened, no invented stats or dates.
 - **Preview pile layout** like poe2filter.com/preview's (labels stacked in columns beside the player, stacked-rows switch), built with our own code and art.
 
 ### Open
 1. **"Account sync is coming" on the About page.** Plan 0.6 says no "coming soon" sync promises unless you ask; you asked for this text earlier. Keep it or remove it? It's still there, plus the FAQ "Can I sync filters to my Path of Exile account?".
-2. **Fontin** for labels: check exljbris's licence for web embedding; switch only if it allows it.
+2. **Fontin** for labels: check exljbris's license for web embedding; switch only if it allows it.
 3. **Price data source:** poe.ninja PoE2 economy data (check its API terms, credit it) now, or wait for GGG's currency exchange API (future phase). Until then tiers come from NeverSink.
 4. **Playwright:** OK to install browsers for end-to-end and visual tests?
 5. **Data model differences vs plan section 11** (working code kept):

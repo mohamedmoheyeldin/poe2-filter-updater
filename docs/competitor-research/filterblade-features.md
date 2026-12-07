@@ -4,11 +4,11 @@ Known from its app text (`/?game=Poe2`, 2026-12-07) and the spec's initial findi
 - **Start:**
   - Load auto-save?
   - Get-started cards: Auto-adjust for build, Strictness, Customize, Game mode, Modules, Default
-    colours, Export.
+    colors, Export.
 - **Customize:**
   - Tier rows S–E with show/hide and live labels; drag items between tiers; add base types; extra
     conditions.
-  - Style editor: colours with on/off, font size, copy/paste/reset style, beam + temporary, 13 icon
+  - Style editor: colors with on/off, font size, copy/paste/reset style, beam + temporary, 13 icon
     shapes.
   - Sounds: none / normal / positional / custom, sound packs, volume, keep drop sound.
 - **Themes:** named style groups shared by many rules; global one-click edits.
