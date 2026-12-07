@@ -19,7 +19,8 @@ Phase 1, preview overhaul (plan section 7). The new scene is in. Next steps, in 
 ```
 # Worker + editor (cloud/)
 npm run typecheck            # Worker and editor
-npx vitest run               # 160 tests, Workers runtime, mock GGG + GitHub
+npx vitest run               # 168 tests, Workers runtime, mock GGG + GitHub
+npx wrangler d1 migrations apply DB --local   # after adding a migration (local only)
 SKIP_WEB_BUILD=1 node scripts/build-editor.mjs   # editor bundle only
 
 # Website pages (web/)
@@ -29,11 +30,14 @@ npx vitest run               # 15 tests
 # Local site on http://localhost:8788 (two background processes)
 cd web && npx vite build --watch --logLevel warn
 cd cloud && npm run dev:local        # wrangler dev, gate off, local D1/R2
-cd cloud && npm run dev:seed         # 3 sample community filters (needs FEATURE_POE_SYNC on)
+cd cloud && npm run dev:seed         # 3 sample publishers + community filters (publisher keys)
 ```
 
 ## Files touched most recently
 
+- Publisher keys: `cloud/src/community/publishers.ts`, `cloud/migrations/0010_publishers.sql`, `cloud/src/routes/api.ts` (`communityWrite`), `cloud/test/publishers.test.ts`.
+- Website: `web/src/lib/publisher.ts`, `web/src/components/poe2/publisher.tsx`, `web/src/pages/publisher-me.tsx` (/publisher), `web/src/pages/publisher.tsx` (/p/<id>), publish and filter pages, admin moderation.
+- Editor: `cloud/src/editor/state.ts` (sends the key), `views/settings.ts` (Publisher profile panel), `views/gallery.ts` (own filter opens as a new version).
 - `web/src/components/poe2/loot-preview.tsx`: the scene (layout, beams, minimap, options).
 - `web/src/styles/poe2-theme.css`: `.lp2-*` scene styles.
 - `cloud/src/filter/ground.ts`: canvas grounds.
@@ -43,4 +47,4 @@ cd cloud && npm run dev:seed         # 3 sample community filters (needs FEATURE
 
 ## Open questions for Mohamed
 
-See [DECISIONS.md](DECISIONS.md). Most urgent: publisher keys timing (publishing/rating are closed until then), the "Account sync is coming" text, Fontin licence, price source, Playwright.
+See [DECISIONS.md](DECISIONS.md). Most urgent: Turnstile keys (instructions there), the "Account sync is coming" text, Fontin licence, price source, Playwright.

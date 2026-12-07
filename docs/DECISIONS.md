@@ -17,17 +17,26 @@ Dated. **Open** items need Mohamed's answer; nothing irreversible is decided wit
 - **Class medallions** are our own symbols drawn in the game site's style. GGG's class art and emblems aren't used (no permission).
 - **Privacy policy and terms** rewritten to match the product with sign-in parked (no accounts). Real-money trading lines removed at the owner's request.
 
+- **Publisher keys brought forward** (Mohamed, 2026-12-07). How they fit the working code:
+  - A publisher is a `publishers` row (plan section 11 columns, plus tag, created_ip, last_used_at) and also a `users` row with the same id (`pub_…`, status `publisher`), so filters keep one owner column for publishers and the parked GGG accounts. The sync cron ignores `publisher` rows.
+  - The key (`p2fk_` + 32 random bytes) goes in an `X-Publisher-Key` header; only SHA-256(pepper:key) is stored. Browsers never send it on their own, so no CSRF token is needed; changes from other sites' pages are refused by Origin.
+  - Display names aren't unique; the 4-character tag is shown with them. Names can't contain `#` and a few names are reserved (PoE2 Filters, NeverSink, admin, GGG…).
+  - Avatars: the class medallions, or a pattern generated from the profile id. No uploads.
+  - Ratings and reports need no account: one per publisher, signed-in account, or hashed IP. `ratings.account_uuid` became `rater` and `reports.account_uuid` became `reporter` (migration 0010).
+  - Turnstile is checked only when the `TURNSTILE_SECRET` secret is set, so tests and local dev work without it.
+  - Admin "hide" is a new filter status `hidden` (reversible); "take down" still sets `removed`.
+- **To switch Turnstile on** (Mohamed): in the Cloudflare dashboard, Turnstile › Add widget for poe2filters.com (managed mode). Put the site key in `cloud/wrangler.jsonc` as `TURNSTILE_SITE_KEY`, then run `cd cloud` and `npx wrangler secret put TURNSTILE_SECRET` and paste the secret key when asked.
+
 ### Open
-1. **Publishing, rating and reporting are closed** while sign-in is parked, because they were built on GGG accounts. The plan's answer is publisher keys (Phase 4). Do you want that brought forward (it's mostly back-end work on the existing pipeline), or is it fine closed until then? The publish page says publishing "isn't open yet" and won't need an account.
-2. **"Account sync is coming" on the About page.** Plan 0.6 says no "coming soon" sync promises unless you ask; you asked for this text earlier. Keep it or remove it? It's still there, plus the FAQ "Can I sync filters to my Path of Exile account?".
-3. **Fontin** for labels: check exljbris's licence for web embedding; switch only if it allows it.
-4. **Admin access:** tester codes now; Cloudflare Access before public launch (plan section 2). Needs your Cloudflare account.
-5. **Price data source:** poe.ninja PoE2 economy data (check its API terms, credit it) now, or wait for GGG's currency exchange API (future phase). Until then tiers come from NeverSink.
-6. **Playwright:** OK to install browsers for end-to-end and visual tests?
-7. **Data model differences vs plan section 11** (working code kept):
-   - Owners are `users.account_uuid` (GGG), not `publishers`; a `publishers` table would be added in Phase 4 with `poe_account_id NULL`.
+1. **"Account sync is coming" on the About page.** Plan 0.6 says no "coming soon" sync promises unless you ask; you asked for this text earlier. Keep it or remove it? It's still there, plus the FAQ "Can I sync filters to my Path of Exile account?".
+2. **Fontin** for labels: check exljbris's licence for web embedding; switch only if it allows it.
+3. **Admin access:** tester codes now; Cloudflare Access before public launch (plan section 2). Needs your Cloudflare account.
+4. **Price data source:** poe.ninja PoE2 economy data (check its API terms, credit it) now, or wait for GGG's currency exchange API (future phase). Until then tiers come from NeverSink.
+5. **Playwright:** OK to install browsers for end-to-end and visual tests?
+6. **Data model differences vs plan section 11** (working code kept):
+   - Owners: `publishers` now exists (Phase 4 brought forward); each publisher is also a `users` row, so `filters.owner_uuid` covers publishers and the parked GGG accounts.
    - R2 layout is `filters/{id}/versions/{v}/filter.filter`, not content-addressed `filters/{raw_hash}.filter`. Duplicates are already refused through the `content_hashes` table, so content-addressing would only save storage. Change it?
    - Fingerprint (`cloud/src/filter/fingerprint.ts`) sorts the lines inside a rule but not the values inside a list, and doesn't normalize keyword case or store a raw hash. Phase 2 will bring it to section 5.
    - Downloads are counted in `download_days` (one row per person per day, hashed IP) rather than one aggregated count per filter per day.
-8. **Queues:** the Worker already uses Cloudflare Queues (release download in parts, sync jobs, rebases). Plan section 3 says no queues unless needed: they're needed because a release has more files than one invocation may fetch. Keep?
-9. **Editor:** the plan's section 9 asks for CodeMirror 6 with the preview beside it; the current editor follows poe2filter.com's tabbed layout (your earlier direction). Add a CodeMirror "raw" mode inside it (planned "raw mode"), or replace the editor?
+7. **Queues:** the Worker already uses Cloudflare Queues (release download in parts, sync jobs, rebases). Plan section 3 says no queues unless needed: they're needed because a release has more files than one invocation may fetch. Keep?
+8. **Editor:** the plan's section 9 asks for CodeMirror 6 with the preview beside it; the current editor follows poe2filter.com's tabbed layout (your earlier direction). Add a CodeMirror "raw" mode inside it (planned "raw mode"), or replace the editor?

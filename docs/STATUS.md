@@ -1,7 +1,7 @@
 # Status
 
 Branch `website-v2` (never `main`). Updated 2026-12-07. Latest commit: see `git log -1`.
-Plan: [MASTER-PLAN.md](MASTER-PLAN.md) (v3). Phase 0 done, Phase 1 (preview) in progress.
+Plan: [MASTER-PLAN.md](MASTER-PLAN.md) (v3). Phase 0 done, Phase 1 (preview) in progress, Phase 4 publisher keys brought forward and built.
 
 ## Stack and layout
 
@@ -28,23 +28,24 @@ Plan: [MASTER-PLAN.md](MASTER-PLAN.md) (v3). Phase 0 done, Phase 1 (preview) in 
   - Click to hear the sound (our own synthesized chimes), Ctrl+click to see the rule.
   - The home page runs NeverSink's real strict filter on about 40 sample drops, falling back to a hand-made pile.
 - **Editor:** presets, rules, tier lists (S–F board, mods), custom rules, cosmetic, preview, changelog (what moved, version history), settings, first-visit questions, import/export, share links, game-folder saving (Chrome/Edge), Filter Output dock.
-- **Community back end:** publish pipeline (checks, fingerprints, near-duplicates, R2 versions, changes feed), browse, detail, ratings, reports, charts, downloads counted once per person per day. Publishing, rating and reporting need an account, which is parked (see below).
-- **Admin panel** (`/admin`): sources, import history, reports queue, numbers. Tester code + `ADMIN_TESTERS`. Signed-in view not yet checked by Mohamed.
+- **Publisher keys** (plan section 2, Phase A): `cloud/src/community/publishers.ts`, migration 0010. Make a profile (name, avatar, Turnstile when on), key shown once with backup file and copy, import on another browser, new key, delete profile. `/publisher` (manage), `/p/<id>` (creator page), editor › Settings › Publisher profile. The key is sent as `X-Publisher-Key` by the website and the editor (`poe2f.publisher` in localStorage).
+- **Community:** publish pipeline (checks, fingerprints, near-duplicates, R2 versions, changes feed), browse, detail, charts, downloads counted once per person per day. Publishing needs a publisher key; rating and reporting need nothing (one per person: key, or hashed IP). Owners can open their filter in the editor (Publish makes a new version) and remove it.
+- **Admin panel** (`/admin`): sources, import history, reports queue (dismiss, hide, take down), published filters (hide / show again), numbers (incl. publishers). Tester code + `ADMIN_TESTERS`. Signed-in view not yet checked by Mohamed.
 - **NeverSink release tracking:** 30-minute cron, release stored in parts through the queue, keeps 3 releases, "what moved" between the last two.
 - **Desktop app:** NeverSink downloads and installs, update checks.
-- **Tests:** 161 Worker tests (`cloud`, `npx vitest run`), 15 web tests (`web`, `npx vitest run`). Typechecks: `cloud: npm run typecheck`, `web: npx tsc -b`.
+- **Tests:** 168 Worker tests (`cloud`, `npx vitest run`), 15 web tests (`web`, `npx vitest run`). Typechecks: `cloud: npm run typecheck`, `web: npx tsc -b`.
 
 ## Parked (behind `FEATURE_POE_SYNC`, off)
 
 pathofexile.com sign-in (real and practice), account sync, the old dashboard flow. Code and tests kept; `/oauth/*` and `/demo/*` return 404 and every button and text is hidden. See [FUTURE-GGG.md](FUTURE-GGG.md).
 
-**What an "account" is today:** a `users` row keyed by the GGG `account_uuid`, created by GGG OAuth (or the practice sign-in), with a session cookie. Published filters, ratings and reports belong to that account. With sign-in parked, nobody can publish, rate or report until publisher keys (plan section 2, Phase 4) replace it. See [DECISIONS.md](DECISIONS.md).
+**What an "account" is today:** a `users` row. Either a publisher (`pub_…`, status `publisher`, made with a publisher key) or a parked GGG account (keyed by the GGG `account_uuid`, made by GGG OAuth or the practice sign-in). Published filters belong to a `users` row; ratings and reports to a rater (publisher, account or hashed IP). See [DECISIONS.md](DECISIONS.md).
 
 ## In progress / not built
 
 - Preview "done means" (section 7.4): side-by-side screenshots against an in-game shot (needs an in-game screenshot from Mohamed), phone-width check, desktop app use.
-- Publisher keys (Phase 4), Turnstile, canonical hash per section 5, content-addressed R2.
-- Desktop app: filter browser, follow + ETag updates, what-changed diff, preview.
+- Turnstile keys (Mohamed sets them; off until then), Cloudflare Access for admin, canonical hash per section 5, content-addressed R2.
+- Desktop app: filter browser, follow + ETag updates, what-changed diff, preview, publisher key import.
 - Builder simple/raw modes, compare mode, CodeMirror editor, build importers (Phase 5), game-data package.
 - Playwright (waiting for Mohamed's OK), price data (Mohamed to choose a source).
 

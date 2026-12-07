@@ -31,9 +31,14 @@ Phases from [MASTER-PLAN.md](MASTER-PLAN.md) section 12. ✅ done · 🟡 in pro
 ## Phase 3: catalog + templates ⬜
 - [ ] Template library pages; app filter browser; follow + ETag manifest updates
 
-## Phase 4: community publishing with publisher keys ⬜
-- [ ] Publisher keys (name, avatar, public ID, key backup/import), Turnstile, rate limits
-- [ ] Publish, ratings and reports without accounts; admin behind Cloudflare Access
+## Phase 4: community publishing with publisher keys (brought forward, 2026-12-07) 🟡
+- [x] Publisher keys: name, avatar (class medallion or generated pattern), `Name #tag`, key shown once, backup file and copy, import on another browser, new key, delete profile
+- [x] Turnstile (on when its keys are set), rate limits (3 profiles per connection per day, 30 publishes per day, per-key API limit)
+- [x] Publish, ratings and reports without accounts; creator pages (`/p/<id>`); "your filter" actions
+- [x] Admin: hide and show filters, hide from a report, publisher count
+- [ ] Turnstile keys set in Cloudflare (Mohamed)
+- [ ] Admin behind Cloudflare Access (Mohamed's Cloudflare account)
+- [ ] Desktop app: import the key (with the Phase 2/3 app work)
 
 ## Phase 5: build-based filters ⬜
 ## Phase 6: GGG integration (future only, see FUTURE-GGG.md) ⏸
