@@ -218,3 +218,4 @@
 - Numbers: community filters, needing attention, versions, downloads today, ratings, open reports, accounts.
 - Tests: `cloud/test/admin.test.ts` (158 pass).
 - Not built yet: using URL sources as editor bases (they are stored and tracked only).
+- `.github/workflows/website.yml`: run-by-hand only (workflow_dispatch). Web typecheck + tests, Worker/editor typecheck, full build, Worker tests, and the built `cloud/public` kept as a download for 14 days. No deploy, no secrets. Note: GitHub only shows "Run workflow" once the file is on the default branch (main), so it becomes usable after website-v2 is merged.
