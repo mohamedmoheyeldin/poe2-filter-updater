@@ -76,7 +76,7 @@ An admin-only panel controls which outside filters appear as trusted pre-made te
 | License and credit text | Shown on every filter page built from it |
 | Status | Active, paused, failed |
 
-**Import job behaviour**
+**Import job behavior**
 
 - A scheduled Cloudflare Worker checks each active source on its interval and only downloads when the version or file hash changed.
 - New versions are parsed, validated (see Validation) and stored as a new template version. Old versions stay available.
@@ -148,7 +148,7 @@ Users build filters on the website, where all the tools live, and the local app 
 **Editing experience**
 
 - A simple mode with plain-language controls: "Show/hide normal items after level X", "Make divine orbs louder", sliders for strictness.
-- An advanced mode with a rule list grouped by category (currency, uniques, gear, gems, waystones and so on), drag to reorder, and per-rule colour, border, background, text size, sound, beam and minimap icon.
+- An advanced mode with a rule list grouped by category (currency, uniques, gear, gems, waystones and so on), drag to reorder, and per-rule color, border, background, text size, sound, beam and minimap icon.
 - A raw text view for experts with syntax highlighting and live error markers.
 - Live preview beside the editor (see Previews), updated as the user edits.
 - Undo and redo, autosave drafts, and a version history the user can roll back to.
@@ -164,7 +164,7 @@ Every filter passes the same checks once, when it is saved. Nothing is rescanned
 **Save pipeline**
 
 1. **Required fields:** name, description (minimum length), purpose, class, strictness, game version, and the template it started from (or "from scratch"). The save button stays disabled with clear hints until these are filled.
-2. **Syntax check:** parse the filter with a shared parser. Reject unknown keywords, bad values, broken colours, and conditions that do not exist in PoE2. Show the exact line and a plain explanation.
+2. **Syntax check:** parse the filter with a shared parser. Reject unknown keywords, bad values, broken colors, and conditions that do not exist in PoE2. Show the exact line and a plain explanation.
 3. **Safety limits:** maximum file size, maximum rule count, allowed sound file types and sizes, and a scan for anything that is not filter syntax.
 4. **Normalize:** strip comments and whitespace, sort conditions inside each rule, so cosmetic changes do not count as differences. Keep the order of rules, because the game applies the first rule that matches, so moving a rule is a real change.
 5. **Fingerprint:** hash the whole normalized filter (`contentHash`) and each rule block (`blockHashes`).
@@ -180,8 +180,8 @@ Every filter passes the same checks once, when it is saved. Nothing is rescanned
 
 Presentation is the most important part of the product. Players must see and hear exactly how a filter looks in game before they download it.
 
-- **Item labels drawn in the browser** with the filter's real text colour, border, background, font size and opacity, matching the in-game look as closely as possible.
-- **Effects:** light beams with their colours, minimap icons with shape, colour and size, and play effects.
+- **Item labels drawn in the browser** with the filter's real text color, border, background, font size and opacity, matching the in-game look as closely as possible.
+- **Effects:** light beams with their colors, minimap icons with shape, color and size, and play effects.
 - **Sounds:** click any label to hear its alert. Support the game's built-in alert sounds and approved custom sounds, with a volume slider. Custom sound files play from the local filter folder, so the app downloads them beside the filter. Confirm whether filters synced to an account can use custom sounds before relying on them there.
 - **Backgrounds:** switch between several in-game style scenes, such as a dark cave, a bright desert, a snowy area and a busy fight with lots of loot. Checks that labels stay readable everywhere.
 - **Loot simulation:** a "drop" button that scatters a realistic mix of items for a chosen area level, so players see what shows, what hides and what stands out.
@@ -230,7 +230,7 @@ Filters live on Cloudflare, not GitHub. GitHub has API rate limits and is not bu
 
 - Each publish adds a small entry (filter id, version, hash) to a changes feed split into small files, such as `index/changes/{hour}.json`, and updates that filter's `latest.json`.
 - The app polls the changes feed every 5 to 15 minutes with an ETag, reads only entries newer than its last check, and downloads only filters the user has installed or follows. A single giant index file would not scale to a million filters.
-- Browsing the full catalogue in the app goes through the same paged, cached API as the website.
+- Browsing the full catalog in the app goes through the same paged, cached API as the website.
 - New community filters reach the app within minutes, well under the 24-hour limit.
 
 **Rough monthly cost at 1 million users (estimates, not quotes)**
@@ -312,7 +312,7 @@ Competitor research is the first overnight task and continues alongside the buil
 
 - **Browser automation:** use Playwright locally to open each site, click through every tab, open every panel and dialog, and capture screenshots and network activity (HAR files).
 - **REA (Reverse Engineer Anything):** install it with `npx rea-agents@latest setup` from a trusted folder outside the project, then restart Claude Code. Use its browser and JavaScript workflows on the public pages to understand how features work, for example how the loot preview draws labels and beams, how sounds play, and how settings turn into filter text. See [rea.tools](https://rea.tools/) and [github.com/morluto/rea](https://github.com/morluto/rea).
-- REA is for understanding behaviour only. Rebuild every idea in our own code. Never copy their code, images, sounds or fonts, never bypass logins, paywalls or protections, and keep request rates low.
+- REA is for understanding behavior only. Rebuild every idea in our own code. Never copy their code, images, sounds or fonts, never bypass logins, paywalls or protections, and keep request rates low.
 
 ### Procedure
 
@@ -338,15 +338,15 @@ Click and try every control, not just the main screens. Work through this list o
 **Getting started and presets**
 
 - [ ] Every onboarding card, wizard and "where to start" prompt
-- [ ] Every class, ascendancy and weapon or armour choice in build auto-adjust, for both Campaign and Endgame
+- [ ] Every class, ascendancy and weapon or armor choice in build auto-adjust, for both Campaign and Endgame
 - [ ] Every strictness level and game-stage preset (Campaign, Interludes, maps, endgame tiers)
 - [ ] Game modes: softcore, hardcore, SSF, Ruthless, league and standard
-- [ ] Default colour schemes and style presets
+- [ ] Default color schemes and style presets
 
 **Rule and tier editing**
 
 - [ ] Open every category and every tier row
-- [ ] Show and hide toggles, drag items between tiers, add and remove base types, autocomplete behaviour
+- [ ] Show and hide toggles, drag items between tiers, add and remove base types, autocomplete behavior
 - [ ] Every extra condition (stack size, item level, area level, rarity, sockets, quality, corrupted and others)
 - [ ] Add, reorder, duplicate and delete custom rules
 - [ ] Reset per rule, per category and the whole filter
@@ -354,13 +354,13 @@ Click and try every control, not just the main screens. Work through this list o
 
 **Style, sound and effects**
 
-- [ ] Text, border and background colour pickers, opacity and on and off toggles
+- [ ] Text, border and background color pickers, opacity and on and off toggles
 - [ ] Font size slider, its minimum and maximum, and how it renders
 - [ ] Copy, paste and reset style between rules
 - [ ] Every alert sound, sound mode (normal, positional, custom), volume and "keep drop sound" option. Play each and note how audio is loaded
 - [ ] Community and streamer sound packs, and custom sound upload or management
-- [ ] Every beam colour and the temporary-beam option
-- [ ] Every minimap icon size, colour and shape
+- [ ] Every beam color and the temporary-beam option
+- [ ] Every minimap icon size, color and shape
 - [ ] Themes and global one-click edits, and how many rules each change affects
 
 **Preview and simulation**
@@ -411,16 +411,16 @@ Click and try every control, not just the main screens. Work through this list o
 **FilterBlade** ([filterblade.xyz](https://www.filterblade.xyz))
 
 - **Layout:** left sidebar with Start, Overview, Customize, Simulate, Themes, Advanced and Export, plus a PoE1/PoE2 switch, a global search (Ctrl+K) and "Login with PoE". Ads and a Patreon prompt sit in the side column.
-- **Start page:** quick cards for Auto-Adjust for build, Strictness, Customize, Game mode, User-created modules, Default colours and Export.
-- **Auto-adjust for build:** separate Campaign and Endgame setups. Campaign asks for the class, then pre-selects matching weapon types, armour types and which vendor rares and magics to show per act.
+- **Start page:** quick cards for Auto-Adjust for build, Strictness, Customize, Game mode, User-created modules, Default colors and Export.
+- **Auto-adjust for build:** separate Campaign and Endgame setups. Campaign asks for the class, then pre-selects matching weapon types, armor types and which vendor rares and magics to show per act.
 - **Customize:** categories such as Currency, Gems, Uniques, Waystones and Campaign gear. Each opens tier rows (S to E) with a show or hide checkbox and a live label preview. Items can be dragged between tiers, removed, or added by base type, and extra conditions like stack size can be set.
-- **Rule style editor:** text, border and background colours with on and off toggles, font size slider, copy, paste and reset style, beam colour with a temporary-beam option, and minimap icon size, colour and shape (13 shapes).
+- **Rule style editor:** text, border and background colors with on and off toggles, font size slider, copy, paste and reset style, beam color with a temporary-beam option, and minimap icon size, color and shape (13 shapes).
 - **Sounds:** modes for no sound, normal, positional and custom, with game sounds, numbered alerts, and community and streamer sound packs. There is a volume slider and a toggle to keep the default drop sound.
 - **Themes:** named style groups (such as "S-Tier Drop" used by 16 rules), so one change restyles every rule that uses it. There are also global one-click edits.
 - **Simulate:** generate random loot for an area level, paste a real item copied from the game, or configure one by hand. Hovering an item shows its class, base, rarity, sound, minimap icon, beam and the exact rule that matched, with a "Find in Customizer" link and inline editing.
 - **Overview:** an illustrated guide explaining each loot category with example labels on game backgrounds.
 - **Advanced:** My Modules, Review changes (every edit versus the base), Filter Structure and Test Local Filter.
-- **Modules:** a community library of shareable modules with Official, Public, My Own and Currently Loaded tabs. Filters include search by name or author, minimum views, and tags such as colours-only, soundpack, leveling, SSF, racing and build-specific. Cards show the author, change count, views, and created and updated dates. There are no ratings and no visual previews in the list.
+- **Modules:** a community library of shareable modules with Official, Public, My Own and Currently Loaded tabs. Filters include search by name or author, minimum views, and tags such as colors-only, soundpack, leveling, SSF, racing and build-specific. Cards show the author, change count, views, and created and updated dates. There are no ratings and no visual previews in the list.
 - **Export:** a three-step wizard (name, export, finish) with a "filter verified" check, saving to the FilterBlade account and syncing to the PoE account when signed in.
 - **Tech:** one large minified JavaScript bundle, its backend on AWS API Gateway (eu-central-1), Google Analytics and ad trackers.
 
@@ -450,7 +450,7 @@ The website and app share one design system so they feel like one product.
 - **Speed:** pages load fast on a normal connection, previews respond instantly while editing, and nothing blocks the screen during background work.
 - **States:** every list and page has designed loading, empty and error states. Errors say what happened and what to do next.
 - **Responsive:** browsing, previews and downloads work well on phones. The full builder targets desktop.
-- **Accessible:** keyboard navigation, visible focus, good contrast, and text labels alongside colour so colour-blind players can use previews.
+- **Accessible:** keyboard navigation, visible focus, good contrast, and text labels alongside color so color-blind players can use previews.
 - **Onboarding:** a first-visit flow of three questions (class, purpose, strictness) that ends with a recommended filter and a preview.
 - **Polish:** smooth, subtle transitions, consistent spacing and icons, and no layout jumps.
 
@@ -468,9 +468,9 @@ The website and desktop app must look clean, modern and professional while feeli
 | --- | --- |
 | ItemLabel | In-game style loot label with exact filter text, border, background, size and opacity |
 | LootPreview | Scene with backgrounds, scattered labels, beams, minimap icons, hover and click |
-| BeamEffect, MinimapIcon | Every beam colour and every icon shape, colour and size |
+| BeamEffect, MinimapIcon | Every beam color and every icon shape, color and size |
 | SoundPicker, SoundPlayButton | Game alert sounds, volume and preview |
-| ColorPicker | RGBA filter colours with presets |
+| ColorPicker | RGBA filter colors with presets |
 | TierEditor | S to E tier rows, drag items between tiers, show and hide |
 | RuleBuilder, RuleCard | Conditions, actions, reorder and live preview |
 | FilterCard | Preview thumbnail, author, class, purpose, strictness, rating, downloads |
@@ -484,15 +484,15 @@ Every custom component has loading, empty, disabled and error states, keyboard s
 
 ### PoE2 theme (design tokens)
 
-Every colour, font, spacing step, radius, shadow and border lives in one token file (Tailwind theme plus CSS variables). All Untitled UI and custom components are styled only from these tokens, with no hard-coded colours.
+Every color, font, spacing step, radius, shadow and border lives in one token file (Tailwind theme plus CSS variables). All Untitled UI and custom components are styled only from these tokens, with no hard-coded colors.
 
 - **Mode:** dark by default. Light mode is optional and low priority.
 - **Backgrounds:** near-black with a slight warm tint, in layers for page, surface and raised surface. No pure black.
 - **Primary accent:** muted PoE2 gold or bronze, used sparingly for primary buttons, focus rings, active tabs and key highlights.
-- **Text:** warm off-white or parchment for primary text and muted warm grey for secondary text, meeting WCAG AA contrast at least.
+- **Text:** warm off-white or parchment for primary text and muted warm gray for secondary text, meeting WCAG AA contrast at least.
 - **Borders:** thin, low-contrast warm dark lines, with subtle gold only for selected or featured items.
-- **Status colours:** success, warning, error and info, tuned for the dark warm background.
-- **Game colours** only where they carry meaning (rarity, labels, previews), never as general decoration: normal (white), magic (blue), rare (yellow), unique (orange-brown), currency (tan), gem (teal), plus the game's beam and minimap colours.
+- **Status colors:** success, warning, error and info, tuned for the dark warm background.
+- **Game colors** only where they carry meaning (rarity, labels, previews), never as general decoration: normal (white), magic (blue), rare (yellow), unique (orange-brown), currency (tan), gem (teal), plus the game's beam and minimap colors.
 - **Fonts:** a clean sans-serif such as Inter for body and UI text, and an openly licensed serif or small-caps display font such as Cinzel for page titles and section headings only. Label previews use the closest openly licensed match. Check every font's license.
 - **No Grinding Gear Games logos, artwork, screenshots, icons or official fonts** unless their license clearly allows it. Use our own or properly licensed backgrounds and icons.
 
@@ -508,7 +508,7 @@ Every colour, font, spacing step, radius, shadow and border lives in one token f
 
 1. Create the token file and PoE2 theme.
 2. Install the Untitled UI free components and restyle them from the tokens.
-3. Build a hidden `/design-system` page showing every component, every state and the colour palette, and screenshot it for visual regression tests.
+3. Build a hidden `/design-system` page showing every component, every state and the color palette, and screenshot it for visual regression tests.
 4. Build the custom components on that page before using them in real screens.
 5. Review the page against FilterBlade and PoE2filter.com screenshots from the research workstream, and adjust until it looks cleaner and more polished than both.
 

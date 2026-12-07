@@ -10,9 +10,9 @@ Phases from [MASTER-PLAN.md](MASTER-PLAN.md) section 12. ✅ done · 🟡 in pro
 ## Phase 1: preview overhaul 🟡
 - [x] Ground scenes we own (canvas), labels scattered and pushed apart like in game
 - [x] Beams with glow and animation; temporary beams fade
-- [x] Minimap with icon shape, colour and size
+- [x] Minimap with icon shape, color and size
 - [x] Hidden items off by default; toggle and Hold Alt show them dimmed with the rule
-- [x] Rarity name colours when the filter doesn't set one
+- [x] Rarity name colors when the filter doesn't set one
 - [x] Hover: rule card (and sound if turned on); click: sound; Ctrl+click: rule text
 - [x] Paste an item from the game: which rule catches it (editor Item Library)
 - [x] One component on home, filter pages, publish page and the editor (frame)
@@ -21,7 +21,7 @@ Phases from [MASTER-PLAN.md](MASTER-PLAN.md) section 12. ✅ done · 🟡 in pro
 - [ ] Side-by-side with an in-game screenshot in `docs/preview/`, Mohamed signs off
 - [ ] Visual regression snapshots (after Playwright is approved)
 - [ ] Desktop app shows the same preview
-- [ ] Font: Fontin if its licence allows (now Alegreya SC, OFL)
+- [ ] Font: Fontin if its license allows (now Alegreya SC, OFL)
 
 ## Phase 2: foundations ⬜
 - [ ] filter-core canonical hash per section 5 (sort list values, keyword case, raw_hash) with the tests it asks for
@@ -42,7 +42,7 @@ Phases from [MASTER-PLAN.md](MASTER-PLAN.md) section 12. ✅ done · 🟡 in pro
 
 ## Editor: everything FilterBlade has, and better (owner's request, 2026-12-07) 🟡
 Compared with filterblade.xyz (PoE2), tab by tab:
-- [x] Global one-click edits (Themes): remove sizes, colours, sounds, icons, beams; maximize, shift or scale sizes; transparency (`recipe.global`)
+- [x] Global one-click edits (Themes): remove sizes, colors, sounds, icons, beams; maximize, shift or scale sizes; transparency (`recipe.global`)
 - [x] Global filter themes (Themes): edit a look shared by many rules once
 - [x] Auto-adjust for build: campaign (class) and endgame (weapons and off-hands you use), independent
 - [x] Customize: every rule by section with show/hide, look, reset per rule and per group (Rules tab)

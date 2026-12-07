@@ -19,13 +19,13 @@ Status: ✅ done · 🟡 partial · ⬜ to do · ❓ needs a decision from the o
 
 | Element | poe2filter.com | Ours | Status |
 |---|---|---|---|
-| Page | Dark page; gothic backdrop at the sides; content in a centred dark column | Same layout with a CSS-drawn vaulted backdrop (no game art) | ✅ |
+| Page | Dark page; gothic backdrop at the sides; content in a centered dark column | Same layout with a CSS-drawn vaulted backdrop (no game art) | ✅ |
 | Font | Small caps everywhere (Fontin-like) | Alegreya SC (OFL) for all UI text, Cinzel for titles | ✅ |
 | Top left | "Log in on pathofexile.com"; Output · Examples · About · Help · Feedback | Same links (Log in, Output, Examples, About, Help, Feedback) | ✅ |
 | Top right | "Active filter: ▣ name (Change)" + small icons | Same; Change opens the Filter selector | ✅ |
-| Logo | Large, centred over the backdrop | Our crest, centred | ✅ |
+| Logo | Large, centered over the backdrop | Our crest, centered | ✅ |
 | Nav bar | Icons + tabs: Presets, Rules, Tier Lists, Custom Rules, Cosmetic, Preview · right side: Changelog, Settings, layout, help. Active tab gold-brown | Same tabs, order and icons (our own SVG icons) | ✅ |
-| Section titles | Centred small-caps title + centred one-line subtitle | Same | ✅ |
+| Section titles | Centered small-caps title + centered one-line subtitle | Same | ✅ |
 | Explainer boxes | Gold-bordered boxes, "(I understand, dismiss)", × | Same, remembered per box | ✅ |
 | Bottom bar | Sticky: pin · Import ▾ · Select game folder (blue) · Log in to sync · Copy to clipboard · link ▾ · ↑ · Reset | Same buttons and order; no filter name down there | ✅ |
 | Filter Output | Docked panel under the page, "Filter Output ▾", dock left/right/bottom, close | Docked at the bottom, opens and closes, jump to a line | 🟡 (no side docking) |
@@ -39,7 +39,7 @@ Status: ✅ done · 🟡 partial · ⬜ to do · ❓ needs a decision from the o
 | Game mode & economy: League / Hardcore / SSF checkboxes. NeverSink ships no HC/SSF variants; SSF lowers the strictness one step | 🟡 (SSF done; no Hardcore option, NeverSink has no HC version) |
 | Text under the tiles describing what the preset does | ✅ |
 | Customize Styles: live label strip on a ground (top currency, uniques, gear, gold), "Change top-tier label styles", "Transparent gold" | ✅ |
-| Tiered label styles: Label colours (Default / Accent, neutral / Accent, tiered), Label sizes (Default / Larger / Increasing), Starting tier slider, Default size slider | ✅ |
+| Tiered label styles: Label colors (Default / Accent, neutral / Accent, tiered), Label sizes (Default / Larger / Increasing), Starting tier slider, Default size slider | ✅ |
 | Select your class: Warrior, Mercenary, Ranger, Huntress, Monk, Witch, Sorceress, Druid. During the campaign it hides normal and magic weapons the class can't use (our own drawn emblems, not portraits) | ✅ |
 | NeverSink style (Normal, Dark Mode, Vaal, …) | ✅ (moves to Presets) |
 
@@ -55,8 +55,8 @@ Status: ✅ done · 🟡 partial · ⬜ to do · ❓ needs a decision from the o
 
 | Feature | Status |
 |---|---|
-| Sub-tabs: Currency, Uniques, Chance Bases, Gear Bases, Jewellery Bases, Items, Mods | ✅ (Currency, Uniques, Chance Bases, Gear Bases, Jewellery Bases, Items; Mods ⬜) |
-| Columns S (purple) · A (red) · B (orange) · C (yellow) · D (white) · E (visible) · F (hidden), coloured header bars (ranked from NeverSink's own importance tags) | ✅ (no price thresholds yet, see §9) |
+| Sub-tabs: Currency, Uniques, Chance Bases, Gear Bases, Jewelry Bases, Items, Mods | ✅ (Currency, Uniques, Chance Bases, Gear Bases, Jewelry Bases, Items; Mods ⬜) |
+| Columns S (purple) · A (red) · B (orange) · C (yellow) · D (white) · E (visible) · F (hidden), colored header bars (ranked from NeverSink's own importance tags) | ✅ (no price thresholds yet, see §9) |
 | Items grouped by category inside each column (Currency, Ancient Runes, Delirium, Omens, …) | ✅ |
 | Drag and drop between tiers; ↺ to undo one item; "Reset changed tiers" / "Reset all changed tiers" | ✅ (also tap-to-move on phones) |
 | Search ("Find an item") | ✅ |
@@ -79,7 +79,7 @@ Status: ✅ done · 🟡 partial · ⬜ to do · ❓ needs a decision from the o
 |---|---|
 | Label size slider (whole filter) | ✅ |
 | Drop tier styles: Currency / Items / Uniques / Chance Bases; rows S…F with threshold, Hide, Highlight (beam + icon), Sound, Example label, "…" full editor | ✅ (for all six pages) |
-| Smaller & transparent hidden items: Equipment (Gear, Jewellery, Flasks & Charms), Currency, Stacked currency (Gold, Verisium), Gems, Uniques | 🟡 (per page: Gear, Jewellery, Other equipment, Currency, Uniques) |
+| Smaller & transparent hidden items: Equipment (Gear, Jewelry, Flasks & Charms), Currency, Stacked currency (Gold, Verisium), Gems, Uniques | 🟡 (per page: Gear, Jewelry, Other equipment, Currency, Uniques) |
 | Custom cosmetic rules (+ explainer about Continue) | ✅ |
 | Cosmetic presets; Skin gallery button | ✅ |
 
