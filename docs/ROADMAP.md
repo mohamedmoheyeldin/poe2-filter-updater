@@ -47,13 +47,14 @@ Compared with filterblade.xyz (PoE2), tab by tab:
 - [x] Auto-adjust for build: campaign (class) and endgame (weapons and off-hands you use), independent
 - [x] Customize: every rule by section with show/hide, look, reset per rule and per group (Rules tab)
 - [x] Simulate: random loot, item library, paste an item from the game, design an item, area level (Preview tab)
-- [ ] Customize: top-level categories like FilterBlade's (Currency & Rewards, Endgame, Campaign, Miscellaneous) with item icons (our own icons, no game art)
-- [ ] Simulate: click any dropped item to edit its rule in place (now Ctrl+click opens the rule)
-- [ ] Review changes: one page listing every change, each with undo (now "Only my changes" in the output)
-- [ ] Filter structure view and "test a local .filter file" (Advanced)
-- [ ] Game mode switch (Softcore / Hardcore / SSF) next to strictness (SSF exists as a checkbox)
-- [ ] Start page "Get started" cards in the editor (Auto-adjust, Strictness, Customize, Style, Export)
-- [ ] Modules: reusable sets of changes (we have skins; extend to "modules" with publisher keys)
+- [x] Customize: top-level categories (Currency & Rewards, Endgame, Campaign, Miscellaneous) with our own icons, sticky section list
+- [x] Simulate: click any dropped item to edit its rule in place (Ctrl+click still opens it in the output)
+- [x] Review changes: Changelog › Your changes lists every change (tier moves, looks, mods, global edits, custom rules), each with Undo
+- [x] Advanced tab: filter structure, test a local .filter file (syntax, base, what it changes), modules
+- [x] Game mode switch: Trade league / Solo Self-Found (Hardcore drops are the same as Softcore, so no separate filter)
+- [x] "Get started" cards at the top of Presets
+- [x] Modules (saved in the browser, added to any filter)
+- [ ] Share modules with others (publisher keys), item art icons for each rule group (our own drawings)
 
 ## Phase 5: build-based filters ⬜
 ## Phase 6: GGG integration (future only, see FUTURE-GGG.md) ⏸
