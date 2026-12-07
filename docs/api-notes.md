@@ -34,7 +34,7 @@ Source: <https://www.pathofexile.com/developer/docs> (overview, authorization, A
 | Too many 4xx | Apps with many 401/403/429s in a short time get restricted | 401 stops the account (`needs_reconnect`), 404 retries once, no retry on 400 |
 | Rate limits | Dynamic; parse `X-Rate-Limit-*` and `Retry-After` | One global throttle follows the headers and backs off |
 | User-Agent | `OAuth {clientId}/{version} (contact: {contact})` | Same |
-| Third-Party Notice | "This product isn't affiliated with or endorsed by Grinding Gear Games in any way." in a visible place | Labelled "Third-Party Notice" on every web page, the beta page, the app and the README |
+| Third-Party Notice | "This product isn't affiliated with or endorsed by Grinding Gear Games in any way." in a visible place | Labelled "Third-Party Notice" in a visible place on every page and in the app: "This site (app) is fan-made and not affiliated with Grinding Gear Games in any way." (GGG asks for "some form of" their sentence.) |
 | Branding | Don't look official or use GGG/game logos like official platforms | No GGG logos; own icon and name |
 | Limits on filter size, count, name length | Not documented | Still to measure (table above) |
 
