@@ -50,7 +50,7 @@
 | 3 | Save and publish pipeline (validation, duplicates, R2 layout, changes feed) | done (API: `/api/publish`, `/api/filters`, `/download/filter/<id>`, ratings, reports, charts, `/api/changes`; 7 integration tests) |
 | 4 | Community: filter pages, browse/search, downloads, ratings, reports, charts | API done; pages to do (React, after the design system) |
 | 5 | Admin panel: sources, import history, pause/re-run | to do |
-| 5b | Design system: PoE2 theme tokens, Untitled UI free (React + Tailwind v4 + React Aria), `/design-system` page | next |
+| 5b | Design system: PoE2 theme tokens, Untitled UI free (React + Tailwind v4 + React Aria), `/design-system` page | done: open http://localhost:8788/design-system (component tests: next) |
 | 6 | Previews: sounds, more backgrounds, compare mode, item search; shared component | to do |
 | 7 | Builder: simple mode, raw view, version history, onboarding (3 questions) | to do |
 | 8 | Wording: account sync "Coming soon", About page | to do |
@@ -89,3 +89,30 @@
   - **Known gap:** the current editor's Gallery and Publish buttons still call the old gallery API.
     They're rebuilt on the new API in the React pages (task 5b/4).
   - Tests: `npx vitest run` (150 pass). Local database migrated; http://localhost:8788 restarted.
+- **2026-12-07:** Task 5b, the design system:
+  - **`web/`** is a new front end (Vite 8, React 19, TypeScript, Tailwind v4, React Aria). It builds
+    into `cloud/public/app/`, and the Worker serves it for React routes (today `/design-system`).
+  - **Untitled UI (free, MIT):** all free base, application and marketing components were added with
+    their CLI (`npx untitledui@latest add --all --type … -y`). No PRO components were added.
+    - The CLI mis-detected the project as Next.js and added a PostCSS config. Removed: we use
+      Tailwind's Vite plugin.
+    - Two vendor fixes: removed their unused `rtl-demo.tsx`; table row props needed
+      `onBlur`/`onFocus` omitted for the current React Aria types.
+  - **Tokens:** `web/src/styles/poe2-theme.css` is the one token file: warm neutral and bronze
+    scales override Untitled's, plus status, rarity, beam and map-icon colours, fonts (Inter UI,
+    Cinzel headings, Alegreya SC labels; all OFL, self-hosted) and a reduced-motion rule.
+  - **Custom components** (`web/src/components/poe2/`): ItemLabel, MinimapIcon, BeamEffect,
+    SoundPicker/SoundPlayButton (synthesized approximate chimes), ColorPicker, LootPreview
+    (6 drawn backgrounds incl. snow and busy fight, loading/empty states), TierEditor, RuleCard,
+    FilterCard (+ skeleton), RatingStars, ReportButton, DiffView, TierListBoard,
+    StrictnessSelector, ClassAscendancyPicker, GameStagePicker, UpdatePrompt.
+  - **Shared engine additions:** `cloud/src/filter/look.ts` (label drawing maths, used by the old
+    editor too) and `sound.ts`.
+  - **Dependencies added (web/):** react, react-dom, react-aria-components, react-aria,
+    tailwindcss, @tailwindcss/vite, tailwind-merge, tailwindcss-animate,
+    tailwindcss-react-aria-components, @tailwindcss/typography, @untitledui/icons,
+    @untitledui/file-icons, motion, recharts, embla-carousel-react, react-hook-form, input-otp,
+    @internationalized/date, vite, @vitejs/plugin-react, typescript. Several are pulled in by
+    Untitled components we may not use; pruning is a later clean-up.
+  - **Local:** http://localhost:8788 runs `wrangler dev`, plus `vite build --watch` in `web/`, so
+    React changes appear there on refresh.
