@@ -201,3 +201,9 @@
 - **About:** a Credits section lists every public work used, with licences checked from the packages:
   NeverSink MIT, Untitled UI MIT, React MIT, React Aria Apache-2.0, Tailwind MIT, Vite MIT,
   Tauri MIT/Apache-2.0, fonts SIL OFL.
+
+## 2026-12-07 — editor: version history, first-visit setup
+- Version history (Changelog tab): a restorable copy is saved in the browser whenever the filter is downloaded, saved to a file or published, plus a "Save this version now" button. Up to 30 per filter; Restore saves the current one first.
+- First visit to the editor: three questions (where you are in the game, class, look), then the Preview opens. Shown once; skipped for forks and saved filters.
+- "Undo all changes" now also clears mod lists and font size changes.
+- Presets use the shared class/weapon list.
