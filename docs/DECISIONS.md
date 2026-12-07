@@ -13,6 +13,10 @@ Dated. **Open** items need Mohamed's answer; nothing irreversible is decided wit
 - **Desktop app stack (plan section 3):** Tauri 2 (web front end), so it can show the shared preview page directly.
 - **Home page preview** fetches NeverSink's real strict filter from `/api/editor/base`. While the beta gate is on in production that route is closed to the public, so visitors see the hand-made fallback pile.
 
+- **Filter header (owner's request):** filters made here get our header (name, version from 0.1.0, author PoE2 Filters, co-author the player, our links). NeverSink's filter is MIT-licensed, which requires keeping his copyright line and the licence text in copies, so they stay in a "Based on" section at the end of the header. Plain NeverSink downloads (desktop app) keep his original header.
+- **Class medallions** are our own symbols drawn in the game site's style. GGG's class art and emblems aren't used (no permission).
+- **Privacy policy and terms** rewritten to match the product with sign-in parked (no accounts). Real-money trading lines removed at the owner's request.
+
 ### Open
 1. **Publishing, rating and reporting are closed** while sign-in is parked, because they were built on GGG accounts. The plan's answer is publisher keys (Phase 4). Do you want that brought forward (it's mostly back-end work on the existing pipeline), or is it fine closed until then? The publish page says publishing "isn't open yet" and won't need an account.
 2. **"Account sync is coming" on the About page.** Plan 0.6 says no "coming soon" sync promises unless you ask; you asked for this text earlier. Keep it or remove it? It's still there, plus the FAQ "Can I sync filters to my Path of Exile account?".

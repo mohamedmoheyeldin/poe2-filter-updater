@@ -12,9 +12,13 @@ Plan: [MASTER-PLAN.md](MASTER-PLAN.md) (v3). Phase 0 done, Phase 1 (preview) in 
 | Shared filter engine | Parse/serialize (lossless), recipes (changes on top of NeverSink), matcher, diff, fingerprint, summaries, label look, grounds, sounds. Used by the Worker, the editor and the React site. | `cloud/src/filter`, `cloud/src/shared` |
 | Website pages | React 19 + Vite + Tailwind v4 + Untitled UI (free) + React Aria. Built into `cloud/public/app`. | `web/` |
 | Editor | Vanilla TypeScript (esbuild bundle), laid out like poe2filter.com's editor. Its Preview tab shows the shared React scene in a frame (`/embed/preview`). | `cloud/src/editor`, `cloud/public/editor.*` |
-| Static pages | Privacy, terms, contact, the old dashboard. | `cloud/public/*.html` |
+| Static pages | Only the parked dashboard and the 404 fallback; contact, privacy and terms are React pages now. | `cloud/public/*.html` |
 
 ## What works
+
+- **One theme:** React pages and the editor share header, fonts (Inter, Cinzel; Alegreya SC for labels), colours, buttons and footer. Same tab title on every page and the app window.
+- **Filter header:** `cloud/src/filter/header.ts` brands every generated filter (name, version, author, co-author, links, NeverSink MIT notice). Editor › Settings › Filter details.
+- **Class medallions:** `cloud/src/shared/class-emblems.ts`, editor presets, onboarding, React `ClassMedal`.
 
 - **Preview (new, 2026-12-07):** one scene for the home page, filter pages, publish page and the editor.
   - Loot scattered over our own canvas ground (6 scenes, plus the player's own screenshot).
@@ -28,7 +32,7 @@ Plan: [MASTER-PLAN.md](MASTER-PLAN.md) (v3). Phase 0 done, Phase 1 (preview) in 
 - **Admin panel** (`/admin`): sources, import history, reports queue, numbers. Tester code + `ADMIN_TESTERS`. Signed-in view not yet checked by Mohamed.
 - **NeverSink release tracking:** 30-minute cron, release stored in parts through the queue, keeps 3 releases, "what moved" between the last two.
 - **Desktop app:** NeverSink downloads and installs, update checks.
-- **Tests:** 160 Worker tests (`cloud`, `npx vitest run`), 15 web tests (`web`, `npx vitest run`). Typechecks: `cloud: npm run typecheck`, `web: npx tsc -b`.
+- **Tests:** 161 Worker tests (`cloud`, `npx vitest run`), 15 web tests (`web`, `npx vitest run`). Typechecks: `cloud: npm run typecheck`, `web: npx tsc -b`.
 
 ## Parked (behind `FEATURE_POE_SYNC`, off)
 
