@@ -40,6 +40,21 @@ Phases from [MASTER-PLAN.md](MASTER-PLAN.md) section 12. ✅ done · 🟡 in pro
 - [x] Admin behind Cloudflare Access: code ready (`cloud/src/admin/access.ts`); switch on in the dashboard (Mohamed)
 - [x] Desktop app: import the key (keychain)
 
+## Editor: everything FilterBlade has, and better (owner's request, 2026-12-07) 🟡
+Compared with filterblade.xyz (PoE2), tab by tab:
+- [x] Global one-click edits (Themes): remove sizes, colours, sounds, icons, beams; maximize, shift or scale sizes; transparency (`recipe.global`)
+- [x] Global filter themes (Themes): edit a look shared by many rules once
+- [x] Auto-adjust for build: campaign (class) and endgame (weapons and off-hands you use), independent
+- [x] Customize: every rule by section with show/hide, look, reset per rule and per group (Rules tab)
+- [x] Simulate: random loot, item library, paste an item from the game, design an item, area level (Preview tab)
+- [ ] Customize: top-level categories like FilterBlade's (Currency & Rewards, Endgame, Campaign, Miscellaneous) with item icons (our own icons, no game art)
+- [ ] Simulate: click any dropped item to edit its rule in place (now Ctrl+click opens the rule)
+- [ ] Review changes: one page listing every change, each with undo (now "Only my changes" in the output)
+- [ ] Filter structure view and "test a local .filter file" (Advanced)
+- [ ] Game mode switch (Softcore / Hardcore / SSF) next to strictness (SSF exists as a checkbox)
+- [ ] Start page "Get started" cards in the editor (Auto-adjust, Strictness, Customize, Style, Export)
+- [ ] Modules: reusable sets of changes (we have skins; extend to "modules" with publisher keys)
+
 ## Phase 5: build-based filters ⬜
 ## Phase 6: GGG integration (future only, see FUTURE-GGG.md) ⏸
 ## Phase 7: extras ⬜

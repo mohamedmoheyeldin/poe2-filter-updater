@@ -8,6 +8,7 @@
 
 Phase 1, preview overhaul (plan section 7). The new scene is in. Next steps, in order:
 
+0. Owner wants the editor to have everything FilterBlade has and look better: work through ROADMAP "Editor: everything FilterBlade has" (open items).
 0. Follow [DESIGN-RULES.md](DESIGN-RULES.md) on every page. Next pages to bring in line: the editor's other tabs (Rules, Tier Lists, Custom Rules, Cosmetic, Settings), filters/charts/about.
 1. Mohamed reviews the preview at http://localhost:8788 (home page and editor › Preview) and sends an in-game screenshot for the side-by-side comparison (`docs/preview/`).
 2. Phone-width pass (scene height, label scale, minimap size at 375 px).
@@ -20,7 +21,7 @@ Phase 1, preview overhaul (plan section 7). The new scene is in. Next steps, in 
 ```
 # Worker + editor (cloud/)
 npm run typecheck            # Worker and editor
-npx vitest run               # 170 tests, Workers runtime, mock GGG + GitHub
+npx vitest run               # 175 tests, Workers runtime, mock GGG + GitHub
 npx wrangler d1 migrations apply DB --local   # after adding a migration (local only)
 SKIP_WEB_BUILD=1 node scripts/build-editor.mjs   # editor bundle only
 
