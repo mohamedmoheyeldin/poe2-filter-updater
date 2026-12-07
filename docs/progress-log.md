@@ -219,3 +219,6 @@
 - Tests: `cloud/test/admin.test.ts` (158 pass).
 - Not built yet: using URL sources as editor bases (they are stored and tracked only).
 - `.github/workflows/website.yml`: run-by-hand only (workflow_dispatch). Web typecheck + tests, Worker/editor typecheck, full build, Worker tests, and the built `cloud/public` kept as a download for 14 days. No deploy, no secrets. Note: GitHub only shows "Run workflow" once the file is on the default branch (main), so it becomes usable after website-v2 is merged.
+
+## 2026-12-07 — master plan v3: preview overhaul, sign-in parked, living docs
+- Owner's plan saved as docs/MASTER-PLAN.md; living docs added (STATUS, HANDOFF, ROADMAP, DECISIONS, DEPENDENCIES, CHANGELOG, FUTURE-GGG). From now on those are the source of truth; this log stays as history.
