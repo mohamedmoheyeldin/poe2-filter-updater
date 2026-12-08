@@ -1,4 +1,4 @@
-# Website v2: filter editor (branch `website-v2`)
+# Website v2: filter editor (branch `dev`, formerly `website-v2`)
 
 Goal: a free filter editor on poe2filters.com that looks and works at least as well as
 poe2filter.com and FilterBlade, built on NeverSink's filters, with every feature kept up to date

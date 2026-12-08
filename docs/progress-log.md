@@ -1,9 +1,9 @@
-# Progress log (branch `website-v2`)
+# Progress log (branch `dev`, called `website-v2` until 2026-12-08)
 
 ## Summary (read this first)
 
-- **Working branch:** `website-v2`, pushed to GitHub after each task. Never merged into `main`,
-  nothing deployed. Pushing this branch triggers no GitHub Actions (they run on `main`, tags and pull
+- **Working branch:** `dev` (was `website-v2`). New work goes to `dev` through pull requests; only Eldin
+  promotes `dev` to `main`, which deploys. Pushing this branch triggers no GitHub Actions (they run on `main`, tags and pull
   requests only).
 - **Try it locally:**
   - `cd cloud && npm run dev:local` starts the site on http://localhost:8788.
