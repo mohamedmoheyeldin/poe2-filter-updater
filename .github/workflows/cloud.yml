@@ -8,7 +8,7 @@ on:
   push:
     branches: [main]
     tags: ['cloud-v*']
-    paths: ['cloud/**', '.github/workflows/cloud.yml']
+    paths: ['cloud/**', 'web/**', '.github/workflows/cloud.yml']
   # Every pull request runs the tests: they're a required check on main.
   pull_request:
   workflow_dispatch:
@@ -72,6 +72,12 @@ jobs:
           node-version: lts/*
       - run: npm ci
         if: steps.creds.outputs.ok == 'true'
+      # wrangler deploy builds the React pages (web/ -> public/app) only when web/ is installed;
+      # without this the new pages (/about, /desktop, ...) are left out and 404.
+      - name: Install the website pages (web)
+        if: steps.creds.outputs.ok == 'true'
+        working-directory: web
+        run: npm ci
       - name: Apply D1 migrations
         if: steps.creds.outputs.ok == 'true'
         run: npx wrangler d1 migrations apply DB --remote
