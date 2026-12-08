@@ -1,0 +1,55 @@
+# Handoff: if you are a new session, start here
+
+1. Read this file, then [STATUS.md](STATUS.md), then the current phase in [ROADMAP.md](ROADMAP.md). The plan is [MASTER-PLAN.md](MASTER-PLAN.md).
+2. Work on branch `website-v2`. Never commit, merge or push to `main`. Never deploy. Push the branch after each task.
+3. Run the tests before and after changes (below). Update STATUS, ROADMAP, DECISIONS and CHANGELOG as you go.
+
+## Current task
+
+Phase 1, preview overhaul (plan section 7). The new scene is in. Next steps, in order:
+
+0. Owner wants the editor to have everything FilterBlade has and look better: work through ROADMAP "Editor: everything FilterBlade has" (open items).
+0. Follow [DESIGN-RULES.md](DESIGN-RULES.md) on every page. Editor tabs and the website's filters, filter, charts, about, publish and publisher pages are done, all on `cloud/public/tokens.css`. /filters also lists NeverSink's own filters and starter filters by poe2filters.com (`cloud/src/community/listed.ts`, migration 0011). Screenshot the editor with `/editor?tour=0#<tab>` (skips the first-visit questions); wait ~15 s between shots or the local rate limit answers 429.
+0a. Design tokens live in `design/tokens/*.tokens.json`; run `node design/build-tokens.mjs` after changing them (it writes `cloud/public/tokens.css`, `ui/tokens.css` and the list `/design` shows). The design system guide is `docs/design-system/`.
+1. Mohamed reviews the preview at http://localhost:8788 (home page and editor › Preview) and sends an in-game screenshot for the side-by-side comparison (`docs/preview/`).
+2. Phone-width pass (scene height, label scale, minimap size at 375 px).
+3. Controls the plan asks for on the scene itself: strictness, style and phase switches (the editor has them in Presets; the home/filter pages don't yet).
+4. Remove the unused old preview CSS (`.lp-*`) from `cloud/public/editor.css`.
+5. Then Phase 2 (filter-core canonical hash per section 5, game-data) and the desktop app items.
+
+## Commands
+
+```
+# Worker + editor (cloud/)
+npm run typecheck            # Worker and editor
+npx vitest run               # 177 tests, Workers runtime, mock GGG + GitHub
+npx wrangler d1 migrations apply DB --local   # after adding a migration (local only)
+SKIP_WEB_BUILD=1 node scripts/build-editor.mjs   # editor bundle only
+
+# Website pages (web/)
+npx tsc -b
+npx vitest run               # 15 tests
+
+# Local site on http://localhost:8788 (two background processes)
+cd web && npx vite build --watch --logLevel warn
+cd cloud && npm run dev:local        # wrangler dev, gate off, local D1/R2
+cd cloud && npm run dev:seed         # 3 sample publishers + community filters (publisher keys)
+```
+
+## Files touched most recently
+
+- Publisher keys: `cloud/src/community/publishers.ts`, `cloud/migrations/0010_publishers.sql`, `cloud/src/routes/api.ts` (`communityWrite`), `cloud/test/publishers.test.ts`.
+- Website: `web/src/lib/publisher.ts`, `web/src/components/poe2/publisher.tsx`, `web/src/pages/publisher-me.tsx` (/publisher), `web/src/pages/publisher.tsx` (/p/<id>), publish and filter pages, admin moderation.
+- Editor: `cloud/src/editor/state.ts` (sends the key), `views/settings.ts` (Publisher profile panel), `views/gallery.ts` (own filter opens as a new version).
+- `web/src/components/poe2/loot-preview.tsx`: the scene (layout, beams, minimap, options).
+- `web/src/styles/poe2-theme.css`: `.lp2-*` scene styles.
+- `cloud/src/filter/ground.ts`: canvas grounds.
+- `web/src/pages/embed-preview.tsx` + `cloud/src/editor/views/preview.ts`: the editor shows the scene in a frame (postMessage).
+- `cloud/src/index.ts`, `cloud/src/util/http.ts`: `/embed/` may be framed by this site only; `FEATURE_POE_SYNC` switch.
+- `web/src/lib/preview.ts`: sample loot and rarity colors; `cloud/src/filter/loot.ts`: random drops (New drop).
+- Item art (website only, display only): `cloud/src/art/icons.ts` reads GGG's public trade data daily and stores its web.poecdn.com image paths in R2 `art/icons.json` (stackable items only; uniques and bases use our drawn icons), `GET /api/icons` serves them, `web/src/lib/item-art.ts` hotlinks them from web.poecdn.com in hover cards and the editor. Never self-host them; credit "Item art © Grinding Gear Games, shown with thanks" (footer, /about#credits). See DESIGN-RULES "Art".
+- /filters: `web/src/components/poe2/filters-preview.tsx` (your filter or a picked one, look picker `?skin=`), `web/src/lib/filter-build.ts` (build and download a filter in any look in the browser).
+
+## Open questions for Mohamed
+
+See [DECISIONS.md](DECISIONS.md). Most urgent: Turnstile keys (instructions there), the "Account sync is coming" text, Fontin license, price source, Playwright.

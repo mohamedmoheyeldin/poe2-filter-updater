@@ -1,0 +1,46 @@
+# Decisions
+
+Dated. **Open** items need Mohamed's answer; nothing irreversible is decided without him.
+
+## 2026-12-07
+
+### Made (reversible)
+- **pathofexile.com sign-in parked** (plan 0.6). `FEATURE_POE_SYNC` var, off in `wrangler.jsonc`, on in tests. Off: `/oauth/*` and `/demo/*` return 404; the editor's "Log in on pathofexile.com", "Log in to sync", the Account settings panel and sign-in texts are hidden; the site header has no "Sign in". Code and tests kept. Turn back on by setting the var to `"on"`.
+- **One preview component.** The React `LootPreview` is used on the website. The editor (vanilla TS) shows it through `/embed/preview` in a same-site frame (postMessage), not a second copy. `/embed/*` pages allow `frame-ancestors 'self'`; every other page stays `'none'`. The desktop app can load the same page.
+- **Preview font:** Alegreya SC (SIL OFL), already self-hosted. Fontin is the game's look but its license must be checked first (see Open).
+- **Preview sounds:** our own synthesized chimes (WebAudio), no game audio.
+- **Preview grounds:** our own canvas art; the player's own screenshot (kept in their browser); `/img/grounds/` only for images Mohamed has the rights to. No game screenshots shipped.
+- **Desktop app stack (plan section 3):** Tauri 2 (web front end), so it can show the shared preview page directly.
+- **Home page preview** fetches NeverSink's real strict filter from `/api/editor/base`. While the beta gate is on in production that route is closed to the public, so visitors see the hand-made fallback pile.
+
+- **Filter header (owner's request):** filters made here get our header (name, version from 0.1.0, author PoE2 Filters, co-author the player, our links). NeverSink's filter is MIT-licensed, which requires keeping his copyright line and the license text in copies, so they stay in a "Based on" section at the end of the header. Plain NeverSink downloads (desktop app) keep his original header.
+- **Class medallions** are our own symbols drawn in the game site's style. GGG's class art and emblems aren't used (no permission).
+- **Privacy policy and terms** rewritten to match the product with sign-in parked (no accounts). Real-money trading lines removed at the owner's request.
+
+- **Publisher keys brought forward** (Mohamed, 2026-12-07). How they fit the working code:
+  - A publisher is a `publishers` row (plan section 11 columns, plus tag, created_ip, last_used_at) and also a `users` row with the same id (`pub_…`, status `publisher`), so filters keep one owner column for publishers and the parked GGG accounts. The sync cron ignores `publisher` rows.
+  - The key (`p2fk_` + 32 random bytes) goes in an `X-Publisher-Key` header; only SHA-256(pepper:key) is stored. Browsers never send it on their own, so no CSRF token is needed; changes from other sites' pages are refused by Origin.
+  - Display names aren't unique; the 4-character tag is shown with them. Names can't contain `#` and a few names are reserved (PoE2 Filters, NeverSink, admin, GGG…).
+  - Avatars: the class medallions, or a pattern generated from the profile id. No uploads.
+  - Ratings and reports need no account: one per publisher, signed-in account, or hashed IP. `ratings.account_uuid` became `rater` and `reports.account_uuid` became `reporter` (migration 0010).
+  - Turnstile is checked only when the `TURNSTILE_SECRET` secret is set, so tests and local dev work without it.
+  - Admin "hide" is a new filter status `hidden` (reversible); "take down" still sets `removed`.
+- **To switch Turnstile on** (Mohamed): in the Cloudflare dashboard, Turnstile › Add widget for poe2filters.com (managed mode). Put the site key in `cloud/wrangler.jsonc` as `TURNSTILE_SITE_KEY`, then run `cd cloud` and `npx wrangler secret put TURNSTILE_SECRET` and paste the secret key when asked.
+
+- **Cloudflare Access for admin** (code ready, 2026-12-07): when `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD` are set, `/api/admin/*` only accepts a verified Access login (RS256 token checked in `cloud/src/admin/access.ts`), optionally only `ACCESS_ADMINS` emails. To switch it on (Mohamed): Cloudflare dashboard › Zero Trust › Access › Applications › Add a self-hosted application for `poe2filters.com/admin` and `poe2filters.com/api/admin`, policy "Allow" your email. Copy the Application Audience (AUD) tag and your team domain (`https://<team>.cloudflareaccess.com`) into `cloud/wrangler.jsonc` (`ACCESS_AUD`, `ACCESS_TEAM_DOMAIN`, and your email in `ACCESS_ADMINS`). None of these are secrets.
+- **Design rules** written down in [DESIGN-RULES.md](DESIGN-RULES.md) (owner's request): headings in the home hero's Cinzel style, body text 18px everywhere.
+- **Home page as a story** (owner's request, modeled on poe2filter.com's anniversary page): chapters of what really happened, no invented stats or dates.
+- **Preview pile layout** like poe2filter.com/preview's (labels stacked in columns beside the player, stacked-rows switch), built with our own code and art.
+
+### Open
+1. **"Account sync is coming" on the About page.** Plan 0.6 says no "coming soon" sync promises unless you ask; you asked for this text earlier. Keep it or remove it? It's still there, plus the FAQ "Can I sync filters to my Path of Exile account?".
+2. **Fontin** for labels: check exljbris's license for web embedding; switch only if it allows it.
+3. **Price data source:** decided by Eldin (2026-12-07): nothing from poe.ninja or other third-party sites. Trade prices are removed and tiers come from NeverSink. GGG's own public Currency Exchange history (web.poecdn.com/api/currency-exchange/poe2) is the only candidate if prices come back.
+4. **Playwright:** OK to install browsers for end-to-end and visual tests?
+5. **Data model differences vs plan section 11** (working code kept):
+   - Owners: `publishers` now exists (Phase 4 brought forward); each publisher is also a `users` row, so `filters.owner_uuid` covers publishers and the parked GGG accounts.
+   - R2 layout is `filters/{id}/versions/{v}/filter.filter`, not content-addressed `filters/{raw_hash}.filter`. Duplicates are already refused through the `content_hashes` table, so content-addressing would only save storage. Change it?
+   - Fingerprint (`cloud/src/filter/fingerprint.ts`) sorts the lines inside a rule but not the values inside a list, and doesn't normalize keyword case or store a raw hash. Phase 2 will bring it to section 5.
+   - Downloads are counted in `download_days` (one row per person per day, hashed IP) rather than one aggregated count per filter per day.
+6. **Queues:** the Worker already uses Cloudflare Queues (release download in parts, sync jobs, rebases). Plan section 3 says no queues unless needed: they're needed because a release has more files than one invocation may fetch. Keep?
+7. **Editor:** the plan's section 9 asks for CodeMirror 6 with the preview beside it; the current editor follows poe2filter.com's tabbed layout (your earlier direction). Add a CodeMirror "raw" mode inside it (planned "raw mode"), or replace the editor?

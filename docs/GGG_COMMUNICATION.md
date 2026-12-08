@@ -50,7 +50,7 @@ What that means for you:
 > - Website: https://poe2filters.com (privacy: https://poe2filters.com/privacy)
 > - The site is in a private beta while I wait for approval. Reviewer access code: `<REVIEWER CODE>`
 >   (enter it on the "Private beta" page, or in the desktop app's Cloud Sync panel). Until you approve
->   the app, "Connect Path of Exile" uses a clearly labelled practice sign-in and a simulated API,
+>   the app, "Connect Path of Exile" uses a clearly labeled practice sign-in and a simulated API,
 >   so you can try the whole flow; nothing touches your servers.
 > - Source: <GitHub link>
 > - Client type: confidential (all API calls are made server-side; the desktop app never contacts your API and contains no credentials)
