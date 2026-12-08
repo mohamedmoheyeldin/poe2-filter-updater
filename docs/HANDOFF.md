@@ -1,7 +1,7 @@
 # Handoff: if you are a new session, start here
 
 1. Read this file, then [STATUS.md](STATUS.md), then the current phase in [ROADMAP.md](ROADMAP.md). The plan is [MASTER-PLAN.md](MASTER-PLAN.md).
-2. Work on branch `website-v2`. Never commit, merge or push to `main`. Never deploy. Push the branch after each task.
+2. Work on a `feature/<short-name>` branch made from `dev` and open the pull request against `dev`. Never commit, merge or push to `main` (only Eldin promotes `dev` to `main`, which deploys). Never deploy.
 3. Run the tests before and after changes (below). Update STATUS, ROADMAP, DECISIONS and CHANGELOG as you go.
 
 ## Current task

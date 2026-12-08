@@ -1,6 +1,6 @@
 # Status
 
-Branch `website-v2` (never `main`). Updated 2026-12-07. Latest commit: see `git log -1`.
+Branch `dev` (never `main`; `dev` replaced `website-v2` on 2026-12-08). Updated 2026-12-07. Latest commit: see `git log -1`.
 Plan: [MASTER-PLAN.md](MASTER-PLAN.md) (v3). Phase 0 done, Phase 1 (preview) in progress, Phase 4 publisher keys brought forward and built.
 
 ## Stack and layout
