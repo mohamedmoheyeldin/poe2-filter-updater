@@ -140,66 +140,98 @@ function render() {
   $("keep-edits").checked = sel.keep_edits;
   renderKeepRunning();
 
-  renderInGameNames();
+  $("levels-section").hidden = sel.styles.size === 0;
   renderChanges();
-
-  const count = sel.styles.size * sel.levels.size + sel.site.length;
-  const installedBefore = view.state.installed.length > 0 || Object.keys(view.state.site || {}).length > 0;
-  $("install").textContent = count === 0
-    ? "Remove Installed Filters"
-    : installedBefore ? `Save & Update ${count} Filter${count === 1 ? "" : "s"}` : `Install ${count} Filter${count === 1 ? "" : "s"}`;
+  renderPlan();
 
   const st = view.state;
-  if (st.last_check) {
-    const when = new Date(st.last_check * 1000).toLocaleString();
-    setStatus(`Last check ${when}: ${st.last_result}`, st.last_ok ? "" : "bad");
+  // After a Save this session the status shows its result; otherwise only when the filters were
+  // last brought up to date (or what went wrong last time).
+  if (!statusFresh && st.last_check) {
+    if (st.last_ok) setStatus(`Your filters were last updated ${ago(st.last_success || st.last_check)}.`);
+    else setStatus(`The last update didn't work: ${st.last_result}`, "bad");
   }
   $("footer").textContent = view.release + (st.commit ? ` · NeverSink's filters at ${st.commit.slice(0, 7)}` : "");
   renderSiteChosen();
 }
 
-// The game lists filters by file name without ".filter".
-function renderInGameNames() {
-  const names = view.state.installed
-    .filter((f) => f.endsWith(".filter"))
-    .map((f) => f.slice(0, -".filter".length).trim())
-    .sort();
-  const siteFiles = Object.values(view.state.site || {}).sort((a, b) => a.file.localeCompare(b.file));
-  $("ingame").hidden = names.length + siteFiles.length === 0;
-  const list = $("ingame-list");
-  list.replaceChildren();
-  for (const f of siteFiles) {
-    const n = f.file.replace(/\.filter$/i, "");
-    list.append(copyTile(n, [el("span", "name", f.name), el("span", "desc", "From poe2filters.com")]));
-  }
-  for (const n of names) {
-    // "NeverSink's filter 2 - 3-STRICT (darkmode)" -> level 3 "Strict", style "Dark Mode"
-    const m = / - (\d+)-([A-Z-]+)(?:\s*\(([^)]+)\))?\s*$/.exec(n);
-    const styleKey = m && m[3] ? `(STYLE) ${m[3].toUpperCase().replace(/\s+/g, "")}` : "";
-    const info = STYLE_INFO[styleKey] || { name: m && m[3] ? titleCase(m[3]) : "Normal", fg: "#ddd", bg: "#222", bd: "#888" };
-    // An exact copy of this style's label from the Filters list above.
-    const sample = sampleByStyle.has(styleKey) ? sampleByStyle.get(styleKey).cloneNode(true) : sampleLabel(info);
-    list.append(copyTile(n, [
-      el("span", "name", info.name),
-      el("span", "desc", m ? `${m[1]} · ${titleCase(m[2])}` : ""),
-      sample,
-    ]));
-  }
+/** The settings as picked on screen right now (what Save sends). */
+function currentSettings() {
+  return {
+    styles: [...sel.styles],
+    levels: [...sel.levels].sort(),
+    folder: sel.folder,
+    schedule: sel.schedule,
+    notify: sel.notify,
+    keep_edits: sel.keep_edits,
+    keep_running: sel.keep_running,
+    site: sel.site,
+  };
 }
 
-/** An installed filter's in-game name: click to copy it. Gold frame, like a chosen style. */
-function copyTile(n, children) {
-  const hint = el("span", "copy-hint", "click to copy");
-  const t = tile("", true, async () => {
-    try {
-      await navigator.clipboard.writeText(n);
-      t.classList.add("copied");
-      hint.textContent = "copied";
-      setTimeout(() => { t.classList.remove("copied"); hint.textContent = "click to copy"; }, 1200);
-    } catch { /* copying is only a convenience */ }
-  }, [...children, el("span", "exact", n), hint]);
-  t.title = "Copy the name to pick in game";
-  return t;
+/** NeverSink's "NeverSink's filter 2 - 3-STRICT (darkmode)" as "Dark Mode · 3 Strict". */
+function neverSinkLabel(n) {
+  const m = / - (\d+)-([A-Z-]+)(?:\s*\(([^)]+)\))?\s*$/.exec(n);
+  if (!m) return n;
+  const styleKey = m[3] ? `(STYLE) ${m[3].toUpperCase().replace(/\s+/g, "")}` : "";
+  const style = (STYLE_INFO[styleKey] || { name: m[3] ? titleCase(m[3]) : "Normal" }).name;
+  return `${style} · ${m[1]} ${titleCase(m[2])}`;
+}
+
+// The Install box shows exactly what Save will leave in the game folder, asked from the app
+// itself (same file names Save uses), so it follows every pick live.
+let planAsk = 0;
+async function renderPlan() {
+  const ask = ++planAsk;
+  let plan;
+  try {
+    plan = await invoke("install_plan", { settings: currentSettings() });
+  } catch {
+    return;
+  }
+  if (ask !== planAsk) return; // a newer pick is already being shown
+  const list = $("plan");
+  list.replaceChildren();
+  for (const f of plan.filters) {
+    const li = el("li");
+    const what = el("span", "what");
+    what.append(
+      el("b", null, f.site_name || neverSinkLabel(f.file)),
+      document.createTextNode(" "),
+      el("span", null, f.site_name ? "· poe2filters.com" : "· NeverSink"),
+    );
+    const exact = el("code", "exact", f.file);
+    exact.title = "The name to pick in game";
+    what.append(el("br"), exact);
+    li.append(what);
+    if (!f.installed) li.append(el("span", "tag fresh", "New"));
+    const copy = el("button", "btn link", "Copy");
+    copy.type = "button";
+    copy.title = "Copy the name to pick in game";
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(f.file);
+        copy.textContent = "Copied";
+        setTimeout(() => { copy.textContent = "Copy"; }, 1200);
+      } catch { /* copying is only a convenience */ }
+    });
+    li.append(copy);
+    list.append(li);
+  }
+  const n = plan.filters.length;
+  const changed = plan.remove.length > 0 || plan.filters.some((f) => !f.installed);
+  $("plan").hidden = n === 0;
+  $("plan-empty").hidden = n !== 0;
+  $("plan-hint").hidden = n === 0;
+  $("plan-remove-box").hidden = plan.remove.length === 0;
+  $("plan-remove-title").textContent = `Save also removes ${plan.remove.length} filter${plan.remove.length === 1 ? "" : "s"} you no longer picked`;
+  $("plan-remove").replaceChildren(...plan.remove.map((r) => el("li", null, r)));
+  const plural = (k) => `${k} Filter${k === 1 ? "" : "s"}`;
+  const btn = $("install");
+  btn.disabled = n === 0 && plan.remove.length === 0;
+  btn.textContent = n === 0
+    ? (plan.remove.length ? `Remove ${plural(plan.remove.length)}` : "Install Filters")
+    : changed ? `Save & Install ${plural(n)}` : `Update ${plural(n)}`;
 }
 
 function renderChanges() {
@@ -239,6 +271,7 @@ function emptyCatalog(text, bad = false) {
   }
 }
 
+let statusFresh = false; // set once a Save ran in this window
 function setStatus(text, cls = "") {
   for (const id of ["status", "settings-status"]) {
     const s = $(id);
@@ -302,18 +335,8 @@ async function install() {
   setStatus("Working…");
   $("log").replaceChildren();
   try {
-    const res = await invoke("apply", {
-      settings: {
-        styles: [...sel.styles],
-        levels: [...sel.levels].sort(),
-        folder: sel.folder,
-        schedule: sel.schedule,
-        notify: sel.notify,
-        keep_edits: sel.keep_edits,
-        keep_running: sel.keep_running,
-        site: sel.site,
-      },
-    });
+    statusFresh = true;
+    const res = await invoke("apply", { settings: currentSettings() });
     adopt(res.view);
     render();
     const r = res.report;

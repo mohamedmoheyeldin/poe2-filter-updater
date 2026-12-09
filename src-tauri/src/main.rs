@@ -59,6 +59,7 @@ fn main() {
             refresh,
             apply,
             set_keep_running,
+            install_plan,
             pick_folder,
             open_folder,
             remove_everything,
@@ -632,6 +633,12 @@ async fn apply(app: tauri::AppHandle, settings: Settings) -> Result<ApplyResult,
         Ok(ApplyResult { report, view: view(&app) })
     })
     .await?
+}
+
+/// What Save would put in the game folder and remove from it, for the picks on screen right now.
+#[tauri::command]
+async fn install_plan(settings: Settings) -> Result<filters::Plan, String> {
+    blocking(move || filters::plan(&settings)).await
 }
 
 #[tauri::command]
