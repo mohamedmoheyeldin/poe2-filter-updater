@@ -1035,11 +1035,11 @@ function setupSite() {
       $("own-input").value = "";
       if (c.code && /[#&?]auto=1\b/.test(text)) {
         // A link copied with Auto strictness: the player asked for the app to keep its strictness
-        // matched, so this turns Match my character on for it (and says so).
+        // matched, so this turns Auto Strictness on for it (and says so).
         if (!match) match = await invoke("match_view");
         const mode = match.settings.mode === "off" ? "switch" : match.settings.mode;
         await saveMatch({ mode, look: `code:${c.code}` });
-        siteMsg("own-status", `“${c.name}” now follows your character: its strictness changes as you level. This turned on Match my character, which reads the game's log file to see your level. Change it or turn it off in Settings.`, "ok");
+        siteMsg("own-status", `“${c.name}” now follows your character: its strictness changes as you level. This turned on Auto Strictness, which reads the game's log file to see your level. Change it or turn it off in Settings.`, "ok");
         return;
       }
       if (!isChosen(c.id)) sel.site.push(c);
@@ -1058,7 +1058,7 @@ function setupSite() {
 }
 init();
 
-// ---------- Settings › Match my character ----------
+// ---------- Settings › Auto Strictness ----------
 // Off by default. The app reads the game's log only while this is on (src-tauri/src/matcher.rs).
 
 const MATCH_MODES = [
@@ -1087,8 +1087,30 @@ function matchMsg(text, cls = "") {
   $("match-status").className = `status ${cls}`;
 }
 
+/** The same message as the notification, in the window, until the player says it's done. */
+function renderReloadNote() {
+  const st = match && match.settings.mode === "switch" ? match.status : null;
+  const at = st ? st.reload_at : 0;
+  const show = !!at && localStorage.getItem("p2f.reloadDone") !== String(at);
+  $("reload-note").hidden = !show;
+  if (show) $("reload-note-text").textContent = `${st.fits || "Your filter"} is ready in "${(st.file || "").replace(/\.filter$/, "")}". In the game, press the reload button next to it in Options > Game > Item Filter.`;
+}
+
+/** The Auto Strictness card at the top of the Filters page: what it is, or what it's doing. */
+function renderAutoPromo() {
+  const on = match && match.settings.mode !== "off";
+  const st = on ? match.status : null;
+  $("auto-promo-text").textContent = !on
+    ? "Pick any filter once, and the app changes its strictness as your character goes from the campaign into maps."
+    : st && st.fits ? `On. ${st.fits} fits your character now${match.settings.mode === "switch" && st.file ? `, in "${st.file.replace(/\.filter$/, "")}"` : ""}.`
+      : "On. Waiting for the game's log.";
+  $("auto-promo-btn").textContent = on ? "Settings" : "Set it up";
+}
+
 function renderMatch() {
   if (!match) return;
+  renderReloadNote();
+  renderAutoPromo();
   const ms = match.settings;
   const modes = $("match-mode");
   modes.replaceChildren();
@@ -1196,6 +1218,7 @@ function pollMatch() {
       match = await invoke("match_view");
       // Don't rebuild the boxes under the player's pointer while they pick something.
       if (!document.activeElement || !document.activeElement.closest("#match-panel select, #match-panel input")) renderMatch();
+      else renderReloadNote();
     } catch { /* shown on the next try */ }
   }, 3000);
 }
@@ -1223,6 +1246,14 @@ async function setupMatch() {
     if (p) saveMatch({ log_file: p });
   });
   $("match-find-log").addEventListener("click", () => saveMatch({ log_file: null }));
+  $("auto-promo-btn").addEventListener("click", () => {
+    document.querySelector('[data-go="settings"]').click();
+    setTimeout(() => $("match-panel").scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+  });
+  $("reload-note-done").addEventListener("click", () => {
+    if (match && match.status) localStorage.setItem("p2f.reloadDone", String(match.status.reload_at));
+    renderReloadNote();
+  });
   $("match-test-notice").addEventListener("click", () => {
     invoke("match_test_notice").then(() => matchMsg("Sent. Look for it where your notifications show.", "ok")).catch((e) => matchMsg(String(e), "bad"));
   });

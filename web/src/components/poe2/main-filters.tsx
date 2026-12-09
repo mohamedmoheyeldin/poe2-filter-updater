@@ -170,8 +170,8 @@ export function MainOptions({ m, choice, onChange, onClose }: { m: Main; choice:
       </p>
       {auto && (
         <p className="mx-auto max-w-3xl text-center text-sm text-secondary">
-          <b>Auto strictness</b> works with the <a className="underline hover:text-primary" href="/desktop#auto-switch">desktop app</a>: it loads {levelName(AUTO_LEVELS.campaign)} in the campaign and {levelName(AUTO_LEVELS.maps)} from maps on (both can be changed in the app), and you press the reload button in the game's options once each time.{" "}
-          {ns ? "In the app, pick NeverSink's filter under Settings, Match my character." : "Copy the link and paste it in the app."} Without the app, Download gives you the {levelName(level)} file, or pick a strictness above.
+          <b>Auto strictness</b> works with the <a className="underline hover:text-primary" href="/auto-strictness">desktop app</a>: it loads {levelName(AUTO_LEVELS.campaign)} in the campaign and {levelName(AUTO_LEVELS.maps)} from maps on (both can be changed in the app), and you press the reload button in the game's options once each time.{" "}
+          {ns ? "In the app, pick NeverSink's filter under Settings, Auto Strictness." : "Copy the link and paste it in the app."} Without the app, Download gives you the {levelName(level)} file, or pick a strictness above.
         </p>
       )}
       <div className="flex flex-wrap items-center justify-center gap-2">

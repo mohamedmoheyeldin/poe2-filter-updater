@@ -523,6 +523,9 @@ pub struct Status {
     pub last_at: u64,
     /// The file in the game folder that holds it.
     pub file: String,
+    /// When the Switch file last changed (seconds since 1970; 0 = not yet): the game needs its
+    /// reload button pressed to use it. The window shows this for players with notifications off.
+    pub reload_at: u64,
 }
 
 pub fn status() -> Option<Status> {
@@ -587,6 +590,9 @@ fn watch() {
                         if wrote {
                             status.last = format!("Wrote {} to \"{}\"", mem.name, mem.file);
                             status.last_at = crate::filters::now();
+                            if ms.mode == Mode::Switch {
+                                status.reload_at = status.last_at;
+                            }
                         }
                     }
                     Err(e) => {

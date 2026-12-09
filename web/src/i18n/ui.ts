@@ -8,6 +8,8 @@ export const UI = {
   skip: { en: "Skip to content", pt: "Pular para o conteúdo", es: "Saltar al contenido", de: "Zum Inhalt springen", ru: "Перейти к содержимому", ko: "본문으로 건너뛰기" },
   nav: {
     "/filters": { en: "Filters", pt: "Filtros", es: "Filtros", de: "Filter", ru: "Фильтры", ko: "필터" },
+    // The feature's name, the same in every language (it's what the app calls it).
+    "/auto-strictness": { en: "Auto Strictness", pt: "Auto Strictness", es: "Auto Strictness", de: "Auto Strictness", ru: "Auto Strictness", ko: "Auto Strictness" },
     "/charts": { en: "Top lists", pt: "Mais populares", es: "Más populares", de: "Bestenlisten", ru: "Топ", ko: "인기 순위" },
     "/editor": { en: "Editor", pt: "Editor", es: "Editor", de: "Editor", ru: "Редактор", ko: "편집기" },
     "/guide": { en: "Guide", pt: "Guia", es: "Guía", de: "Anleitung", ru: "Гайд", ko: "가이드" },
