@@ -151,7 +151,8 @@ function render() {
     if (st.last_ok) setStatus(`Your filters were last updated ${ago(st.last_success || st.last_check)}.`);
     else setStatus(`The last update didn't work: ${st.last_result}`, "bad");
   }
-  $("footer").textContent = view.release + (st.commit ? ` · NeverSink's filters at ${st.commit.slice(0, 7)}` : "");
+  // Only the release name: no build numbers or commit ids (players can't use them).
+  $("footer").textContent = view.release;
   renderSiteChosen();
 }
 
