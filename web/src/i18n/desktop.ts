@@ -45,7 +45,7 @@ export const DESKTOP: Record<Lang, DesktopText> = {
       "On your schedule, the app asks GitHub for the newest version of NeverSink's filters, and this site for new versions of the filters you added here (one tiny request each).",
       "It compares each filter you picked with the file in your game folder and downloads only what changed.",
       "A filter you deleted by mistake comes back. A filter you edited stays as you left it, with **Keep my edits** on.",
-      "Updated while the game is open? Pick the filter again in the options to load it.",
+      "Updated while the game is open? Press the reload button next to the filter in the options to load it.",
     ],
     appTitle: "The app itself",
     app: [
@@ -108,7 +108,7 @@ export const DESKTOP: Record<Lang, DesktopText> = {
       "No horário que você escolheu, o app pergunta ao GitHub pela versão mais nova dos filtros do NeverSink, e a este site por versões novas dos filtros que você adicionou aqui (uma requisição minúscula cada).",
       "Ele compara cada filtro escolhido com o arquivo na pasta do jogo e baixa só o que mudou.",
       "Um filtro que você apagou sem querer volta. Um filtro que você editou fica como você deixou, com **Keep my edits** ativado.",
-      "Atualizou com o jogo aberto? Escolha o filtro de novo nas opções para carregar.",
+      "Atualizou com o jogo aberto? Aperte o botão de recarregar ao lado do filtro nas opções para carregar.",
     ],
     appTitle: "O próprio app",
     app: [
@@ -171,7 +171,7 @@ export const DESKTOP: Record<Lang, DesktopText> = {
       "Según tu horario, la app pregunta a GitHub por la versión más nueva de los filtros de NeverSink, y a este sitio por versiones nuevas de los filtros que añadiste aquí (una petición mínima cada una).",
       "Compara cada filtro elegido con el archivo de la carpeta del juego y descarga solo lo que cambió.",
       "Un filtro que borraste por error vuelve. Un filtro que editaste se queda como lo dejaste, con **Keep my edits** activado.",
-      "¿Se actualizó con el juego abierto? Vuelve a elegir el filtro en las opciones para cargarlo.",
+      "¿Se actualizó con el juego abierto? Pulsa el botón de recargar junto al filtro en las opciones para cargarlo.",
     ],
     appTitle: "La propia app",
     app: [
@@ -234,7 +234,7 @@ export const DESKTOP: Record<Lang, DesktopText> = {
       "Nach deinem Zeitplan fragt die App bei GitHub nach der neuesten Version von NeverSinks Filtern und bei dieser Seite nach neuen Versionen der Filter, die du hier hinzugefügt hast (je eine winzige Anfrage).",
       "Sie vergleicht jeden gewählten Filter mit der Datei in deinem Spielordner und lädt nur herunter, was sich geändert hat.",
       "Ein versehentlich gelöschter Filter kommt zurück. Ein bearbeiteter Filter bleibt, wie du ihn gelassen hast, wenn **Keep my edits** an ist.",
-      "Aktualisiert, während das Spiel läuft? Wähl den Filter in den Optionen erneut, um ihn zu laden.",
+      "Aktualisiert, während das Spiel läuft? Drück in den Optionen den Neu-laden-Knopf neben dem Filter, um ihn zu laden.",
     ],
     appTitle: "Die App selbst",
     app: [
@@ -297,7 +297,7 @@ export const DESKTOP: Record<Lang, DesktopText> = {
       "По вашему расписанию приложение спрашивает у GitHub новую версию фильтров NeverSink, а у этого сайта новые версии фильтров, которые вы добавили отсюда (по одному крошечному запросу).",
       "Оно сравнивает каждый выбранный фильтр с файлом в папке игры и скачивает только то, что изменилось.",
       "Случайно удалённый фильтр вернётся. Изменённый вами фильтр останется как есть, если включено **Keep my edits**.",
-      "Обновилось, пока игра открыта? Выберите фильтр в настройках ещё раз, чтобы загрузить его.",
+      "Обновилось, пока игра открыта? Нажмите кнопку перезагрузки рядом с фильтром в настройках, чтобы загрузить его.",
     ],
     appTitle: "Само приложение",
     app: [
@@ -360,7 +360,7 @@ export const DESKTOP: Record<Lang, DesktopText> = {
       "정한 일정에 따라 앱이 GitHub에 NeverSink 필터의 최신 버전을, 이 사이트에 여기서 추가한 필터의 새 버전을 물어봐요(각각 아주 작은 요청 하나).",
       "고른 필터를 게임 폴더의 파일과 비교해 바뀐 것만 받아요.",
       "실수로 지운 필터는 다시 생겨요. **Keep my edits**가 켜져 있으면 고친 필터는 그대로 남아요.",
-      "게임을 켠 채로 업데이트됐나요? 옵션에서 필터를 다시 고르면 적용돼요.",
+      "게임을 켠 채로 업데이트됐나요? 옵션에서 필터 옆 새로고침 버튼을 누르면 적용돼요.",
     ],
     appTitle: "앱 자체",
     app: [
