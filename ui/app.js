@@ -60,7 +60,7 @@ function changeTag(sec) {
 }
 // App style keys are folder names ("" = Normal, "(STYLE) DARKMODE"); the website uses "NORMAL", "DARKMODE".
 const styleId = (key) => (key ? key.replace("(STYLE)", "").trim() : "NORMAL");
-const sel = { styles: new Set(), levels: new Set(), folder: null, schedule: "daily", notify: true, keep_edits: false, site: [] };
+const sel = { styles: new Set(), levels: new Set(), folder: null, schedule: "daily", notify: true, keep_edits: false, keep_running: true, site: [] };
 
 function titleCase(s) {
   return s.toLowerCase().replace(/(^|[-\s])\w/g, (m) => m.toUpperCase()).replace(/-/g, " ");
@@ -138,6 +138,7 @@ function render() {
 
   $("notify").checked = sel.notify;
   $("keep-edits").checked = sel.keep_edits;
+  renderKeepRunning();
 
   renderInGameNames();
   renderChanges();
@@ -153,8 +154,7 @@ function render() {
     const when = new Date(st.last_check * 1000).toLocaleString();
     setStatus(`Last check ${when}: ${st.last_result}`, st.last_ok ? "" : "bad");
   }
-  $("footer").title = `Version number ${view.version}`;
-  $("footer").textContent = versionName(view.version) + (st.commit ? ` · NeverSink's filters at ${st.commit.slice(0, 7)}` : "");
+  $("footer").textContent = view.release + (st.commit ? ` · NeverSink's filters at ${st.commit.slice(0, 7)}` : "");
   renderSiteChosen();
 }
 
@@ -263,7 +263,38 @@ function adopt(v) {
   sel.schedule = s.schedule;
   sel.notify = s.notify;
   sel.keep_edits = s.keep_edits;
+  sel.keep_running = s.keep_running !== false;
   sel.site = (s.site || []).map((c) => ({ ...c }));
+}
+
+/** Settings › "When you close the window": what closing does, in plain words. */
+function renderKeepRunning() {
+  $("keep-running").checked = sel.keep_running;
+  $("keep-running-hint").textContent = sel.keep_running
+    ? "Closing the window keeps the app in the background. Open it again from its icon, or right-click the icon and pick Quit."
+    : sel.schedule === "manual"
+      ? "Closing the window quits the app completely. Nothing runs in the background or starts when you sign in."
+      : "Closing the window quits the app completely: nothing runs in the background or starts when you sign in, so your filters only update while the app is open.";
+}
+
+/** Applied right away: the tray icon and the start-at-login entry follow the choice. */
+async function setKeepRunning(e) {
+  const on = e.target.checked;
+  e.target.disabled = true;
+  try {
+    await invoke("set_keep_running", { on });
+    sel.keep_running = on;
+    renderKeepRunning();
+    const st = $("keep-running-status");
+    st.textContent = on ? "Saved. The app will stay in the background when you close it." : "Saved. Closing the window now quits the app and stops everything it runs.";
+    st.className = "status ok";
+  } catch (err) {
+    e.target.checked = !on;
+    $("keep-running-status").textContent = String(err);
+    $("keep-running-status").className = "status bad";
+  } finally {
+    e.target.disabled = false;
+  }
 }
 
 async function install() {
@@ -279,6 +310,7 @@ async function install() {
         schedule: sel.schedule,
         notify: sel.notify,
         keep_edits: sel.keep_edits,
+        keep_running: sel.keep_running,
         site: sel.site,
       },
     });
@@ -324,6 +356,7 @@ async function init() {
   $("install").addEventListener("click", install);
   $("notify").addEventListener("change", (e) => { sel.notify = e.target.checked; });
   $("keep-edits").addEventListener("change", (e) => { sel.keep_edits = e.target.checked; });
+  $("keep-running").addEventListener("change", setKeepRunning);
   $("remove-all").addEventListener("click", removeEverything);
   $("appupdate-btn").addEventListener("click", installAppUpdate);
   setupAbout();
@@ -374,10 +407,8 @@ async function removeEverything() {
 // it so nothing restarts under your hands. Where the app can't replace itself (a .deb or .rpm
 // install), the bar points to the download page instead.
 let appUpdate = null;
-/** The name players see for this version (Eldin: "Beta V1"). The updater keeps comparing the real
-    version number (tauri.conf.json); set the name for each release here. */
-const RELEASE_NAMES = { "0.3.0": "Beta V1" };
-const versionName = (v) => RELEASE_NAMES[v] || `Version ${v}`;
+// Players only ever see the release name (view.release, "Beta V1"), never the build number the
+// updater compares. The name is set in src-tauri/src/main.rs (RELEASE_NAME).
 const LAST_APP_CHECK = "poe2f.app.lastCheck";
 
 function aboutStatus(text, cls = "") {
@@ -395,15 +426,15 @@ function showAppState() {
   const tb = $("tb-version");
   const state = $("about-state");
   if (appUpdate) {
-    tb.textContent = `Update: ${appUpdate.version}`;
+    tb.textContent = "Update ready";
     tb.classList.add("new");
     $("nav-dot").hidden = false;
-    state.textContent = `${appUpdate.version} is available`;
+    state.textContent = "A new version is available";
     $("about-install").hidden = false;
-    $("about-install").textContent = appUpdate.can_install ? `Update now to ${appUpdate.version}` : "Open the download page";
+    $("about-install").textContent = appUpdate.can_install ? "Update now" : "Open the download page";
     state.className = "tag fresh";
   } else {
-    tb.textContent = view ? versionName(view.version) : "";
+    tb.textContent = view ? view.release : "";
     $("about-install").hidden = true;
     tb.classList.remove("new");
     $("nav-dot").hidden = true;
@@ -428,12 +459,12 @@ async function checkAppUpdate(atStart = false) {
     if (!u) return;
     $("appupdate").hidden = false;
     if (!u.can_install) {
-      $("appupdate-text").textContent = `PoE2 Filter ${u.version} is out. Get it from poe2filters.com/desktop: your filters and settings stay as they are.`;
+      $("appupdate-text").textContent = `A new version of PoE2 Filter is out. Get it from poe2filters.com/desktop: your filters and settings stay as they are.`;
       $("appupdate-btn").textContent = "Open the download page";
       return;
     }
     if (atStart) return installAppUpdate();
-    $("appupdate-text").textContent = `PoE2 Filter ${u.version} is ready. Your filters and settings stay as they are.`;
+    $("appupdate-text").textContent = `A new version of PoE2 Filter is ready. Your filters and settings stay as they are.`;
     $("appupdate-btn").textContent = "Update now";
   } catch { /* offline or no release yet: say nothing */ }
 }
@@ -446,14 +477,14 @@ async function checkNow() {
   try {
     const u = await findAppUpdate();
     if (!u) {
-      aboutStatus(`You have the newest version (${versionName(view.version)}).`, "ok");
+      aboutStatus(`You have the newest version (${view.release}).`, "ok");
     } else if (!u.can_install) {
-      aboutStatus(`Version ${u.version} is out. This copy was installed with a .deb or .rpm, so get the new one from poe2filters.com/desktop.`, "");
+      aboutStatus(`A new version is out. This copy was installed with a .deb or .rpm, so get the new one from poe2filters.com/desktop.`, "");
       $("appupdate").hidden = false;
-      $("appupdate-text").textContent = `PoE2 Filter ${u.version} is out.`;
+      $("appupdate-text").textContent = "A new version of PoE2 Filter is out.";
       $("appupdate-btn").textContent = "Open the download page";
     } else {
-      aboutStatus(`Version ${u.version} found. Installing it now: the app closes and opens again in a few seconds.`, "ok");
+      aboutStatus(`A new version was found. Installing it now: the app closes and opens again in a few seconds.`, "ok");
       return installAppUpdate();
     }
   } catch (e) {
@@ -471,7 +502,7 @@ async function installAppUpdate() {
   busy(true);
   $("appupdate").hidden = false;
   $("appupdate-btn").hidden = true;
-  $("appupdate-text").textContent = `Updating PoE2 Filter${appUpdate ? ` to ${appUpdate.version}` : ""}… it opens again in a few seconds.`;
+  $("appupdate-text").textContent = `Updating PoE2 Filter… it opens again in a few seconds.`;
   try {
     await invoke("install_app_update");
   } catch (e) {
@@ -497,8 +528,7 @@ for (const b of document.querySelectorAll(".nav-btn")) b.addEventListener("click
 showPage("filters");
 
 function setupAbout() {
-  $("about-version").textContent = view ? versionName(view.version) : "";
-  $("about-semver").textContent = view && RELEASE_NAMES[view.version] ? `Version number ${view.version}` : "";
+  $("about-version").textContent = view ? view.release : "";
   showLastCheck();
   showAppState();
   $("about-check").addEventListener("click", checkNow);

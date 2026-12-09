@@ -33,6 +33,9 @@ pub struct Settings {
     /// Filters from poe2filters.com (the site's own, players' shared ones, or the player's own
     /// from a share link), installed next to NeverSink's and updated on the same schedule.
     pub site: Vec<crate::site::SiteChoice>,
+    /// Closing the window keeps the app in the system tray (menu bar on macOS), where it keeps the
+    /// filters updated. Off: closing quits completely, nothing starts at login and no checker runs.
+    pub keep_running: bool,
 }
 
 impl Default for Settings {
@@ -45,6 +48,7 @@ impl Default for Settings {
             notify: true,
             keep_edits: false,
             site: Vec::new(),
+            keep_running: true,
         }
     }
 }
