@@ -14,7 +14,7 @@ export interface AutoSwitchText {
   stepsTitle: string; steps: [string, string][];
   anyTitle: string; any: string[];
   safeTitle: string; safe: string[];
-  whyClick: string; needs: string; get: string; more: string;
+  whyClick: string; needs: string; get: string; more: string; shotAlt: string;
 }
 
 export const AUTO_SWITCH: Record<Lang, AutoSwitchText> = {
@@ -44,7 +44,7 @@ export const AUTO_SWITCH: Record<Lang, AutoSwitchText> = {
     ],
     whyClick: "Why one click? The game loads a changed filter only when you press its reload button (or at your next login). Pressing it for you would mean sending input to the game, which the app never does.",
     needs: "Needs the desktop app on a PC (Windows, Mac or Linux). On PlayStation or Xbox, filters can't switch by themselves.",
-    get: "Get the app", more: "See how it works",
+    get: "Get the app", more: "See how it works", shotAlt: "The app's Settings, Match my character: Off, Tell me when to switch and Switch automatically (chosen), with Frostbound picked, Regular in the campaign and Strict in maps.",
   },
   pt: {
     kicker: "Novo no app para PC", title: "Um filtro que acompanha o seu personagem",
@@ -72,7 +72,7 @@ export const AUTO_SWITCH: Record<Lang, AutoSwitchText> = {
     ],
     whyClick: "Por que um clique? O jogo só carrega um filtro alterado quando você aperta o botão de recarregar (ou no próximo login). Apertar por você seria enviar comandos ao jogo, e o app nunca faz isso.",
     needs: "Precisa do app no PC (Windows, Mac ou Linux). No PlayStation ou Xbox os filtros não trocam sozinhos.",
-    get: "Baixar o app", more: "Veja como funciona",
+    get: "Baixar o app", more: "Veja como funciona", shotAlt: "As configurações do app, Match my character: Off, Tell me when to switch e Switch automatically (escolhido), com Frostbound selecionado, Regular na campanha e Strict nos mapas.",
   },
   es: {
     kicker: "Nuevo en la app de escritorio", title: "Un filtro que sigue el ritmo de tu personaje",
@@ -100,7 +100,7 @@ export const AUTO_SWITCH: Record<Lang, AutoSwitchText> = {
     ],
     whyClick: "¿Por qué un clic? El juego solo carga un filtro cambiado cuando pulsas su botón de recargar (o al iniciar sesión). Pulsarlo por ti sería enviar acciones al juego, y la app nunca lo hace.",
     needs: "Necesita la app en un PC (Windows, Mac o Linux). En PlayStation o Xbox los filtros no cambian solos.",
-    get: "Descargar la app", more: "Ver cómo funciona",
+    get: "Descargar la app", more: "Ver cómo funciona", shotAlt: "Los ajustes de la app, Match my character: Off, Tell me when to switch y Switch automatically (elegido), con Frostbound seleccionado, Regular en la campaña y Strict en los mapas.",
   },
   de: {
     kicker: "Neu in der Desktop-App", title: "Ein Filter, der mit deinem Charakter mitwächst",
@@ -128,7 +128,7 @@ export const AUTO_SWITCH: Record<Lang, AutoSwitchText> = {
     ],
     whyClick: "Warum ein Klick? Das Spiel lädt einen geänderten Filter nur über seinen Neu-laden-Knopf (oder beim nächsten Login). Ihn für dich zu drücken, hieße Eingaben an das Spiel zu senden, und das macht die App nie.",
     needs: "Braucht die Desktop-App auf einem PC (Windows, Mac oder Linux). Auf PlayStation oder Xbox wechseln Filter nicht von selbst.",
-    get: "App holen", more: "So funktioniert es",
+    get: "App holen", more: "So funktioniert es", shotAlt: "Die Einstellungen der App, Match my character: Off, Tell me when to switch und Switch automatically (gewählt), mit Frostbound, Regular in der Kampagne und Strict in den Maps.",
   },
   ru: {
     kicker: "Новое в приложении для ПК", title: "Фильтр, который растёт вместе с персонажем",
@@ -156,7 +156,7 @@ export const AUTO_SWITCH: Record<Lang, AutoSwitchText> = {
     ],
     whyClick: "Почему один клик? Игра загружает изменённый фильтр только по кнопке перезагрузки (или при следующем входе). Нажать её за вас значило бы отправлять ввод в игру, а приложение этого никогда не делает.",
     needs: "Нужно приложение на ПК (Windows, Mac или Linux). На PlayStation и Xbox фильтры сами не переключаются.",
-    get: "Скачать приложение", more: "Как это работает",
+    get: "Скачать приложение", more: "Как это работает", shotAlt: "Настройки приложения, Match my character: Off, Tell me when to switch и Switch automatically (выбрано), выбран Frostbound, Regular в кампании и Strict на картах.",
   },
   ko: {
     kicker: "데스크톱 앱 새 기능", title: "캐릭터와 함께 성장하는 필터",
@@ -184,6 +184,6 @@ export const AUTO_SWITCH: Record<Lang, AutoSwitchText> = {
     ],
     whyClick: "왜 한 번 클릭할까요? 게임은 새로고침 버튼을 누르거나 다시 로그인할 때만 바뀐 필터를 불러옵니다. 대신 눌러 주려면 게임에 입력을 보내야 하는데, 앱은 절대 그렇게 하지 않습니다.",
     needs: "PC(Windows, Mac, Linux)에 데스크톱 앱이 필요합니다. PlayStation이나 Xbox에서는 필터가 자동으로 바뀌지 않습니다.",
-    get: "앱 받기", more: "작동 방식 보기",
+    get: "앱 받기", more: "작동 방식 보기", shotAlt: "앱 설정의 Match my character: Off, Tell me when to switch, Switch automatically(선택됨). Frostbound 선택, 캠페인은 Regular, 지도는 Strict.",
   },
 };

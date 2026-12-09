@@ -36,6 +36,11 @@ export function AutoSwitch({ full = false }: { full?: boolean }) {
       <p className="story-kicker -order-1 text-center">{T.kicker}</p>
       <Steps />
       {full && (
+        <figure className="p2-plate mx-auto w-full max-w-3xl overflow-hidden rounded-xl border">
+          <img src="/img/app/app-match.webp" width={1600} height={1152} loading="lazy" alt={T.shotAlt} className="block h-auto w-full" />
+        </figure>
+      )}
+      {full && (
         <div className="grid gap-4 lg:grid-cols-2">
           <Panel title={T.anyTitle}>
             <ul className="flex list-disc flex-col gap-2 pl-5 text-md text-secondary marker:text-brand-secondary">{bullets(T.any)}</ul>
