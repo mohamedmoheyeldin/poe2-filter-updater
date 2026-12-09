@@ -26,7 +26,38 @@ use std::sync::Mutex;
 use std::time::Duration;
 
 /// The one file "Switch automatically" keeps rewriting. The player picks it once in game.
+/// The Switch file before it was named after its filter ("Frostbound Auto"). Still removed on cleanup.
 pub const AUTO_FILE: &str = "poe2filters Match My Character.filter";
+
+/// "Frostbound Strict (Monk)" or "My Filter - Strict" -> "Frostbound Auto" / "My Filter Auto":
+/// the one file Switch mode keeps matched, named like the filter on the site with Auto strictness.
+pub fn auto_name(name: &str) -> String {
+    let mut base = name.trim().trim_end_matches(".filter").to_string();
+    // Longest strictness names first, so "Uber Plus Strict" isn't cut at "Strict".
+    let mut levels = crate::site::LEVEL_NAMES.to_vec();
+    levels.sort_by_key(|l| std::cmp::Reverse(l.len()));
+    for l in levels {
+        if let Some(at) = base.rfind(&format!(" {l}")) {
+            let end = at + 1 + l.len();
+            if base[end..].is_empty() || base[end..].starts_with(" (") {
+                base.truncate(at);
+                break;
+            }
+        }
+    }
+    let base = base.trim_end_matches(" -").trim();
+    if base.ends_with(" Auto") || base == "Auto" {
+        base.to_string()
+    } else {
+        format!("{base} Auto")
+    }
+}
+
+/// The Switch file's name as the game lists it (without ".filter"), once it has been written.
+pub fn auto_file() -> Option<String> {
+    let mem = memory();
+    (!mem.file.is_empty() && mem.file != AUTO_FILE && mem.written.iter().any(|w| w == &mem.file)).then(|| mem.file.trim_end_matches(".filter").to_string())
+}
 /// How often the log is looked at while the feature is on (a few small reads; the file is
 /// opened, read from where it was left, and closed again).
 const POLL: Duration = Duration::from_secs(3);
@@ -114,7 +145,7 @@ struct Memory {
     rev: String,
     file: String,
     at: u64,
-    /// Files this feature wrote (Suggest mode), so only those are ever replaced or removed.
+    /// Files this feature wrote, so only those are ever replaced or removed.
     written: Vec<String>,
 }
 
@@ -371,7 +402,15 @@ fn download(t: &Target) -> Result<(String, String, String), String> {
 }
 
 /// What the player sees after a change, in plain words.
-fn announce(mode: Mode, t: &Target, name: &str, seen: &Seen) {
+/// The Switch notification: (title, text).
+pub fn switch_notice(why: &str, stem: &str, file: &str) -> (String, String) {
+    (
+        format!("{stem} is ready: press reload in game"),
+        format!("{why} Your \"{file}\" filter now holds {stem}. {RELOAD_HINT}"),
+    )
+}
+
+fn announce(mode: Mode, t: &Target, name: &str, file: &str, seen: &Seen) {
     let who = match (seen.character.is_empty(), seen.class.is_empty()) {
         (false, false) => format!("{} ({})", seen.character, seen.class),
         (false, true) => seen.character.clone(),
@@ -386,10 +425,7 @@ fn announce(mode: Mode, t: &Target, name: &str, seen: &Seen) {
     };
     let stem = name.trim_end_matches(".filter");
     let (title, body) = match mode {
-        Mode::Switch => (
-            format!("{stem} is ready: press reload in game"),
-            format!("{why} Your \"{}\" filter now holds {stem}. {RELOAD_HINT}", AUTO_FILE.trim_end_matches(".filter")),
-        ),
+        Mode::Switch => switch_notice(&why, stem, file.trim_end_matches(".filter")),
         _ => (
             "Time to change your loot filter".to_string(),
             format!("{why} {stem} fits now. In Options > Game > Item Filter, pick \"{stem}\"."),
@@ -419,36 +455,39 @@ fn act(ms: &MatchSettings, t: &Target, seen: &Seen, announce_it: bool) -> Result
         save_memory(&mem);
         return Ok(false);
     }
+    // Switch keeps one file, named after the filter with Auto strictness ("Frostbound Auto").
+    let name_for_file = if ms.mode == Mode::Switch { auto_name(&name) } else { name.clone() };
     let file = match ms.mode {
-        Mode::Switch => AUTO_FILE.to_string(),
+        Mode::Off => return Ok(false),
         _ => {
             // Its own name, so the player can pick it in game. Never over a file this feature
             // didn't write (the player's own, NeverSink's, other site filters).
             let taken: std::collections::BTreeSet<String> = fs::read_dir(&dest)
                 .map(|rd| rd.flatten().map(|e| e.file_name().to_string_lossy().to_lowercase()).collect())
                 .unwrap_or_default();
-            let wanted = crate::site::file_name_for(&name, &Default::default());
+            let wanted = crate::site::file_name_for(&name_for_file, &Default::default());
             if mem.written.iter().any(|w| w.eq_ignore_ascii_case(&wanted)) || !taken.contains(&wanted.to_lowercase()) {
                 wanted
             } else {
-                crate::site::file_name_for(&format!("{name} (matched)"), &taken)
+                crate::site::file_name_for(&format!("{name_for_file} (matched)"), &taken)
             }
         }
     };
     write_atomic(&dest.join(&file), text.as_bytes())?;
     crate::site::ensure_sounds(&text, &dest);
-    if ms.mode == Mode::Suggest {
-        // One suggested file at a time: the one before it (written by this feature) goes.
-        for old in mem.written.drain(..).filter(|w| !w.eq_ignore_ascii_case(&file)) {
-            let _ = fs::remove_file(dest.join(old));
-        }
-        mem.written.push(file.clone());
+    // One file at a time: the one before it (written by this feature) goes.
+    for old in mem.written.drain(..).filter(|w| !w.eq_ignore_ascii_case(&file)) {
+        let _ = fs::remove_file(dest.join(old));
+    }
+    mem.written.push(file.clone());
+    if ms.mode == Mode::Switch {
+        let _ = fs::remove_file(dest.join(AUTO_FILE));
     }
     let changed = !same;
     mem = Memory { key: t.key(), name: name.clone(), rev, file: file.clone(), at: now, written: mem.written };
     save_memory(&mem);
     if changed && announce_it {
-        announce(ms.mode, t, &name, seen);
+        announce(ms.mode, t, &name, &file, seen);
     }
     Ok(true)
 }
@@ -573,6 +612,15 @@ fn wait_for_change(ms: &MatchSettings, max: Duration) {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn switch_file_is_named_auto() {
+        assert_eq!(super::auto_name("Frostbound Strict (Monk)"), "Frostbound Auto");
+        assert_eq!(super::auto_name("NeverSink Uber Plus Strict"), "NeverSink Auto");
+        assert_eq!(super::auto_name("My Filter - Very Strict"), "My Filter Auto");
+        assert_eq!(super::auto_name("Frostbound Auto - Regular"), "Frostbound Auto");
+        assert_eq!(super::auto_name("Strict Business"), "Strict Business Auto");
+    }
+
     use super::*;
 
     const AREA: &str = r#"2026/12/05 14:29:04 23320562 2caa22f9 [DEBUG Client 25088] Generating level 65 area "HideoutVampireManor" with seed 1"#;

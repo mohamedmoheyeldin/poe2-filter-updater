@@ -1032,8 +1032,17 @@ function setupSite() {
     siteMsg("own-status", "Checking with poe2filters.com…");
     try {
       const c = await invoke("site_resolve", { text });
-      if (!isChosen(c.id)) sel.site.push(c);
       $("own-input").value = "";
+      if (c.code && /[#&?]auto=1\b/.test(text)) {
+        // A link copied with Auto strictness: the player asked for the app to keep its strictness
+        // matched, so this turns Match my character on for it (and says so).
+        if (!match) match = await invoke("match_view");
+        const mode = match.settings.mode === "off" ? "switch" : match.settings.mode;
+        await saveMatch({ mode, look: `code:${c.code}` });
+        siteMsg("own-status", `“${c.name}” now follows your character: its strictness changes as you level. This turned on Match my character, which reads the game's log file to see your level. Change it or turn it off in Settings.`, "ok");
+        return;
+      }
+      if (!isChosen(c.id)) sel.site.push(c);
       siteMsg("own-status", `Added “${c.name}”. Click Install below to put it in your game folder.`, "ok");
       render();
       renderSite();
@@ -1057,7 +1066,7 @@ const MATCH_MODES = [
   { key: "suggest", name: "Tell me when to switch", desc: "A notification, with the filter ready" },
   { key: "switch", name: "Switch automatically", desc: "One filter, one click on reload" },
 ];
-const MATCH_LEVELS = ["Soft", "Regular", "Semi-strict", "Strict", "Very strict", "Uber strict", "Uber plus strict"];
+const MATCH_LEVELS = ["Soft", "Regular", "Semi-Strict", "Strict", "Very Strict", "Uber Strict", "Uber Plus Strict"];
 const MATCH_CLASSES = ["Warrior", "Mercenary", "Ranger", "Huntress", "Monk", "Witch", "Sorceress", "Druid", "Duelist", "Shadow"];
 let match = null; // the last view from the app
 let matchLooks = null; // [{ id, name }] from poe2filters.com
@@ -1102,7 +1111,10 @@ function renderMatch() {
   };
   const picked = (view && view.settings.site || []).map((c) => [c.code ? `code:${c.code}` : `filter:${c.id}`, c.name]);
   const looks = (matchLooks || []).map((l) => [l.id, l.name]);
-  if (!picked.some(([v]) => v === ms.look) && !looks.some(([v]) => v === ms.look) && ms.look !== "neversink") looks.unshift([ms.look, ms.look]);
+  if (!picked.some(([v]) => v === ms.look) && !looks.some(([v]) => v === ms.look) && ms.look !== "neversink") {
+    if (/^(filter|code):/.test(ms.look)) picked.unshift([ms.look, match.auto_file || "Your filter from a link"]);
+    else looks.unshift([ms.look, ms.look]);
+  }
   group("Your filters in this app", picked);
   group("poe2filters.com looks", looks);
   group("By NeverSink", [["neversink", "NeverSink's filter"]]);
@@ -1129,10 +1141,11 @@ function renderMatch() {
   for (const n of new Set([ms.character, ...names].filter(Boolean))) chars.push([n, n]);
   options($("match-character"), chars, ms.character);
 
-  const file = match.auto_file.replace(/\.filter$/, "");
+  const lookName = look.selectedOptions[0] ? look.selectedOptions[0].textContent : "";
+  const file = match.auto_file ? `"${match.auto_file}"` : !ns && !own && lookName ? `"${lookName} Auto"` : "the filter whose name ends in Auto";
   const keeps = own ? " It keeps the filter's own rules and only changes its strictness." : "";
   $("match-howto").textContent = ms.mode === "switch"
-    ? `Pick "${file}" once in Options > Game > Item Filter. The app keeps that file matched to your character.${keeps} ${match.reload_hint}`
+    ? `Pick ${file} once in Options > Game > Item Filter. The app keeps that file matched to your character.${keeps} ${match.reload_hint}`
     : ms.mode === "suggest"
       ? `When another strictness fits, you get a notification with the filter's name. It's already in your filter folder: pick it in Options > Game > Item Filter.${keeps}`
       : "";
@@ -1210,4 +1223,7 @@ async function setupMatch() {
     if (p) saveMatch({ log_file: p });
   });
   $("match-find-log").addEventListener("click", () => saveMatch({ log_file: null }));
+  $("match-test-notice").addEventListener("click", () => {
+    invoke("match_test_notice").then(() => matchMsg("Sent. Look for it where your notifications show.", "ok")).catch((e) => matchMsg(String(e), "bad"));
+  });
 }

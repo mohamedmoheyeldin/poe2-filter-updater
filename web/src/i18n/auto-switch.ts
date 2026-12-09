@@ -25,7 +25,7 @@ export const AUTO_SWITCH: Record<Lang, AutoSwitchText> = {
     steps: [
       ["Install the app", "The free PoE2 Filter app for Windows, Mac or Linux."],
       ["Pick a filter", "In the app: Settings › **Match my character**. Choose a filter, your strictness for the campaign and for maps, then **Switch automatically**."],
-      ["Select it once in game", "Options › Game › Item Filter › **poe2filters Match My Character**. You never pick a filter again."],
+      ["Select it once in game", "Options › Game › Item Filter › **Frostbound Auto** (your filter's name, with Auto). You never pick a filter again."],
       ["Play", "Reach maps, or level a new class, and the app writes the right version into that same file. A notification tells you when: one click on the reload button next to the filter loads it."],
     ],
     anyTitle: "Works with any filter",
@@ -53,7 +53,7 @@ export const AUTO_SWITCH: Record<Lang, AutoSwitchText> = {
     steps: [
       ["Instale o app", "O app gratuito PoE2 Filter para Windows, Mac ou Linux."],
       ["Escolha um filtro", "No app: Settings › **Match my character**. Escolha um filtro, o rigor na campanha e nos mapas, e depois **Switch automatically**."],
-      ["Selecione uma vez no jogo", "Opções › Jogo › Filtro de itens › **poe2filters Match My Character**. Você nunca mais escolhe um filtro."],
+      ["Selecione uma vez no jogo", "Opções › Jogo › Filtro de itens › **Frostbound Auto** (o nome do seu filtro, com Auto). Você nunca mais escolhe um filtro."],
       ["Jogue", "Chegou aos mapas ou subiu uma nova classe? O app escreve a versão certa nesse mesmo arquivo. Uma notificação avisa: um clique no botão de recarregar ao lado do filtro e pronto."],
     ],
     anyTitle: "Funciona com qualquer filtro",
@@ -81,7 +81,7 @@ export const AUTO_SWITCH: Record<Lang, AutoSwitchText> = {
     steps: [
       ["Instala la app", "La app gratuita PoE2 Filter para Windows, Mac o Linux."],
       ["Elige un filtro", "En la app: Settings › **Match my character**. Elige un filtro, la rigurosidad para la campaña y para los mapas, y luego **Switch automatically**."],
-      ["Selecciónalo una vez en el juego", "Opciones › Juego › Filtro de objetos › **poe2filters Match My Character**. No vuelves a elegir filtro."],
+      ["Selecciónalo una vez en el juego", "Opciones › Juego › Filtro de objetos › **Frostbound Auto** (el nombre de tu filtro, con Auto). No vuelves a elegir filtro."],
       ["Juega", "Al llegar a los mapas o subir otra clase, la app escribe la versión correcta en ese mismo archivo. Una notificación te avisa: un clic en el botón de recargar junto al filtro y listo."],
     ],
     anyTitle: "Funciona con cualquier filtro",
@@ -109,7 +109,7 @@ export const AUTO_SWITCH: Record<Lang, AutoSwitchText> = {
     steps: [
       ["App installieren", "Die kostenlose PoE2-Filter-App für Windows, Mac oder Linux."],
       ["Filter wählen", "In der App: Settings › **Match my character**. Filter wählen, Strenge für Kampagne und Maps, dann **Switch automatically**."],
-      ["Einmal im Spiel auswählen", "Optionen › Spiel › Gegenstandsfilter › **poe2filters Match My Character**. Danach wählst du nie wieder einen Filter."],
+      ["Einmal im Spiel auswählen", "Optionen › Spiel › Gegenstandsfilter › **Frostbound Auto** (der Name deines Filters mit Auto). Danach wählst du nie wieder einen Filter."],
       ["Spielen", "Erreichst du die Maps oder levelst eine neue Klasse, schreibt die App die passende Version in dieselbe Datei. Eine Benachrichtigung sagt Bescheid: ein Klick auf den Neu-laden-Knopf neben dem Filter, fertig."],
     ],
     anyTitle: "Funktioniert mit jedem Filter",
@@ -137,7 +137,7 @@ export const AUTO_SWITCH: Record<Lang, AutoSwitchText> = {
     steps: [
       ["Установите приложение", "Бесплатное приложение PoE2 Filter для Windows, Mac или Linux."],
       ["Выберите фильтр", "В приложении: Settings › **Match my character**. Выберите фильтр, строгость для кампании и для карт, затем **Switch automatically**."],
-      ["Один раз выберите его в игре", "Настройки › Игра › Фильтр предметов › **poe2filters Match My Character**. Больше выбирать фильтр не нужно."],
+      ["Один раз выберите его в игре", "Настройки › Игра › Фильтр предметов › **Frostbound Auto** (название вашего фильтра и Auto). Больше выбирать фильтр не нужно."],
       ["Играйте", "Дошли до карт или качаете новый класс? Приложение запишет нужную версию в тот же файл. Уведомление подскажет: один клик по кнопке перезагрузки рядом с фильтром, и готово."],
     ],
     anyTitle: "Работает с любым фильтром",
@@ -165,7 +165,7 @@ export const AUTO_SWITCH: Record<Lang, AutoSwitchText> = {
     steps: [
       ["앱 설치", "Windows, Mac, Linux용 무료 PoE2 Filter 앱."],
       ["필터 선택", "앱에서 Settings › **Match my character**. 필터와 캠페인·지도용 엄격도를 고르고 **Switch automatically**를 선택합니다."],
-      ["게임에서 한 번만 선택", "옵션 › 게임 › 아이템 필터 › **poe2filters Match My Character**. 이후로는 필터를 다시 고를 필요가 없습니다."],
+      ["게임에서 한 번만 선택", "옵션 › 게임 › 아이템 필터 › **Frostbound Auto** (필터 이름 뒤에 Auto). 이후로는 필터를 다시 고를 필요가 없습니다."],
       ["플레이", "지도에 들어가거나 새 직업을 키우면 앱이 같은 파일에 맞는 버전을 씁니다. 알림이 오면 필터 옆 새로고침 버튼을 한 번 누르면 끝."],
     ],
     anyTitle: "어떤 필터든 작동",

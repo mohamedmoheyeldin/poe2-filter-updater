@@ -12,7 +12,7 @@ Status: in dev (2026-12-09), off by default. Still open: the real PoE2 level-up 
 | --- | --- |
 | Off (default) | Nothing runs. The game's log is not opened or read. |
 | Tell me when to switch | A notification names the filter that fits now. That filter is already in the game's filter folder under its own name ("Emberforge Strict (Monk)"), ready to pick in Options > Game > Item Filter. Only one such file at a time; the one before it is removed. |
-| Switch automatically | The player picks "poe2filters Match My Character" once in game. The app rewrites that one file when the class or the area level calls for another filter, so the name never changes. |
+| Switch automatically | The player picks the filter named after theirs with "Auto" ("Frostbound Auto") once in game. The app rewrites that one file when the class or the area level calls for another filter, so the name never changes. |
 
 Turning it off (or switching between the two modes) removes the files it wrote. "Remove everything" does too.
 
@@ -74,3 +74,10 @@ button for the player would mean sending input to the game, which the app never 
   as /filters) and `GET /api/main-looks` in cloud/src/routes/api.ts; test in cloud/test/desktop-app.test.ts.
   Both use filter/mains.ts. x-filter-rev for poe2filters.com looks is `own-<version>:<hash>`.
 - Memory: `match.json` in the app's data folder (last filter written, its revision, files written).
+
+## Auto strictness on the site (2026-12-09)
+
+Strictness is "Auto" by default on /filters and is a choice in the editor (`prefs.auto` in the recipe). A filter is then named
+"<Look> Auto". Links copied with Auto end in `&auto=1`: pasted in the app, they turn Match my character on for that filter
+(Switch mode unless a mode is already on), and the app says so. A file downloaded or saved without the app holds one
+strictness and is named after it. Settings has "Show me the reload notification" to see the notification once.

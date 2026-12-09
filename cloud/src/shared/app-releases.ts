@@ -15,7 +15,7 @@ export const APP_RELEASES: AppRelease[] = [
       "A clearer Install box: the exact filter names to pick in game, ready to copy.",
       "Quick picks in the filter list (Campaign, Maps, Endgame and more) and a last-update tag on every filter.",
       "Sound packs are copied next to the filter, so filters with their own sounds work right away.",
-      "Match my character: pick any filter and the app makes it stricter as you move from the campaign into maps, with your class on poe2filters.com looks. One click on reload in game loads it. It only reads the game's log, never sends anything to the game, and is off until you turn it on.",
+      "Auto strictness (Match my character): pick any filter and the app makes it stricter as you move from the campaign into maps, with your class on poe2filters.com looks. Its file is named after your filter, like \"Frostbound Auto\", and one click on reload in game loads it. Paste a link copied with Auto strictness from poe2filters.com to turn it on. It only reads the game's log, never sends anything to the game, and is off until you turn it on.",
       "The app shows release names only, like Beta V2.",
     ],
   },

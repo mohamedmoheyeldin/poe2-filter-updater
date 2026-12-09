@@ -136,7 +136,7 @@
 
     <section data-page="settings" class="sec" id="match-panel">
       <h2>Match my character</h2>
-      <p class="lead">Pick any filter, and the app keeps it at the right strictness while you play: looser in the campaign,
+      <p class="lead">Auto strictness: pick any filter, and the app keeps it at the right strictness while you play: looser in the campaign,
         stricter once you reach maps, and with your class's weapons and armor on poe2filters.com looks. Off unless you turn it on.</p>
       <div class="panel brand">
         <div id="match-mode" class="schedule match-mode" role="radiogroup" aria-label="Match my character"></div>
@@ -145,8 +145,8 @@
             <label>Filter<select id="match-look"></select></label>
             <label id="match-style-box" hidden>NeverSink's color style<select id="match-style"></select></label>
             <label id="match-class-box">Class<select id="match-class"></select></label>
-            <label>In the campaign<select id="match-campaign"></select></label>
-            <label>In maps<select id="match-maps"></select></label>
+            <label>Strictness in the campaign<select id="match-campaign"></select></label>
+            <label>Strictness in maps<select id="match-maps"></select></label>
             <label>Maps start at area level<input id="match-from" type="number" min="1" max="100" step="1"></label>
             <label>Character<select id="match-character"></select></label>
           </div>
@@ -159,6 +159,7 @@
           <div class="row center">
             <button class="btn small" id="match-choose-log" type="button">Choose the game's log&hellip;</button>
             <button class="btn small" id="match-find-log" type="button">Find it for me</button>
+            <button class="btn small" id="match-test-notice" type="button">Show me the reload notification</button>
           </div>
         </div>
         <details class="explain">
@@ -169,7 +170,7 @@
             <li><b>Tell me when to switch:</b> you get a notification when a different filter fits, and that filter
               is already in your filter folder, ready to pick in Options &gt; Game &gt; Item Filter.</li>
             <li><b>Switch automatically:</b> you pick one filter in game once. The app then rewrites that same file
-              when your class or the area level calls for another filter, so its name never changes. The game doesn't
+              when your class or the area level calls for another strictness. The file is named after your filter with "Auto" (for example "Frostbound Auto"), so its name never changes. The game doesn't
               reload filter files by itself: a notification tells you when to press the reload button next to the filter
               in Options &gt; Game &gt; Item Filter (your next login loads it too).</li>
             <li>It never presses keys, clicks or types anything in the game. It only reads the log and writes its own filter files.</li>

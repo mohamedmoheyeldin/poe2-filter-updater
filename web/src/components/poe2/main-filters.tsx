@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Download01, Edit05, Link01, XClose } from "@untitledui/icons";
 import { CLASS_WEAPONS, CLASSES_SOON, SOON_TEXT, STRICTNESS, STRICTNESS_NAMES } from "@shared/lists";
-import { mainName, mainRecipe, type MainChoice } from "@filter/mains";
+import { AUTO_LEVELS, mainName, mainRecipe, type MainChoice } from "@filter/mains";
 import { SOUND_LIBRARY, libraryById } from "@filter/sound-library";
 import { FAMILIES, NEVERSINK_LOOK, SOUND_PACKS, TEMPLATES, defaultLibrary, formWords, templateById, DEFAULT_FORM } from "@filter/template";
 import { Button } from "@/components/base/buttons/button";
@@ -54,7 +54,7 @@ export function MainCard({ m, open, onOpen }: { m: Main; open: boolean; onOpen: 
           <h3 className="font-display text-lg text-primary">{m.name}</h3>
           <p className="text-sm text-tertiary">{ns ? <>by <b className="text-[var(--p2-neversink)]">NeverSink</b></> : <>by poe2filters.com · {m.familyName}</>}</p>
           <p className="line-clamp-3 text-md text-secondary">{m.tagline}</p>
-          <span className="mt-auto pt-2 text-sm font-semibold text-brand-secondary">{open ? "Options are open above" : ns ? "Choose strictness and style" : "Choose strictness, class and sounds"}</span>
+          <span className="mt-auto pt-2 text-sm font-semibold text-brand-secondary">{open ? "Options are open above" : ns ? "Choose its style" : "Choose class and sounds"}</span>
         </div>
       </button>
     </article>
@@ -63,17 +63,24 @@ export function MainCard({ m, open, onOpen }: { m: Main; open: boolean; onOpen: 
 
 /** The choices of the open main filter, kept in the page address. */
 export function readChoice(q: Record<string, string>): MainChoice {
-  const level = q.level !== undefined && /^[0-6]$/.test(q.level) ? Number(q.level) : 3;
-  return { look: q.main ?? "", level, cls: q.cls ?? "", library: q.lib ?? "", pack: q.pack ?? "", style: q.style ?? "" };
+  // Strictness is Auto unless a level is picked: the desktop app changes it as the character levels.
+  const fixed = q.level !== undefined && /^[0-6]$/.test(q.level);
+  return { look: q.main ?? "", level: fixed ? Number(q.level) : AUTO_LEVELS.maps, auto: !fixed, cls: q.cls ?? "", library: q.lib ?? "", pack: q.pack ?? "", style: q.style ?? "" };
 }
 
 /** The options box of one main filter: choices, what you get, a live preview and the buttons. */
 export function MainOptions({ m, choice, onChange, onClose }: { m: Main; choice: MainChoice; onChange: (patch: Record<string, string>) => void; onClose: () => void }) {
   const ns = m.id === NEVERSINK_LOOK;
   const t = ns ? undefined : templateById(m.id);
-  const recipe = useMemo(() => mainRecipe(choice), [JSON.stringify(choice)]); // eslint-disable-line react-hooks/exhaustive-deps
-  const name = mainName(choice);
   const [stage, setStage] = useState("endgame");
+  const auto = !!choice.auto;
+  // Auto: the preview (and a plain download) show what the desktop app loads for the loot's area.
+  const level = auto ? (stage === "campaign" ? AUTO_LEVELS.campaign : AUTO_LEVELS.maps) : choice.level;
+  const shown: MainChoice = { ...choice, level, auto: false };
+  const recipe = useMemo(() => mainRecipe(shown), [JSON.stringify(shown)]); // eslint-disable-line react-hooks/exhaustive-deps
+  const name = mainName(choice);
+  const fileTitle = mainName(shown);
+  const levelName = (i: number) => STRICTNESS_NAMES[STRICTNESS[i]];
   const drop = useDrop();
   const [built, setBuilt] = useState<{ text: string; toItems: typeof import("@/lib/preview").previewFromText } | null>(null);
   const [items, setItems] = useState<PreviewItem[]>([]);
@@ -95,9 +102,9 @@ export function MainOptions({ m, choice, onChange, onClose }: { m: Main; choice:
   useEffect(() => {
     if (!ns) return;
     let gone = false;
-    api<{ items: FilterCardData[] }>(`/api/filters?source=neversink&strictness=${STRICTNESS[choice.level]}`).then((r) => { if (!gone) setNsFiles(r.items); }).catch(() => {});
+    api<{ items: FilterCardData[] }>(`/api/filters?source=neversink&strictness=${STRICTNESS[level]}`).then((r) => { if (!gone) setNsFiles(r.items); }).catch(() => {});
     return () => { gone = true; };
-  }, [ns, choice.level]);
+  }, [ns, level]);
 
   const style = (choice.style || "NORMAL").toUpperCase();
   const styles = [...new Set(["NORMAL", ...nsFiles.map((f) => /\|(\w+)$/.exec(f.baseKey ?? "")?.[1] ?? "NORMAL")])];
@@ -110,14 +117,16 @@ export function MainOptions({ m, choice, onChange, onClose }: { m: Main; choice:
     setBusy(true);
     try {
       if (ns && nsFile) await downloadFilter(nsFile.id, nsFile.name);
-      else saveFile(fileName(name), await buildFilter(recipe, name));
+      else saveFile(fileName(fileTitle), await buildFilter(recipe, fileTitle));
+      if (auto) flash(`Downloaded ${ns && nsFile ? nsFile.name : fileTitle}. A file by itself stays at one strictness: the desktop app is what changes it as you level.`);
     } catch { flash("The download didn't work. Try again in a moment."); } finally { setBusy(false); }
   };
-  const editorLink = async () => `${location.origin}/editor#f=${await shareCode(name, recipe)}`;
+  // The link carries the whole choice. With Auto, "&auto=1" tells the desktop app to keep its strictness matched.
+  const editorLink = async () => `${location.origin}/editor#f=${await shareCode(name, mainRecipe({ ...choice, level: AUTO_LEVELS.maps }))}${auto ? "&auto=1" : ""}`;
   const customize = async () => { location.href = await editorLink(); };
   const copy = async () => {
     const url = await editorLink();
-    try { await navigator.clipboard.writeText(url); flash("Link copied. Paste it in the desktop app to install this filter and keep it updated, or open it to change it in the editor."); } catch { flash(url); }
+    try { await navigator.clipboard.writeText(url); flash(auto ? "Link copied. Paste it in the desktop app: it installs this filter and changes its strictness as your character levels." : "Link copied. Paste it in the desktop app to install this filter and keep it updated, or open it to change it in the editor."); } catch { flash(url); }
   };
 
   const facts: [string, string][] = ns ? [
@@ -126,7 +135,7 @@ export function MainOptions({ m, choice, onChange, onClose }: { m: Main; choice:
   ] : [
     ["Look", formWords(t?.form ?? DEFAULT_FORM).slice(0, 3).map((w, i) => (i ? w.charAt(0).toLowerCase() + w.slice(1) : w)).join(", ") || "Classic framed labels"],
     ["Sounds", lib ? `${lib.name}, a poe2filters.com sound pack. Without its files the game's alerts play.` : "The game's own alerts"],
-    ["Item tiers", "poe2filters.com's own, at the strictness you pick, kept up to date automatically"],
+    ["Item tiers", auto ? "poe2filters.com's own, at the strictness that fits your character, kept up to date automatically" : "poe2filters.com's own, at the strictness you pick, kept up to date automatically"],
   ];
 
   return (
@@ -138,8 +147,8 @@ export function MainOptions({ m, choice, onChange, onClose }: { m: Main; choice:
       </div>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <label className="flex flex-col gap-1 text-start"><span className="sp-label-inline">Strictness</span>
-          <Picker label="Strictness" value={String(choice.level)} placeholder="Strict" onChange={(v) => onChange({ level: v })}
-            options={STRICTNESS.map((s, i) => ({ value: String(i), label: STRICTNESS_NAMES[s] })).filter((o) => o.value !== "3")} /></label>
+          <Picker label="Strictness" value={auto ? "" : String(choice.level)} placeholder="Auto: follows your character" onChange={(v) => onChange({ level: v })}
+            options={STRICTNESS.map((s, i) => ({ value: String(i), label: STRICTNESS_NAMES[s] }))} /></label>
         {ns ? (
           <label className="flex flex-col gap-1 text-start"><span className="sp-label-inline">NeverSink's color style</span>
             <Picker label="Color style" value={style === "NORMAL" ? "" : style} placeholder="Normal" onChange={(v) => onChange({ style: v })}
@@ -159,10 +168,17 @@ export function MainOptions({ m, choice, onChange, onClose }: { m: Main; choice:
       <p className="text-center text-md text-primary" role="status">
         You get <b>{name}</b>{!ns && choice.cls && CLASS_WEAPONS[choice.cls] ? `: weapons and armor a ${choice.cls} uses stand out, and weapons it can't use are hidden` : ""}{pack ? `, with the ${pack.name} alerts` : ""}.
       </p>
+      {auto && (
+        <p className="mx-auto max-w-3xl text-center text-sm text-secondary">
+          <b>Auto strictness</b> works with the <a className="underline hover:text-primary" href="/desktop#auto-switch">desktop app</a>: it loads {levelName(AUTO_LEVELS.campaign)} in the campaign and {levelName(AUTO_LEVELS.maps)} from maps on (both can be changed in the app), and you press the reload button in the game's options once each time.{" "}
+          {ns ? "In the app, pick NeverSink's filter under Settings, Match my character." : "Copy the link and paste it in the app."} Without the app, Download gives you the {levelName(level)} file, or pick a strictness above.
+        </p>
+      )}
       <div className="flex flex-wrap items-center justify-center gap-2">
-        <Button size="lg" iconLeading={Download01} isDisabled={busy} onClick={() => void download()}>Download</Button>
+        {auto && !ns && <Button size="lg" iconLeading={Link01} onClick={() => void copy()}>Copy link for the app</Button>}
+        <Button size="lg" color={auto && !ns ? "secondary" : "primary"} iconLeading={Download01} isDisabled={busy} onClick={() => void download()}>{auto ? `Download ${levelName(level)}` : "Download"}</Button>
         {!ns && <Button size="lg" color="secondary" iconLeading={Edit05} onClick={() => void customize()}>Change more in the editor</Button>}
-        {!ns && <Button size="lg" color="secondary" iconLeading={Link01} onClick={() => void copy()}>Copy link for the app</Button>}
+        {!auto && !ns && <Button size="lg" color="secondary" iconLeading={Link01} onClick={() => void copy()}>Copy link for the app</Button>}
         {ns && nsFile && <Button size="lg" color="secondary" href={`/filters/${nsFile.slug}`}>Filter page</Button>}
         <Button size="lg" color="tertiary" iconLeading={XClose} onClick={onClose}>Close</Button>
       </div>

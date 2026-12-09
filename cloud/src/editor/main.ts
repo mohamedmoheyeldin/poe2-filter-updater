@@ -195,9 +195,12 @@ async function saveFile(explain = false): Promise<void> {
 
 async function shareLink(): Promise<void> {
   const code = await encodeRecipe({ name: S.doc.name, recipe: S.doc.recipe });
-  const url = `${location.origin}/editor#f=${code}`;
+  // Auto strictness: "&auto=1" tells the desktop app to keep the strictness matched to the character.
+  const auto = S.doc.recipe.prefs?.auto === true;
+  const url = `${location.origin}/editor#f=${code}${auto ? "&auto=1" : ""}`;
   modal("Share link", h("div", {},
     h("p", { text: "Anyone with this link opens a copy of your filter: your look, choices and changes." }),
+    auto ? h("p", { text: "Strictness is Auto: paste this link in the desktop app and it changes the strictness as your character levels." }) : null,
     h("textarea", { rows: 3, readOnly: true, value: url, onfocus: (e: Event) => (e.target as HTMLTextAreaElement).select() })),
     [h("button", { class: "primary", text: "Copy link", onclick: () => navigator.clipboard?.writeText(url).then(() => toast("Link copied")) })]);
 }
