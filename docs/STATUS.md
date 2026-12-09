@@ -17,7 +17,7 @@ Plan: [MASTER-PLAN.md](MASTER-PLAN.md) (v3). Phase 0 done, Phase 1 (preview) in 
 ## What works
 
 - **One theme:** React pages and the editor share header, fonts (Inter, Cinzel; Alegreya SC for labels), colors, buttons and footer. Same tab title on every page and the app window.
-- **Filter header:** `cloud/src/filter/header.ts` brands every generated filter (name, version, author, co-author, links, NeverSink MIT notice). Editor › Settings › Filter details.
+- **Filter header:** `cloud/src/filter/header.ts` brands every generated filter (name, version, author, co-author, links, NeverSink MIT notice). Set in the editor where players save and export (`cloud/src/editor/views/details.ts`): the Save step, Export and import, and Rename on the Active filter card.
 - **Class medallions:** `cloud/src/shared/class-emblems.ts`, editor presets, onboarding, React `ClassMedal`.
 
 - **Preview (new, 2026-12-07):** one scene for the home page, filter pages, publish page and the editor.
