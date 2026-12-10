@@ -63,4 +63,4 @@ Compared with filterblade.xyz (PoE2), tab by tab:
 ## Phase 7: extras ⬜
 
 ## Earlier work already done (before this plan)
-Editor (poe2filter.com layout), version history, first-visit questions, what moved, admin panel, community back end, NeverSink release tracking, dispatch-only website workflow.
+Editor (poe2filter.com layout), version history, first-visit questions, what moved, admin panel, community back end, rule updates tracking, dispatch-only website workflow.

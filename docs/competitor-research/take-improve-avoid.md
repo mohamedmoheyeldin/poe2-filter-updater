@@ -15,7 +15,7 @@
   - Ratings and real previews in the galleries.
   - Charts per class and purpose.
   - A plain-language list of changes ("diff summary").
-  - Automatic updates of customized filters (done: recipes are re-applied to every NeverSink release).
+  - Automatic updates of customized filters (done: recipes are re-applied to every rule updates).
   - A desktop app that keeps everything current.
 - **Avoid:**
   - Long explainer walls (we keep ours short and dismissible).

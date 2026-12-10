@@ -18,11 +18,11 @@ Reported done by the last Claude Code session. Verify it against the code during
 Editor (website)
 Version history (Changelog tab): the editor saves a restorable copy whenever the user downloads, saves to a file, or publishes. A "Save this version now" button saves on demand. It keeps 30 copies per filter, in this browser only. Restoring saves the current version first.
 First visit: three quick questions (where you are in the game, your class, a look), then the Preview opens. It's shown once, and skipped when opening a saved or forked filter.
-What moved (Changelog tab): lists items NeverSink moved between tiers in its newest release, grouped by item type. Items the user placed themselves are marked "yours". Locally the list is empty because only one NeverSink release is stored, so it fills in after the next release.
+What moved (Changelog tab): lists items the base filter moved between tiers in its newest release, grouped by item type. Items the user placed themselves are marked "yours". Locally the list is empty because only one rule updates is stored, so it fills in after the next release.
 "Undo all changes" now also resets mod lists and font size.
 Admin panel (/admin)
 Access: open /beta?next=/admin and enter a tester code. Admins are listed in ADMIN_TESTERS in cloud/wrangler.jsonc (currently eldin). The tester code is still required, so a name alone grants nothing. /beta works even when the beta gate is off.
-Sources: pause/resume, "Check now", import history, add or delete a source that is a filter file at a web address. Pausing NeverSink stops the release check from picking up new releases.
+Sources: pause/resume, "Check now", import history, add or delete a source that is a filter file at a web address. Pausing the base filter stops the release check from picking up new releases.
 Reports: dismiss a report, or take the filter down.
 Numbers: community filters, downloads today, ratings, accounts, and more.
 Known limit: filters added by web address are downloaded and tracked, but the editor can't use them as a base yet.
@@ -36,7 +36,7 @@ Preview overhaul (section 7). This is the top priority: Mohamed reports the "Thi
 Desktop app: community filters, the changes feed, handling local edits, and the update prompt (in progress).
 Builder: simple and raw modes, plus compare mode.
 Playwright end-to-end tests: waiting for Mohamed's OK to install browsers.
-Price data: Mohamed must choose a source (see docs/DECISIONS.md). Options to present: poe.ninja's PoE2 economy data (check its API terms and credit it), or, in the future GGG phase only, GGG's official currency exchange API (section 0.6). Until then, keep tiering from NeverSink releases.
+Price data: Mohamed must choose a source (see docs/DECISIONS.md). Options to present: poe.ninja's PoE2 economy data (check its API terms and credit it), or, in the future GGG phase only, GGG's official currency exchange API (section 0.6). Until then, keep tiering from the rules change.
 Identity reconciliation
 
 The admin numbers mention "accounts". During Phase 0, document exactly what an "account" is in the current code and reconcile it with section 2 (publisher keys now; GGG sign-in is future only, per section 0.6). If any of it links to pathofexile.com, hide it behind the off-by-default flag. Don't remove working features. Note any mismatch in docs/DECISIONS.md.
@@ -74,7 +74,7 @@ Accounts and identity now: publisher keys only (section 2, Phase A). Admin acces
 
 A free, community-driven home for Path of Exile 2 loot filters, with a website and a local app that stay in sync.
 
-Core (most important): a library of ready-made filter templates, made by Mohamed (with Claude) and by trusted creators. They cover every class plus general filters, across strictness levels and visual styles, and follow NeverSink's proven structure. Users can use them as they are or customize them.
+Core (most important): a library of ready-made filter templates, made by Mohamed (with Claude) and by trusted creators. They cover every class plus general filters, across strictness levels and visual styles, and follow the base's proven structure. Users can use them as they are or customize them.
 
 Deeper layers (optional, for people who want more): filters tuned to a class, a specific build, a leveling phase (Acts 1–6), endgame, a tier, or a mix of these.
 
@@ -137,7 +137,7 @@ Every published filter must have:
 Public display name + publisher ID (from the publisher key).
 Title, short description, tags.
 Targets: class(es) or "general", strictness level, style/theme, phase coverage (leveling / endgame / both), game version or patch.
-Base / fork-of reference, if it was derived from another filter on the site or from NeverSink. Credit NeverSink clearly on derived filters.
+Base / fork-of reference, if it was derived from another filter on the site or from the base filter. Credit the base filter clearly on derived filters.
 A changelog note for every new version.
 
 Validation pipeline on publish (in this order):
@@ -195,7 +195,7 @@ pasteofexile (pobb.in): Cloudflare Worker architecture and PoB parsing. Use it a
 poe2-build-forge (MIT, TypeScript, client-side): PoB -> GGG passive ID mapping and the .build schema.
 pob-mcp: list of supported link sources and loading logic.
 RePoE PoE2 forks: base items, item classes, gems (pin to a game version).
-NeverSink-Filter-for-PoE2 (GitHub releases): upstream filter source, release-feed watching. Check every license before copying code; record it in docs/DEPENDENCIES.md.
+the earlier filter source (GitHub releases): upstream filter source, release-feed watching. Check every license before copying code; record it in docs/DEPENDENCIES.md.
 7. Preview (website, editor, local app — one component) — TOP PRIORITY
 7.1 Why it needs an overhaul
 
@@ -224,7 +224,7 @@ Visual regression snapshots once Playwright is approved.
 The same component is used in the editor, on filter pages, and in the desktop app, with no forked copies.
 8. Local app
 
-Existing: downloads the latest NeverSink PoE2 filters on Windows, Linux, and Mac and copies them to the game's filter folder. Keep this working.
+Existing: downloads the latest base filters on Windows, Linux, and Mac and copies them to the game's filter folder. Keep this working.
 
 Add:
 

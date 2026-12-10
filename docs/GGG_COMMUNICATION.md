@@ -45,7 +45,7 @@ What that means for you:
 >
 > Hi GGG team,
 >
-> I'm Mohamed (PoE account: <account name>). I'd like to register a confidential OAuth client for <AppName>, a free website and companion desktop app that keeps NeverSink's PoE2 item filters up to date on players' accounts, including for console players.
+> I'm Mohamed (PoE account: <account name>). I'd like to register a confidential OAuth client for <AppName>, a free website and companion desktop app that keeps the base filter up to date on players' accounts, including for console players.
 >
 > - Website: https://poe2filters.com (privacy: https://poe2filters.com/privacy)
 > - The site is in a private beta while I wait for approval. Reviewer access code: `<REVIEWER CODE>`
@@ -59,7 +59,7 @@ What that means for you:
 > - Scopes: account:profile, account:item_filter
 >
 > **How it uses the API**
-> - It calls the item-filter endpoints only when NeverSink publishes a new version, or when a player changes their selection or clicks "Sync now" (limited to once per 10 minutes). There's no polling.
+> - It calls the item-filter endpoints only when the rules change a new version, or when a player changes their selection or clicks "Sync now" (limited to once per 10 minutes). There's no polling.
 > - Per player and release: one list call, then one update per selected filter. It updates existing filters by ID and never creates duplicates.
 > - It never makes filters public.
 > - All requests go through one global throttle that follows your rate-limit headers and Retry-After. Sync work is queued and spread out, and expired tokens are never used.
