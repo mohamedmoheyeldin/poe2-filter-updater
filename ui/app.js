@@ -278,6 +278,7 @@ async function removeEverything() {
     for (const f of r.removed) $("log").append(el("li", null, `Removed ${f}`));
     for (const f of r.kept) $("log").append(el("li", null, `Kept your edited ${f}`));
     adopt(await invoke("load_view"));
+    await adReset();
     render();
     setStatus(`Removed ${r.removed.length} file(s), stopped automatic updates and cleared the settings.` +
       (r.kept.length ? ` Kept ${r.kept.length} edited file(s).` : ""), "ok");

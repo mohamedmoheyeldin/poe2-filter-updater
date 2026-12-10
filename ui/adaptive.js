@@ -90,6 +90,16 @@ async function adApply() {
   return ok;
 }
 
+/** After "Remove everything": forget the draft and show the settings as they are now (off, not confirmed). */
+async function adReset() {
+  draft = null;
+  draftDecision = null;
+  touchedIntensity = false;
+  try { ad = await invoke("adaptive_view"); } catch { /* the next open reads it */ }
+  adMsg("");
+  renderAdaptive();
+}
+
 /** Use on a card in the list below. */
 async function adaptiveUse(value, name) {
   adEdit((s) => { s.look = value; });
@@ -145,6 +155,8 @@ function showHow(next) {
       b.setAttribute("aria-checked", b.dataset.exp === exp ? "true" : "false");
     }
     $("how-ok").disabled = ask && !exp;
+    $("how-ok").title = ask && !exp ? "Answer the question above first" : "";
+    $("how-need").hidden = !(ask && !exp);
     $("how-exp-hint").textContent = !exp ? "" : exp === "new"
       ? `Starts on ${ad.intensity_names[1]}: you see more while you learn what matters. Change it any time.`
       : `Starts on ${ad.intensity_names[2]}. Change it any time.`;
