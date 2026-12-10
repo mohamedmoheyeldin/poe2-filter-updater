@@ -25,7 +25,7 @@ Adaptive Filtering (Beta), release **Beta V6** (app build 0.8.0), 2026-12-10.
 |---|---|
 | Engine tests (6 unit, 13 simulations) | pass |
 | App tests (20) | pass |
-| Worker tests (285 in 48 files), Worker and editor type-check | pass |
+| Worker tests (283 in 48 files), Worker and editor type-check | pass |
 | Website type-check, unit tests (18), full build with prerender (291 pages) | pass |
 | Changelog check, data pack check, versions check, US English | pass |
 | Release script dry run | pass |
