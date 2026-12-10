@@ -1,5 +1,7 @@
 # POE2 Filters Product Spec
 
+> **Note (December 10, 2026):** publishing, publisher profiles, ratings, reports and top lists were retired. Mentions of them below are history. See [RETIRED-PUBLISHING.md](RETIRED-PUBLISHING.md).
+
 Dec 7, 2026 · @Mohamed Moheyeldin
 
 ## Instructions for Claude Code
@@ -106,7 +108,7 @@ index/changes/{hour}.json             (small changes feed the app polls)
   "schemaVersion": 1,
   "id": "flt_8k2m9x",
   "slug": "ranger-deadeye-leveling-soft",
-  "name": "Deadeye Leveling - Soft",
+  "name": "Deadeye Leveling - Bonfire",
   "author": { "userId": "u_123", "displayName": "Eldin" },
   "description": "Clean leveling filter for bow builds.",
   "purpose": ["leveling"],
