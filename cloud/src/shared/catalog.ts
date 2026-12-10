@@ -5,7 +5,6 @@
  */
 import { OWN_BASE_VERSION } from "../filter/own/rules";
 import { STRICTNESS, STRICTNESS_NAMES } from "./lists";
-import type { Env } from "../types";
 
 export interface CatalogEntry {
   key: string; // "<level>-<STRICTNESS>|NORMAL", e.g. "2-SEMI-STRICT|NORMAL"
@@ -38,7 +37,7 @@ export function ownCatalog(rev?: string): Catalog {
  * Async (and with `env`) for its many callers. OWN_BASE_REV is for tests only: it stands in for
  * a new version of the rules, which is otherwise a constant in the code.
  */
-export async function latestCatalog(env?: Env): Promise<Catalog> {
+export async function latestCatalog(env?: { OWN_BASE_REV?: string }): Promise<Catalog> {
   return ownCatalog(env?.OWN_BASE_REV);
 }
 
