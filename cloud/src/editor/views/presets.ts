@@ -39,6 +39,9 @@ const STYLE_TEXT: Record<string, string> = {
 };
 /** The labels shown on each style card: what the style does to valuable drops. */
 const STYLE_SAMPLES: [string, string, string][] = [["currency", "s", "Divine Orb"], ["currency", "a", "Exalted Orb"], ["currency", "c", "Regal Orb"], ["uniques", "t1", "Unique Belt"]];
+/** Class follows the game: chosen outright, or left alone while strictness is Auto. */
+export const classFromGame = (prefs: Record<string, unknown>): boolean => prefs.clsAuto === true || (prefs.auto === true && !prefs.clsOwn);
+
 export const STRICT_NAMES = ["Soft", "Regular", "Semi-Strict", "Strict", "Very Strict", "Uber Strict", "Uber Plus Strict"];
 const CLASSES = CLASS_WEAPONS;
 
@@ -160,14 +163,16 @@ export function renderPresets(root: HTMLElement, arg = ""): void {
       kicker: auto ? "With the desktop app" : stage ? stage.level : "Custom",
       title: auto ? "LootSync (Auto strictness)" : stage ? stage.name : "Strictness",
       blurb: auto
-        ? `LootSync in the desktop app loads this filter at the strictness that fits your character: Regular in the campaign, Strict from maps on, both yours to change in the app. With class from the game, it also switches to your class's weapons and armor after your character's first level-up. Each time, the app tells you and you press reload in the game once. Copy the Share link and paste it in the app. A file saved from here stays at ${STRICT_NAMES[level]}.`
+        ? `LootSync in the desktop app loads this filter at the strictness that fits your character: Regular in the campaign, Strict from maps on, both yours to change in the app. With Class on LootSync (Auto), it also switches to your class's weapons and armor after your character's first level-up. Each time, the app tells you and you press reload in the game once. Copy the Share link and paste it in the app. A file saved from here stays at ${STRICT_NAMES[level]}.`
+        : stage && classFromGame(prefs) ? `${stage.text} Class is LootSync (Auto): with the Share link in the desktop app, the filter switches to your character's class after its first level-up, and the strictness stays ${STRICT_NAMES[level]}.`
         : stage ? stage.text : "Strictness set by hand.",
       art: glyph(stage?.glyph ?? STAGES[3].glyph, 150),
       extra: h("div", { class: "feature-controls" },
         h("div", { class: "strict-row" }, h("span", { class: "feature-label", text: "Strictness" }),
           seg([["auto", "LootSync (Auto)"], ...STRICT_NAMES.map((n, i): [string, string] => [String(i), n])], auto ? "auto" : String(level), (v) => (v === "auto" ? setPref("auto", true) : setLevel(Number(v))))),
-        auto ? h("div", { class: "strict-row" }, h("span", { class: "feature-label", text: "Class" }),
-          seg([["game", "LootSync (Auto): from the game"], ["own", typeof prefs.cls === "string" && prefs.cls ? `Stays ${prefs.cls}` : "Stays Any class"]], prefs.clsOwn ? "own" : "game", (v) => setPref("clsOwn", v === "own" || undefined))) : null,
+        h("div", { class: "strict-row" }, h("span", { class: "feature-label", text: "Class" }),
+          seg([["game", "LootSync (Auto): from the game"], ["own", typeof prefs.cls === "string" && prefs.cls ? `Stays ${prefs.cls}` : "Stays Any class"]], classFromGame(prefs) ? "game" : "own",
+            (v) => setPref("clsOwn", v === "own" || undefined, (x) => { if (v === "game") (x.prefs ??= {}).clsAuto = true; else if (x.prefs) delete x.prefs.clsAuto; }))),
         h("div", { class: "strict-row" }, h("span", { class: "feature-label", text: "Game mode" }),
           seg([["trade", "Trade league"], ["ssf", "Solo Self-Found (shows a bit more)"]], prefs.ssf ? "ssf" : "trade", (v) => {
             const on = v === "ssf";

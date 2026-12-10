@@ -428,7 +428,9 @@ async function mainFilter(url: URL, env: Env): Promise<Response> {
   if (!Number.isInteger(level) || level < 0 || level > 6) return apiError(400, "bad_level", "Strictness must be 0 to 6");
   // LootSync with class Auto: the class the app saw in the game goes on top of the filter's own
   // rules, replacing any class rules it already had. Without "cls" the filter stays as it is.
-  const forClass = q.get("cls") ?? "";
+  // "all" and "auto" are the site's words for no fixed class: the same as leaving it out.
+  const asked = q.get("cls") ?? "";
+  const forClass = asked === "all" || asked === "auto" ? "" : asked;
   if (forClass && !CLASS_WEAPONS[forClass]) return apiError(400, "bad_class", "Unknown class");
   const at = (r: Recipe): Recipe => {
     const x: Recipe = { ...structuredClone(r), base: { ...r.base, level } };

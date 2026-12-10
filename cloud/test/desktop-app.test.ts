@@ -60,6 +60,13 @@ describe("desktop app: Match my character", () => {
     // Without a class: the look for every class.
     const all = await request(w, `/api/main-filter?look=${look.id}&level=3`);
     expect(decodeURIComponent(all.headers.get("x-filter-name")!)).toBe(`${look.name} Strict`);
+    // The site's words for "no fixed class" answer the same file, not an error.
+    const allText = await all.text();
+    for (const word of ["all", "auto"]) {
+      const same = await request(w, `/api/main-filter?look=${look.id}&level=3&cls=${word}`);
+      expect(same.status).toBe(200);
+      expect(await same.text()).toBe(allText);
+    }
   });
 
   it("changes the strictness of any filter: the player's own and listed ones", async () => {
