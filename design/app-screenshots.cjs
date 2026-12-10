@@ -14,7 +14,7 @@ const styles = ["", "(STYLE) DARKMODE", "(STYLE) AURA", "(STYLE) COBALT", "(STYL
 const names = ["SOFT","REGULAR","SEMI-STRICT","STRICT","VERY-STRICT","UBER-STRICT","UBER-PLUS-STRICT"];
 const now = Math.floor(Date.now()/1000);
 const view = {
-  version: "0.4.0", release: "Beta V2", repo: "NeverSinkDev/NeverSink-Filter-for-PoE2",
+  version: "0.5.0", release: "Beta V3", repo: "NeverSinkDev/NeverSink-Filter-for-PoE2",
   catalog: { styles, levels: names.map((n,i)=>({level:i,name:n})) },
   folders: [{ path: "C:\\Users\\Exile\\Documents\\My Games\\Path of Exile 2", exists: true }],
   settings: { styles: ["(STYLE) DARKMODE"], levels: [1,3], folder: null, schedule: "daily", notify: true, keep_edits: true, keep_running: true,
