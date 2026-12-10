@@ -33,8 +33,8 @@ pub const OLD_AUTO_FILE: &str = "poe2filters Match My Character.filter";
 /// the one file Switch mode keeps matched, named like the filter on the site with Auto strictness.
 pub fn auto_name(name: &str) -> String {
     let mut base = name.trim().trim_end_matches(".filter").to_string();
-    // Longest strictness names first, so "Uber Plus Strict" isn't cut at "Strict".
-    let mut levels = crate::site::LEVEL_NAMES.to_vec();
+    // Today's and the old strictness names, longest first, so "Uber Plus Strict" isn't cut at "Strict".
+    let mut levels: Vec<&str> = crate::site::LEVEL_NAMES.iter().chain(crate::site::OLD_LEVEL_NAMES.iter()).copied().collect();
     levels.sort_by_key(|l| std::cmp::Reverse(l.len()));
     for l in levels {
         if let Some(at) = base.rfind(&format!(" {l}")) {
@@ -948,6 +948,8 @@ mod tests {
     #[test]
     fn adaptive_file_is_named_auto() {
         assert_eq!(auto_name("Frostbound Strict (Monk)"), "Frostbound Auto");
+        assert_eq!(auto_name("Frostbound Torch (Monk)"), "Frostbound Auto");
+        assert_eq!(auto_name("My Filter - Spark"), "My Filter Auto");
         assert_eq!(auto_name("My Filter - Very Strict"), "My Filter Auto");
         assert_eq!(auto_name("Frostbound Auto - Regular"), "Frostbound Auto");
         assert_eq!(auto_name("Strict Business"), "Strict Business Auto");

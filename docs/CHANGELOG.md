@@ -44,6 +44,17 @@ Adaptive Filtering (Beta) replaces LootSync: one filter that adapts to your leve
 - [Website] LootSync is now Adaptive Filtering everywhere. Old links to /lootsync and /auto-strictness lead to the new page.
 - [Website] [App] New licenses from this release on: the code is Apache 2.0, the filters are CC BY 4.0 (credit "poe2filters.com by Mohamed Moheyeldin"), and the Adaptive Filtering engine and its data are all rights reserved. Versions already released under MIT stay MIT.
 - [Filters] The notice inside every poe2filters.com filter file now says CC BY 4.0 instead of MIT.
+- [Website] [App] [Filters] The seven strictness levels are now I Bonfire, II Brazier, III Lantern, IV Torch, V Candle, VI Ember and VII Spark. The less light, the less loot shows. They replace Soft, Regular, Semi-Strict, Strict, Very Strict, Uber Strict and Uber Plus Strict, in the same order. Links, saved filters and installed files keep working.
+- [Website] poe2filters.com now offers one collection: the filters made by poe2filters.com, kept up to date, with new filters added over time. You can still customize any filter in the editor and pass it on with a share link.
+
+### Fixed
+
+- [Website] The editor's live preview works like the one on the home page and shows hidden items.
+
+### Removed
+
+- [Website] Publishing, publisher profiles, ratings, reports on filters and the Top lists page. Old links to them open the Filters page.
+- [App] The "Publisher key" setting and the "Players" group in the Filters list.
 
 ## Beta V5 - 2026-12-10
 <!-- build: 0.7.0 -->
@@ -140,7 +151,7 @@ Notes from before releases had names, as they were written at the time.
 - Items the filter doesn't know yet (new after a patch) always show, with a clear label.
 - A new "Your armor" choice in the editor.
 - Name your filter where you save it: the name, your name, version and description are in the editor's Save step, in Export and import, and behind Rename on the Active filter box.
-- The filter's name follows your choices: pick another look, strictness or class and it renames itself ("Emberforge Very Strict (Monk)"), unless you typed your own name.
+- The filter's name follows your choices: pick another look, strictness or class and it renames itself ("Emberforge Candle (Monk)"), unless you typed your own name.
 - The editor's Simple mode is three steps: pick a look, set strictness and class, save.
 - Shorter Credits on the About page.
 - Currency follows the market again: once a day, the site's own filters move currency, omens, essences, runes, soul cores and fragments up when they become valuable. A cheap day never hides an item the filter normally shows. Prices come from poe.ninja for now (credited on the About page); the plan is to switch to Grinding Gear Games' official Currency Exchange data once GGG approves the site's developer application.
@@ -231,7 +242,7 @@ Notes from before releases had names, as they were written at the time.
 
 - 14 new light and dark look pairs in a new "App and editor themes" family, inspired by the desktop, app and code-editor themes players know: Studio Glass, Pane, Forged (our website's own look), Clay, Repo, Vampire (Dracula palette), Neon Metro (Tokyo Night palette), Wingman, Dialogue, Blueprint, Blank Canvas, Sunfade (Solarized palette), Polar (Nord palette) and Campfire (Gruvbox palette). The MIT-licensed palettes are credited in each filter's CREDITS. 53 looks in all, every one passing the text contrast check.
 - Sounds for every filter: pick a sound pack (One Tone, Two Tone, A Sound for Every Kind, Soft and Low, Stream Friendly, Big Drops Only, Hear Everything) or the look's own sounds, and pick the alert for each rank or kind of drop yourself. Packs use the game's own 16 alert sounds. All sounds off is still one click in Themes.
-- Ready-made filters: each new look at Strict (168 in all).
+- Ready-made filters: each new look at IV Torch (168 in all).
 
 ### 2026-12-07: our own rule format in every filter file
 
@@ -243,7 +254,7 @@ Notes from before releases had names, as they were written at the time.
 - The editor's Filter style section now shows poe2filters.com's own looks first, grouped by mood: Signature, Dark and moody, Bright and regal, Vivid and neon, Earth and nature, Easy to see, Calm and quiet, Loud and bold. the base's styles (Normal, Aura, Cobalt, Custom Sounds, Dark Mode, Mythic, Vaal, Zen) are still there, in their own group below.
 - 18 new looks: Obsidian Edge, Abyssal Tide, Gravelight, Royal Court, Solar Crown, Parchment (our only light look), Petalfall, Neon Rift, Toxic Bloom, Stormcall, Desert Saffron, Harvest Moon, Clear Sight Blue-Yellow (tritanopia), Monochrome, Big Print, Moonlit Hush, Warhorn and Broadcast.
 - Every label in every look passes the 4.5:1 text contrast check (WCAG AA) against its own background.
-- 140 ready-made filters: each new look at Regular, Strict and Very Strict.
+- 140 ready-made filters: each new look at II Brazier, IV Torch and V Candle.
 
 ### 2026-12-07: live currency prices
 
