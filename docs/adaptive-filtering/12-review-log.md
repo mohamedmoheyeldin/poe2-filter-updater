@@ -27,7 +27,7 @@ changed before release.
 | /lootsync and /auto-strictness redirect in every language (test). Old `auto_match` settings migrate (test). | Pass |
 | Every new page text in en, pt, es, de, ru, ko: /adaptive, /report, home and desktop sections, nav, footer, "Latest update". | Pass |
 | /changelog and /console are English only, like the changelog itself and the existing console page. | Noted |
-| US English (`scripts/us-english.mjs`) | Fixed: 60 British spellings in new files (armour, defences, jewellery in prose). The pack's key `defences` became `defenses`; the engine still reads the old key. |
+| US English (`scripts/us-english.mjs`) | Fixed: 60 British spellings in new files (armour, defences, jewellery in prose). The pack's key `defences` became `defenses`; the engine still reads the old key. | <!-- us-english-ok -->
 | Never "we" in player-facing text | Fixed in the popup wording (neutral or "I"). Recorded in DECISIONS. |
 | Strictness names changed during the work (I Bonfire to VII Spark) | Fixed: pack, engine test, examples and screenshots use the new names. |
 
