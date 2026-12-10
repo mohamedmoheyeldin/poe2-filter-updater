@@ -109,7 +109,10 @@ Result: `cargo test` in `src-tauri/`: 28 passed (20 app tests and these 8). The 
 ## 4. Website speed and accessibility
 
 New `quality/` folder: axe accessibility checks, keyboard-only walks, and Lighthouse with
-budgets, on 14 pages (9 English, 4 German, 1 Korean), phone and desktop. CI: "Site quality".
+budgets, on 14 pages (9 English, 4 German, 1 Korean), phone and desktop. CI: "Site quality"
+runs the accessibility and keyboard checks on every pull request that touches the website.
+Lighthouse runs weekly and on demand in its own workflow and only reports (owner's call on
+December 10: its scores move too much on shared runners to block a pull request).
 
 **Accessibility and keyboard: 33 of 33 pass** (local and CI). Found and fixed on the way: the
 phone menu button had no name or open/closed state; the editor's live preview couldn't be
@@ -170,7 +173,8 @@ title, main heading or language, or if any of the six languages drops out of the
 | App (pull request) | about 5 min 20 s | 3 min 33 s | The release-mode compile runs only on `main` and on demand; cache is saved from `dev`/`main` only; older runs of the same pull request are canceled. |
 | Cloud (pull request) | about 70 s | 65 s | Web page tests moved to their own job beside the Worker tests; `tsc` for both; the changelog check was added by the Adaptive Filtering work in the same time. |
 | Secret scan | about 12 s | 9 s | unchanged |
-| Site quality | new | 3 min 48 s | three jobs side by side; skipped when the website didn't change |
+| Site quality | new | about 3 min | accessibility and keyboard; skipped when the website didn't change |
+| Lighthouse | new | about 4 min | weekly and on demand, report only, never blocks |
 | Dependency audit | new | 3 min 42 s on a cold cache | only when dependencies change, and weekly |
 | Updater self-test | new | 11 min 45 s | only when the app's update code or release workflow changes, and on demand |
 
