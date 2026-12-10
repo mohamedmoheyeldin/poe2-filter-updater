@@ -1,4 +1,5 @@
 import { ICON_HOST, itemIcons } from "../art/icons";
+import { TEXT_SIZES, textSizeOf } from "../filter/counts";
 import { latestPrices, priceHistory, priceStatus } from "../prices/ninja";
 import { staleAfter } from "../filter/prices";
 import { handleAdmin } from "../admin/routes";
@@ -419,7 +420,8 @@ function mainLooks(): { looks: { id: string; name: string; description: string; 
  *   look=<id>&cls=<class>&style=<NeverSink style>  a main filter (any poe2filters.com look, or "neversink")
  *   filter=<id or slug>                              any listed filter with a recipe (players', starters, NeverSink's)
  *   f=<share code>                                   the player's own filter from the editor
- * and level=<0-6> is the strictness. Listed and share-code filters keep their own rules and only
+ * and level=<0-6> is the strictness. size=<small|large|xlarge> sets the text size of every label
+ * (left out: the filter's own). Listed and share-code filters keep their own rules and only
  * change strictness; a class is applied to main filters only. Unknown choices are refused, not
  * guessed; an uploaded file with no recipe answers 409 "fixed" (it has one strictness only).
  */
@@ -433,8 +435,14 @@ async function mainFilter(url: URL, env: Env): Promise<Response> {
   const asked = q.get("cls") ?? "";
   const forClass = asked === "all" || asked === "auto" ? "" : asked;
   if (forClass && !CLASS_WEAPONS[forClass]) return apiError(400, "bad_class", "Unknown class");
+  const size = q.get("size") ?? "";
+  if (size && !(size in TEXT_SIZES)) return apiError(400, "bad_size", "Text size must be small, default, large or xlarge");
   const at = (r: Recipe): Recipe => {
     const x: Recipe = { ...structuredClone(r), base: { ...r.base, level } };
+    if (size) {
+      if (TEXT_SIZES[textSizeOf(size)]) x.fontShift = TEXT_SIZES[textSizeOf(size)];
+      else delete x.fontShift;
+    }
     // NeverSink's own filter is never changed.
     if (forClass && x.look?.id !== NEVERSINK_LOOK) {
       classRules(x, forClass);
@@ -471,7 +479,7 @@ async function mainFilter(url: URL, env: Env): Promise<Response> {
   const style = (q.get("style") ?? "").toUpperCase();
   if (look !== NEVERSINK_LOOK && !TEMPLATES.some((t) => t.id === look)) return apiError(400, "bad_look", "Unknown look");
   if (style && !/^[A-Z0-9-]{1,30}$/.test(style)) return apiError(400, "bad_style", "Unknown style");
-  const choice = { look, level, cls, style };
+  const choice = { look, level, cls, style, size };
   return recipeResponse(env, mainRecipe(choice), look === NEVERSINK_LOOK ? mainName(choice) : mainName({ ...choice, look: templateById(look)!.id }));
 }
 
