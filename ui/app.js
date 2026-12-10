@@ -1232,7 +1232,7 @@ function renderMatch() {
   // NeverSink's own filter has no class rules to add.
   $("match-class-box").hidden = ns;
   const seen = match.status && match.status.seen;
-  const auto = seen && seen.class ? `LootSync (Auto): ${seen.class} now` : "LootSync (Auto): from the game";
+  const auto = "LootSync (Auto)"; // never names the class it sees: Auto is Auto
   const classes = (matchLooks && matchLooks.classes) || MATCH_CLASSES;
   // A player's own filter can also keep the class rules it was made with.
   options($("match-class"), own
@@ -1240,14 +1240,13 @@ function renderMatch() {
     : [["", auto], ["all", "Any class"], ...classes.map((c) => [c, c])], !own && ms.class === "auto" ? "" : ms.class);
   $("match-class-hint").textContent = ns ? ""
     : (ms.class === "" && !own) || ms.class === "auto"
-      ? (seen && seen.class ? `Your filter is built for a ${seen.class}: its weapons and armor stand out, and plain weapons it can't use are hidden while leveling.`
-        : "The game names your class in its log when your character levels up. Until the first level-up, the filter is for any class.")
+      ? "Class on LootSync (Auto): the filter follows the class you play. A new character is picked up after its first level-up; until then the filter is for any class."
       : ms.class === "all" ? "No class rules: the same filter for every class."
         : ms.class ? `Always built for a ${ms.class}, whoever you play.` : "The filter keeps the class rules it was made with.";
   // Auto view: one Strictness box, LootSync (Auto) or one strictness for the whole game.
   $("match-strict-box").hidden = choice !== "auto";
   const oneLevel = ms.campaign_level === ms.maps_level;
-  options($("match-strict"), [["auto", "LootSync (Auto): Regular, then Strict in maps"], ...MATCH_LEVELS.map((n, i) => [i, n])], oneLevel ? ms.campaign_level : "auto");
+  options($("match-strict"), [["auto", "LootSync (Auto)"], ...MATCH_LEVELS.map((n, i) => [i, n])], oneLevel ? ms.campaign_level : "auto");
   const levels = MATCH_LEVELS.map((n, i) => [i, `${i} ${n}`]);
   options($("match-campaign"), levels, ms.campaign_level);
   options($("match-maps"), levels, ms.maps_level);
@@ -1280,7 +1279,7 @@ function renderMatch() {
   const now = $("match-live");
   now.textContent = choice === "off" || !st ? ""
     : !log ? "The game's log wasn't found yet. Start Path of Exile 2 once, or choose the log below."
-      : st.fits ? (ms.mode === "switch" ? `LootSync is on. Your filter holds ${st.fits} right now.` : `LootSync is on. ${st.fits} fits right now.`)
+      : st.fits ? (ms.mode === "switch" ? "LootSync is on and your filter is up to date." : `LootSync is on. ${st.fits} fits right now.`)
         : "LootSync is on. It starts when you enter an area in the game.";
 }
 
