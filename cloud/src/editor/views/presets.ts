@@ -154,18 +154,18 @@ export function renderPresets(root: HTMLElement, arg = ""): void {
 
   const steps: Record<StepId, () => (Node | null)[]> = {
     stage: () => [
-    sectionTitle("Strictness", "How much the filter hides. Auto lets the desktop app change it as your character levels; or pick one strictness yourself."),
+    sectionTitle("Strictness", "How much the filter hides. LootSync (Auto) lets the desktop app change it as your character levels; or pick one strictness yourself."),
     feature({
       tint: stage?.tint,
       kicker: auto ? "With the desktop app" : stage ? stage.level : "Custom",
-      title: auto ? "Auto strictness (LootSync)" : stage ? stage.name : "Strictness",
+      title: auto ? "LootSync (Auto strictness)" : stage ? stage.name : "Strictness",
       blurb: auto
         ? `LootSync in the desktop app loads this filter at the strictness that fits your character: Regular in the campaign, Strict from maps on, both yours to change in the app. Copy the Share link and paste it in the app. A file saved from here stays at ${STRICT_NAMES[level]}.`
         : stage ? stage.text : "Strictness set by hand.",
       art: glyph(stage?.glyph ?? STAGES[3].glyph, 150),
       extra: h("div", { class: "feature-controls" },
         h("div", { class: "strict-row" }, h("span", { class: "feature-label", text: "Strictness" }),
-          seg([["auto", "Auto"], ...STRICT_NAMES.map((n, i): [string, string] => [String(i), n])], auto ? "auto" : String(level), (v) => (v === "auto" ? setPref("auto", true) : setLevel(Number(v))))),
+          seg([["auto", "LootSync (Auto)"], ...STRICT_NAMES.map((n, i): [string, string] => [String(i), n])], auto ? "auto" : String(level), (v) => (v === "auto" ? setPref("auto", true) : setLevel(Number(v))))),
         h("div", { class: "strict-row" }, h("span", { class: "feature-label", text: "Game mode" }),
           seg([["trade", "Trade league"], ["ssf", "Solo Self-Found (shows a bit more)"]], prefs.ssf ? "ssf" : "trade", (v) => {
             const on = v === "ssf";

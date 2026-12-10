@@ -132,7 +132,7 @@ export default function Filters() {
         <div className="flex flex-col items-center gap-3">
           <div className="flex flex-wrap items-center justify-center gap-1.5" role="group" aria-label="Strictness">
             <span className="sp-label-inline">Strictness</span>
-            <Button size="sm" color={choice.auto ? "primary" : "tertiary"} aria-pressed={!!choice.auto} onClick={() => update({ level: "" })}>Auto</Button>
+            <Button size="sm" color={choice.auto ? "primary" : "tertiary"} aria-pressed={!!choice.auto} onClick={() => update({ level: "" })}>LootSync (Auto)</Button>
             {LEVELS.map(([v, l]) => (
               <Button key={v} size="sm" color={q.level === v ? "primary" : "tertiary"} aria-pressed={q.level === v} onClick={() => update({ level: q.level === v ? "" : v })}>{l}</Button>
             ))}

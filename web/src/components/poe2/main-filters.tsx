@@ -147,7 +147,7 @@ export function MainOptions({ m, choice, onChange, onClose }: { m: Main; choice:
       </div>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <label className="flex flex-col gap-1 text-start"><span className="sp-label-inline">Strictness</span>
-          <Picker label="Strictness" value={auto ? "" : String(choice.level)} placeholder="Auto (LootSync)" onChange={(v) => onChange({ level: v })}
+          <Picker label="Strictness" value={auto ? "" : String(choice.level)} placeholder="LootSync (Auto)" onChange={(v) => onChange({ level: v })}
             options={STRICTNESS.map((s, i) => ({ value: String(i), label: STRICTNESS_NAMES[s] }))} /></label>
         {ns ? (
           <label className="flex flex-col gap-1 text-start"><span className="sp-label-inline">NeverSink's color style</span>
