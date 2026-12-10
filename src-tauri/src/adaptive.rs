@@ -922,6 +922,7 @@ fn watch() {
     let mut pack_checked = 0u64;
     let look = s.look.clone();
     std::thread::spawn(move || prefetch(&look));
+    let dest = resolve_folder(&Settings::load()).ok();
     while ON.load(Ordering::SeqCst) && Settings::load().adaptive == s {
         let now = crate::filters::now();
         if now.saturating_sub(pack_checked) >= REFRESH_EVERY {
@@ -930,7 +931,8 @@ fn watch() {
             pk = pack();
         }
         let lines = tail.read();
-        let mut changed = first;
+        // The file was deleted or moved away while the feature is on: write it again.
+        let mut changed = first || file_is_gone(dest.as_deref(), &mem.file);
         for l in &lines {
             if let Some(e) = engine::parse_line(l) {
                 changed |= engine::on_event(&pk, &mut mem.state, &e, &s.tuning.follow, now);
@@ -989,6 +991,11 @@ fn watch() {
         set_status(Some(status.clone()));
         std::thread::sleep(POLL);
     }
+}
+
+/// Was the file this feature wrote taken out of the game folder since?
+fn file_is_gone(dest: Option<&std::path::Path>, file: &str) -> bool {
+    !file.is_empty() && dest.is_some_and(|d| d.is_dir() && !d.join(file).exists())
 }
 
 fn wait_for_change(s: &AdaptiveSettings, max: Duration) {
@@ -1050,6 +1057,22 @@ mod tests {
         assert!(got.iter().all(|l| !l.ok && !l.text.is_empty()));
         let none = AlertSettings { corner_on: false, sound_on: false, tray_on: false, notify_on: false, ..Default::default() };
         assert!(alert(&none, &Pack::bundled(), "Test").is_empty());
+    }
+
+    #[test]
+    fn a_deleted_adaptive_file_is_noticed() {
+        let dir = std::env::temp_dir().join(format!("p2f-gone-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        // Nothing written yet, or no folder known: nothing to restore.
+        assert!(!file_is_gone(Some(&dir), ""));
+        assert!(!file_is_gone(None, "Emberforge Auto.filter"));
+        assert!(file_is_gone(Some(&dir), "Emberforge Auto.filter"));
+        fs::write(dir.join("Emberforge Auto.filter"), "Show").unwrap();
+        assert!(!file_is_gone(Some(&dir), "Emberforge Auto.filter"));
+        let _ = fs::remove_dir_all(&dir);
+        // A folder that isn't there (a drive unplugged): don't loop on it.
+        assert!(!file_is_gone(Some(&dir), "Emberforge Auto.filter"));
     }
 
     #[test]
