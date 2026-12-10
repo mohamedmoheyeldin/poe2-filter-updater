@@ -2,6 +2,13 @@
 
 What changed for players. Newest first.
 
+## 2026-12-10: one collection, kept up to date
+
+- poe2filters.com now offers one collection: the filters made by poe2filters.com. The site does its best to keep every filter and everything around it up to date, and new filters keep being added.
+- Publishing, publisher profiles, ratings, reports and the Top lists page are gone. Old links to them open the Filters page. Filters that players had published are no longer listed; the desktop app keeps the last file it installed for them.
+- Still here: customize any filter in the editor, save it to your game folder, and pass it on with a share link.
+- Desktop app: the "Publisher key" setting and the "Players" group in the Filters list are gone.
+
 ## 2026-12-09: filters that use everything the game can do (local preview, not released yet)
 
 - Every look now uses the whole filter toolbox: flares as an item lands, see-through labels for small drops, a reserved minimap mark for the very best, sounds that come from where the item dropped, and no item clink under an alert.

@@ -35,7 +35,7 @@ export const STATIC_PAGES: Record<string, { title: string; description: string; 
   "/": { title: `${SITE_NAME} - Free Path of Exile 2 Loot Filters, Always Up to Date`, description: DEFAULT_DESC, priority: 1 },
   "/filters": {
     title: `Browse Path of Exile 2 loot filters - ${SITE_NAME}`,
-    description: "Hundreds of ready-made PoE2 loot filters for every class, stage and strictness, plus filters shared by players. Preview any of them before you download.",
+    description: "Hundreds of ready-made PoE2 loot filters for every class, stage and strictness, all made and kept up to date by poe2filters.com. Preview any of them before you download.",
     priority: 0.9,
   },
   "/editor": {
