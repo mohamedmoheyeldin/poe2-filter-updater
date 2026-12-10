@@ -61,7 +61,7 @@ const DEMO: PreviewItem[] = ([
 /** How PoE2 Filters came to be. Only things that really happened, in order. */
 const CHAPTER_IDS = ["ch-updater", "ch-mine", "ch-web", "ch-ggg", "ch-editor", "ch-preview", "ch-share"];
 const CHAPTER_MEDIA: Record<string, { image?: string; href?: string }> = {
-  "ch-updater": { image: "/img/app.webp", href: href("/desktop") },
+  "ch-updater": { image: "/img/app/app-top.webp", href: href("/desktop") },
   "ch-ggg": { image: "/img/dashboard.webp" },
   "ch-editor": { href: "/editor" },
   "ch-preview": { href: "#preview" },

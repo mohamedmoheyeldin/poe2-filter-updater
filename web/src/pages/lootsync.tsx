@@ -123,6 +123,9 @@ export default function AutoStrictnessPage() {
       <Section title={T.noticeTitle} lead={T.noticeLead}>
         <Notice />
         <figure className="p2-plate mx-auto w-full max-w-3xl overflow-hidden rounded-xl border">
+          <img src="/img/app/app-top.webp" width={1600} height={1152} loading="lazy" alt="The app's Filters page: the reload message at the top and the LootSync card showing the filter that fits now." className="block h-auto w-full" />
+        </figure>
+        <figure className="p2-plate mx-auto w-full max-w-3xl overflow-hidden rounded-xl border">
           <img src="/img/app/app-match.webp" width={1600} height={1152} loading="lazy" alt={S.shotAlt} className="block h-auto w-full" />
         </figure>
       </Section>

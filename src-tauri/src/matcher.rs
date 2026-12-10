@@ -706,4 +706,37 @@ mod tests {
         assert_eq!(t.read(), vec!["fresh".to_string()]);
         let _ = fs::remove_dir_all(dir);
     }
+
+    /// Runs on Windows, macOS and Linux in CI: a Steam library on another drive or folder, listed
+    /// in libraryfolders.vdf, is found, and the game's log inside it is the one that gets followed.
+    #[test]
+    fn finds_the_log_in_a_second_steam_library() {
+        let dir = std::env::temp_dir().join(format!("p2f-steam-{}", std::process::id()));
+        let (main, second) = (dir.join("Steam"), dir.join("Second Library"));
+        let logs = second.join("steamapps").join("common").join("Path of Exile 2").join("logs");
+        fs::create_dir_all(main.join("steamapps")).unwrap();
+        fs::create_dir_all(&logs).unwrap();
+        // Steam writes Windows paths with doubled backslashes.
+        let listed = second.to_string_lossy().replace('\\', "\\\\");
+        fs::write(main.join("steamapps").join("libraryfolders.vdf"), format!("\"libraryfolders\"\n{{\n\t\"1\"\n\t{{\n\t\t\"path\"\t\t\"{listed}\"\n\t}}\n}}\n")).unwrap();
+        fs::write(logs.join("Client.txt"), format!("{AREA}\r\n")).unwrap();
+        let libs = crate::paths::libraries_in(std::slice::from_ref(&main));
+        let found: Vec<PathBuf> = libs.iter().map(|l| l.join("steamapps").join("common").join("Path of Exile 2").join("logs").join("Client.txt")).filter(|p| p.exists()).collect();
+        assert_eq!(found.len(), 1, "libraries: {libs:?}");
+        // Windows line endings don't end up in what's read.
+        let mut t = Tail { path: found[0].clone(), pos: 0, partial: Vec::new() };
+        assert_eq!(t.read(), vec![AREA.to_string()]);
+        // A log the player chose always wins over the ones found.
+        let chosen = MatchSettings { log_file: Some(found[0].to_string_lossy().into_owned()), ..Default::default() };
+        assert_eq!(find_log(&chosen), Some(found[0].clone()));
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    /// Every place looked in ends in logs/Client.txt, whatever the system.
+    #[test]
+    fn log_candidates_point_at_client_txt() {
+        for p in log_candidates() {
+            assert!(p.ends_with(std::path::Path::new("logs").join("Client.txt")), "{p:?}");
+        }
+    }
 }

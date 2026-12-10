@@ -39,7 +39,7 @@ const site = { items: [
         log: "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Path of Exile 2\\logs\\Client.txt", auto_file: "Frostbound Auto",
         reload_hint: "Press the reload button next to it in Options > Game > Item Filter to use it now: the game doesn't reload filter files by itself.",
         status: { log: "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Path of Exile 2\\logs\\Client.txt", fits: "Frostbound Strict (Monk)", file: "Frostbound Auto.filter",
-          last: 'Wrote Frostbound Strict (Monk) to "Frostbound Auto.filter"', last_at: Math.floor(Date.now() / 1000) - 240,
+          last: 'Wrote Frostbound Strict (Monk) to "Frostbound Auto.filter"', last_at: Math.floor(Date.now() / 1000) - 240, reload_at: Math.floor(Date.now() / 1000) - 240,
           seen: { character: "Exile", shown_class: "Invoker", class: "Monk", level: 66, area_level: 66, area_id: "MapCrypt", area_name: "Crypt", names: ["Exile"] } } },
       install_plan: { filters: [
         { file: "Emberforge Strict", site_name: "Emberforge Strict", installed: true },
