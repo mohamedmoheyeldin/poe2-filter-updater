@@ -333,7 +333,7 @@ function showAppState() {
     $("about-install").textContent = appUpdate.can_install ? "Update now" : "Open the download page";
     state.className = "tag fresh";
   } else {
-    tb.textContent = view ? view.release : "";
+    tb.textContent = view ? `${view.release}${view.test_build ? " · Test build" : ""}` : "";
     $("about-install").hidden = true;
     tb.classList.remove("new");
     $("nav-dot").hidden = true;
