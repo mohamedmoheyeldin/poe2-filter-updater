@@ -142,6 +142,7 @@ async function renderPlan() {
   const plural = (k) => `${k} Filter${k === 1 ? "" : "s"}`;
   const btn = $("install");
   btn.disabled = n === 0 && plan.remove.length === 0;
+  btn.title = btn.disabled ? "Pick a filter above first" : "";
   btn.textContent = n === 0
     ? (plan.remove.length ? `Remove ${plural(plan.remove.length)}` : "Install Filters")
     : changed ? `Save & Install ${plural(n)}` : `Update ${plural(n)}`;

@@ -249,7 +249,8 @@ code {
 }
 .btn:hover { border-color: var(--p2-brand); color: var(--p2-brand-text); }
 .btn:active { transform: translateY(1px); }
-.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn:disabled { opacity: .4; filter: grayscale(1); box-shadow: none; cursor: not-allowed; }
+.btn:disabled:hover { border-color: inherit; color: inherit; }
 /* The loading cursor only while the app is really working (see busy() in app.js). */
 body.busy .btn:disabled { cursor: wait; }
 .btn.small { min-height: 36px; padding: 0 14px; font-size: 14px; }

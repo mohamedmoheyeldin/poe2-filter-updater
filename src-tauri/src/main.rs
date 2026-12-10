@@ -694,12 +694,11 @@ fn open_folder(path: String) -> Result<(), String> {
 /// Delete the installed filters, the login entry and the settings, after asking.
 #[tauri::command]
 async fn remove_everything(app: tauri::AppHandle) -> Result<Option<filters::Report>, String> {
-    let n = State::load().installed.len();
     let app2 = app.clone();
     let yes = blocking(move || {
         app2.dialog()
-            .message(format!(
-                "This removes the {n} filter file(s) this app installed from the game folder, stops automatic updates, signs this computer out of cloud sync and deletes the app's settings.\n\nYour own filters, and filters on your Path of Exile account, are not touched."
+            .message(String::from(
+                "This removes every filter file this app wrote to the game folder and the poe2filters.com sound files no other filter there uses, stops automatic updates, signs this computer out of cloud sync and deletes the app's settings.\n\nYour own filters, and filters on your Path of Exile account, are not touched."
             ))
             .title("Remove everything?")
             .kind(MessageDialogKind::Warning)
@@ -717,8 +716,9 @@ async fn remove_everything(app: tauri::AppHandle) -> Result<Option<filters::Repo
     cloud::clear_beta();
     let _ = std::fs::remove_file(filters::data_dir().join("cloud-status.json"));
     adaptive::sync(&Default::default());
-    blocking(|| adaptive::remove_files(true)).await?;
-    let report = blocking(filters::remove_everything).await?;
+    let adaptive_removed = blocking(|| adaptive::remove_files(true)).await?;
+    let mut report = blocking(filters::remove_everything).await?;
+    report.removed.splice(0..0, adaptive_removed);
     Ok(Some(report))
 }
 
@@ -1002,7 +1002,7 @@ async fn adaptive_save(settings: adaptive::AdaptiveSettings) -> Result<AdaptiveV
         all.save()?;
         adaptive::sync(&settings);
         if was_on && !settings.on {
-            adaptive::remove_files(false);
+            let _ = adaptive::remove_files(false);
         }
         Ok(adaptive_view_now())
     })

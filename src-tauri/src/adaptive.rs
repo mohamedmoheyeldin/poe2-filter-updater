@@ -563,6 +563,8 @@ fn act(s: &AdaptiveSettings, pack: &Pack, mem: &mut Memory, d: &Decision) -> Res
         let _ = fs::remove_file(dest.join(old));
     }
     let _ = fs::remove_file(dest.join(OLD_AUTO_FILE));
+    // Sounds of the filter before this one, if no filter in the folder uses them anymore.
+    crate::site::remove_unused_sounds(&dest);
     mem.written.push(file.clone());
     mem.state.switch_pending = false;
     mem.state.remember(now, d.summary.clone(), d.why.iter().map(|w| w.text.clone()).collect::<Vec<_>>().join(" | "));
@@ -576,12 +578,18 @@ fn act(s: &AdaptiveSettings, pack: &Pack, mem: &mut Memory, d: &Decision) -> Res
 
 /// Delete every file this feature wrote (turning it off, another filter, or "Remove everything").
 /// The player's other filters are never touched. Remembered characters stay unless `forget`.
-pub fn remove_files(forget: bool) {
+/// Returns the names of the files removed from the game folder.
+pub fn remove_files(forget: bool) -> Vec<String> {
     let mut mem = memory();
+    let mut removed = Vec::new();
     if let Ok(dest) = resolve_folder(&Settings::load()) {
         for f in mem.written.iter().map(String::as_str).chain([OLD_AUTO_FILE]) {
-            let _ = fs::remove_file(dest.join(f));
+            if dest.join(f).exists() && fs::remove_file(dest.join(f)).is_ok() {
+                removed.push(f.to_string());
+            }
         }
+        // The sounds that filter used go with it, unless another filter in the folder uses them.
+        removed.extend(crate::site::remove_unused_sounds(&dest));
     }
     let _ = fs::remove_file(data_dir().join("match.json"));
     if forget {
@@ -592,6 +600,7 @@ pub fn remove_files(forget: bool) {
         mem = Memory { state: mem.state, ..Default::default() };
         save_memory(&mem);
     }
+    removed
 }
 
 // ---------- the Reload Alert ----------
