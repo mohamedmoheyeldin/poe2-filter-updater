@@ -15,6 +15,14 @@ How this file is written (scripts/changelog.mjs reads it; `node scripts/changelo
 
 ## Unreleased
 
+### Fixed
+
+- [App] Reload Alert: "Test alert" did nothing on Windows. It now shows the corner alert, plays the sound and puts the dot on the tray icon.
+
+### Changed
+
+- [App] Reload Alert: after "Test alert" the app says what each layer did and what is blocked, such as Windows notifications being switched off.
+
 ## Beta V6 - 2026-12-10
 <!-- build: 0.8.0 -->
 

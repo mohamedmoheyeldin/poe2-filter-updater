@@ -615,31 +615,100 @@ pub fn reload_text(pack: &Pack) -> String {
 /// Why the app can't press Reload itself (also on the popup and in Help).
 pub const WHY_NO_RELOAD: &str = "Grinding Gear Games doesn't allow third-party apps to control the game, and pressing Reload for you would mean sending input to it. The game doesn't reload a changed filter by itself, so that one click stays with you.";
 
-/// Tell the player the file changed, on every layer they left on. Display only: nothing here
-/// takes focus, touches the game's window or sends input.
-pub fn alert(a: &AlertSettings, pack: &Pack, line: &str) {
-    let title = reload_title();
-    let path = reload_text(pack);
-    if let Some(app) = APP.get() {
-        if a.corner_on || a.sound_on {
-            corner_alert(app, a, title, &path, line);
-        }
-        if a.tray_on {
-            crate::tray_badge(app, true);
-        }
-    }
-    if a.notify_on {
-        crate::notify(&format!("{title}: press Reload in game"), &format!("{line}\n{path}"));
-    }
+/// What one layer of the Reload Alert did, for "Test alert".
+#[derive(Serialize, Clone, Debug, PartialEq)]
+pub struct LayerResult {
+    pub layer: &'static str,
+    pub ok: bool,
+    pub text: String,
 }
 
-fn corner_alert(app: &tauri::AppHandle, a: &AlertSettings, title: &str, path: &str, line: &str) {
+fn layer(layer: &'static str, ok: bool, text: impl Into<String>) -> LayerResult {
+    LayerResult { layer, ok, text: text.into() }
+}
+
+/// Tell the player the file changed, on every layer they left on. Display only: nothing here
+/// takes focus, touches the game's window or sends input. Says what each layer did.
+/// Never call this on the app's main thread: the corner window is made there and waited for.
+pub fn alert(a: &AlertSettings, pack: &Pack, line: &str) -> Vec<LayerResult> {
+    let title = reload_title();
+    let path = reload_text(pack);
+    let mut out = Vec::new();
+    let app = APP.get();
+    if a.corner_on || a.sound_on {
+        let made = match app {
+            Some(app) => corner_alert(app, a, title, &path, line),
+            None => Err("the app is still starting".to_string()),
+        };
+        if a.corner_on {
+            out.push(match &made {
+                Ok(()) => layer("corner", true, format!("Shown for {} seconds.", a.seconds.clamp(3, 60))),
+                Err(e) => layer("corner", false, format!("Couldn't be shown ({e}).")),
+            });
+        }
+        if a.sound_on {
+            out.push(match &made {
+                Ok(()) if a.volume == 0 => layer("sound", false, "The volume is at 0%, so nothing is heard."),
+                Ok(()) => layer("sound", true, format!("Played at {}%.", a.volume.min(100))),
+                Err(e) => layer("sound", false, format!("Couldn't be played ({e}).")),
+            });
+        }
+    }
+    if a.tray_on {
+        out.push(match app {
+            Some(app) if crate::tray_badge(app, true) => layer("tray", true, "The dot is on the tray icon."),
+            _ => layer("tray", false, "There is no tray icon on this system."),
+        });
+    }
+    if a.notify_on {
+        out.push(match notifications_blocked() {
+            Some(why) => layer("notify", false, why),
+            None => match crate::notify(&format!("{title}: press Reload in game"), &format!("{line}\n{path}")) {
+                Ok(()) => layer("notify", true, "Sent. Do Not Disturb or a Focus mode can still hold it back."),
+                Err(e) => layer("notify", false, format!("The system refused it ({e}).")),
+            },
+        });
+    }
+    out
+}
+
+/// Why a system notification can't show, when the system itself says so (None: nothing known
+/// against it). Reads one setting; changes nothing.
+fn notifications_blocked() -> Option<String> {
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        // "Notifications" switched off in Windows Settings > System > Notifications.
+        let out = std::process::Command::new("reg")
+            .args(["query", r"HKCU\Software\Microsoft\Windows\CurrentVersion\PushNotifications", "/v", "ToastEnabled"])
+            .creation_flags(0x0800_0000) // no console window
+            .output()
+            .ok()?;
+        if toast_switched_off(&String::from_utf8_lossy(&out.stdout)) {
+            return Some("Windows notifications are switched off (Settings > System > Notifications), so this one can't show.".into());
+        }
+    }
+    None
+}
+
+/// The answer of `reg query ... /v ToastEnabled`: off only when the value is there and 0.
+#[cfg_attr(not(windows), allow(dead_code))]
+fn toast_switched_off(reg_output: &str) -> bool {
+    reg_output.lines().any(|l| {
+        let mut w = l.split_whitespace();
+        w.next() == Some("ToastEnabled") && w.next() == Some("REG_DWORD") && w.next().is_some_and(|v| v.trim_start_matches("0x").trim_start_matches('0').is_empty())
+    })
+}
+
+/// Make the corner window (hidden when only the sound is wanted) and say whether it was made.
+fn corner_alert(app: &tauri::AppHandle, a: &AlertSettings, title: &str, path: &str, line: &str) -> Result<(), String> {
     use tauri::Manager;
     let payload = serde_json::json!({ "title": title, "path": path, "line": line, "seconds": a.seconds.clamp(3, 60), "sound": a.sound_on, "volume": a.volume.min(100), "show": a.corner_on });
     let hash: String = payload.to_string().bytes().map(|b| format!("%{b:02X}")).collect();
     let (corner, show) = (a.corner.clone(), a.corner_on);
     let handle = app.clone();
-    let _ = app.run_on_main_thread(move || {
+    let (tx, rx) = std::sync::mpsc::channel::<Result<(), String>>();
+    app.run_on_main_thread(move || {
         if let Some(w) = handle.get_webview_window("alert") {
             let _ = w.destroy();
         }
@@ -668,11 +737,18 @@ fn corner_alert(app: &tauri::AppHandle, a: &AlertSettings, title: &str, path: &s
             .shadow(false)
             .visible(show)
             .build();
-        if let Ok(win) = built {
-            // Clicks go straight through it to whatever is underneath.
-            let _ = win.set_ignore_cursor_events(true);
-        }
-    });
+        let _ = tx.send(match built {
+            Ok(win) => {
+                // Clicks go straight through it to whatever is underneath.
+                let _ = win.set_ignore_cursor_events(true);
+                Ok(())
+            }
+            Err(e) => Err(e.to_string()),
+        });
+    })
+    .map_err(|e| e.to_string())?;
+    // The window is made on the app's main thread; wait a moment to hear how it went.
+    rx.recv_timeout(Duration::from_secs(5)).map_err(|_| "the app was busy".to_string())??;
     // It dismisses itself: closed after the chosen time, unless a newer alert replaced it.
     let turn = ALERT_TURN.fetch_add(1, Ordering::SeqCst) + 1;
     let (handle, secs) = (app.clone(), a.seconds.clamp(3, 60) as u64);
@@ -688,6 +764,7 @@ fn corner_alert(app: &tauri::AppHandle, a: &AlertSettings, title: &str, path: &s
             });
         }
     });
+    Ok(())
 }
 
 // ---------- the watcher ----------
@@ -787,7 +864,7 @@ pub fn run() {
         let marker = data_dir().join("adaptive-migrated-told");
         if !marker.exists() {
             let _ = fs::write(&marker, b"1");
-            crate::notify("LootSync is now Adaptive Filtering (Beta)", "Open PoE2 Filter and confirm once to keep your filter adapting. Until then your filter stays as it is.");
+            let _ = crate::notify("LootSync is now Adaptive Filtering (Beta)", "Open PoE2 Filter and confirm once to keep your filter adapting. Until then your filter stays as it is.");
         }
     }
     sync(&s.adaptive);
@@ -944,6 +1021,27 @@ pub fn diagnostics(with_log: bool) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn windows_notifications_off_is_read_from_the_setting() {
+        let off = "\r\nHKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\PushNotifications\r\n    ToastEnabled    REG_DWORD    0x0\r\n\r\n";
+        assert!(toast_switched_off(off));
+        assert!(!toast_switched_off(&off.replace("0x0", "0x1")));
+        // No such value (the default) or no answer at all: nothing is known against notifications.
+        assert!(!toast_switched_off("ERROR: The system was unable to find the specified registry key or value."));
+        assert!(!toast_switched_off(""));
+    }
+
+    #[test]
+    fn a_test_alert_says_what_every_chosen_layer_did() {
+        // No app window in a test: the corner and the sound say why, the layers left off say nothing.
+        let a = AlertSettings { corner_on: true, sound_on: true, tray_on: true, notify_on: false, ..Default::default() };
+        let got = alert(&a, &Pack::bundled(), "Test");
+        assert_eq!(got.iter().map(|l| l.layer).collect::<Vec<_>>(), ["corner", "sound", "tray"]);
+        assert!(got.iter().all(|l| !l.ok && !l.text.is_empty()));
+        let none = AlertSettings { corner_on: false, sound_on: false, tray_on: false, notify_on: false, ..Default::default() };
+        assert!(alert(&none, &Pack::bundled(), "Test").is_empty());
+    }
 
     #[test]
     fn adaptive_file_is_named_auto() {

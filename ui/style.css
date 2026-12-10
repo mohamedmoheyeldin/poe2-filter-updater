@@ -510,3 +510,9 @@ dialog.modal ul, dialog.modal ol { padding-left: 20px; display: grid; gap: 8px; 
 .how-steps li { line-height: 1.45; }
 .how-path { font-weight: 700; color: var(--p2-brand-300, #dab773); white-space: nowrap; }
 dialog.modal .hint { margin: 8px 0; }
+
+/* Under "Test alert": what each layer did. */
+.al-result { list-style: none; margin: 8px auto 0; padding: 0; max-width: 560px; font-size: 13px; line-height: 1.5; }
+.al-result:empty { display: none; }
+.al-result li.ok { color: var(--green); }
+.al-result li.bad { color: var(--red-text); }

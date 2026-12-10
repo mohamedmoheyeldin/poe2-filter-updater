@@ -112,6 +112,17 @@ async function adaptiveFromLink(look, name, cls, pin) {
   $("adaptive-panel").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+/** Under "Test alert": what each layer that is switched on did, and what is blocked. */
+const ALERT_LAYERS = { corner: "Corner alert", sound: "Sound", tray: "Tray dot", notify: "System notification" };
+function showAlertResult(list) {
+  const box = $("al-result");
+  if (!list || !list.length) {
+    box.replaceChildren(el("li", "bad", "Every layer is switched off, so there is nothing to show. Turn at least one on."));
+    return;
+  }
+  box.replaceChildren(...list.map((l) => el("li", l.ok ? "ok" : "bad", `${l.ok ? "✓" : "✕"} ${ALERT_LAYERS[l.layer] || l.layer}: ${l.text}`)));
+}
+
 // ---------- "How Adaptive Filtering works" ----------
 
 /** Shows the popup. With `next`, it asks for confirmation and resolves true or false. */
@@ -499,10 +510,17 @@ async function setupAdaptive() {
   al("al-corner", "corner", (x) => x.value);
   al("al-seconds", "seconds", (x) => Math.min(60, Math.max(3, Math.round(Number(x.value)) || 8)));
   al("al-volume", "volume", (x) => Number(x.value));
-  $("al-test").addEventListener("click", () => {
-    invoke("adaptive_test_alert", { alert: adSettings().alert })
-      .then(() => adMsg("Sent. It shows in the corner you chose for a few seconds.", "ok"))
-      .catch((e) => adMsg(String(e), "bad"));
+  $("al-test").addEventListener("click", async () => {
+    const box = $("al-result");
+    const button = $("al-test");
+    button.disabled = true;
+    box.replaceChildren(el("li", "", "Testing…"));
+    try {
+      showAlertResult(await invoke("adaptive_test_alert", { alert: adSettings().alert }));
+    } catch (e) {
+      box.replaceChildren(el("li", "bad", String(e)));
+    }
+    button.disabled = false;
   });
 
   $("ad-choose-log").addEventListener("click", async () => {
