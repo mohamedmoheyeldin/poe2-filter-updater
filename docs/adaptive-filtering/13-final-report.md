@@ -93,4 +93,9 @@ No app release is needed for data-only changes.
 
 ## Release
 
-Filled in at release time (pull request, version, changelog link, deployment status).
+- **Version:** Beta V6, app build 0.8.0, data pack 2026.12.10-1.
+- **Pull requests:** [138](https://github.com/mohamedmoheyeldin/poe2-filters/pull/138) into `dev` (merged by Eldin), [140](https://github.com/mohamedmoheyeldin/poe2-filters/pull/140) `release/adaptive-filtering` into `main` (merge commit `d4970c6`, every check green on Windows, macOS and Linux), [141](https://github.com/mohamedmoheyeldin/poe2-filters/pull/141) sync back into `dev`.
+- **Changelog:** https://poe2filters.com/changelog#beta-v6 (feed: /changelog.xml).
+- **Website:** deployed from `main` on 2026-12-10 07:15 UTC; migrations 0016 and 0017 applied; the deploy job published the data pack **signed** (point 7 above is confirmed for signing).
+- **App:** the tag `v0.8.0` is pushed from Eldin's PC after his OK; the Release workflow then builds and publishes the signed installers.
+- **Still to confirm on the live site and in the released app:** pages open, old addresses redirect, and the released app downloads and accepts the data pack.
