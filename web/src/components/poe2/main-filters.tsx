@@ -156,7 +156,7 @@ export function MainOptions({ m, choice, onChange, onClose }: { m: Main; choice:
           {auto ? "Strictness: follows how far you are, looser while you level and tighter in the endgame. " : `Strictness stays ${levelName(level)}. `}
           {clsAuto ? "Class: read from the game the first time your character levels up; until then nothing is dimmed for your class. " : choice.cls ? `Class: stays ${choice.cls}. ` : "Class: stays Any class. "}
           Each time something changes, the app tells you and you press Reload in the game's options once.{" "}
-          Copy the link and paste it in the app. Without the app, Download gives you the {levelName(level)} file{clsAuto ? " for any class" : ""}.
+          Copy the link and paste it in the app. Without the app, Download gives you the {levelName(level)} file{clsAuto ? " for any class" : ""}. Not available on PlayStation or Xbox: there you change strictness by hand (<a className="underline hover:text-primary" href="/console#adaptive">why</a>).
         </p>
       )}
       <div className="flex flex-wrap items-center justify-center gap-2">
