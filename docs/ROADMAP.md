@@ -1,5 +1,7 @@
 # Roadmap
 
+> **Note (December 10, 2026):** publishing, publisher profiles, ratings, reports and top lists were retired. Mentions of them below are history. See [RETIRED-PUBLISHING.md](RETIRED-PUBLISHING.md).
+
 Phases from [MASTER-PLAN.md](MASTER-PLAN.md) section 12. ✅ done · 🟡 in progress · ⬜ not started.
 
 ## Phase 0: inventory and docs ✅

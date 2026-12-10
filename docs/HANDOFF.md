@@ -1,8 +1,20 @@
 # Handoff: if you are a new session, start here
 
+> **Note (December 10, 2026):** publishing, publisher profiles, ratings, reports and top lists were retired. Mentions of them below are history. See [RETIRED-PUBLISHING.md](RETIRED-PUBLISHING.md).
+
 1. Read this file, then [STATUS.md](STATUS.md), then the current phase in [ROADMAP.md](ROADMAP.md). The plan is [MASTER-PLAN.md](MASTER-PLAN.md).
 2. Work on a `feature/<short-name>` branch made from `dev` and open the pull request against `dev`. Never commit, merge or push to `main` (only Eldin promotes `dev` to `main`, which deploys). Never deploy.
 3. Run the tests before and after changes (below). Update STATUS, ROADMAP, DECISIONS and CHANGELOG as you go.
+
+## Adaptive Filtering (read before touching the app's main feature)
+
+- What it is and where the code lives: [ADAPTIVE-FILTERING.md](ADAPTIVE-FILTERING.md). Never add anything that sends input to the game or reloads the filter for the player.
+- `src-tauri/adaptive/` and `data/adaptive/` are proprietary: keep the header in every engine file, keep decision logic inside the crate, and keep the interface to the app small (`src-tauri/src/adaptive.rs`).
+- Every pull request adds entries to `docs/CHANGELOG.md` under Unreleased (`node scripts/changelog.mjs check --base origin/dev`), then `node scripts/changelog.mjs build` regenerates `cloud/src/shared/changelog-data.ts` and `ui/whats-new.js`.
+- Release: `node scripts/release.mjs "<name>" <build>` (see [adaptive-filtering/10-changelog-and-release.md](adaptive-filtering/10-changelog-and-release.md)), a `release/*` branch into main, then a sync pull request back into dev.
+- Data pack change: `node scripts/adaptive-pack.mjs bump`, `check`, engine tests, a `[Data]` changelog entry.
+- App screenshots on the site: `node design/app-screenshots.cjs` (mocked back end; update the mock when the UI changes).
+- Checks: `cd src-tauri/adaptive && cargo test`, `cd src-tauri && cargo test`, `cd cloud && npm run typecheck && npx vitest run`, `cd web && npx tsc -b && npx vitest run`, `node scripts/us-english.mjs`, `node scripts/check-versions.mjs`.
 
 ## Current task
 
@@ -33,7 +45,6 @@ npx vitest run               # 15 tests
 # Local site on http://localhost:8788 (two background processes)
 cd web && npx vite build --watch --logLevel warn
 cd cloud && npm run dev:local        # wrangler dev, gate off, local D1/R2
-cd cloud && npm run dev:seed         # 3 sample publishers + community filters (publisher keys)
 ```
 
 ## Files touched most recently
