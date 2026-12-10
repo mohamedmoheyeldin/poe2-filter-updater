@@ -22,6 +22,65 @@ export interface ChangelogHistory { title: string; items: string[] }
 /** Released versions, newest first. */
 export const CHANGELOG: ChangelogRelease[] = [
   {
+    "name": "Beta V7",
+    "id": "beta-v7",
+    "date": "2026-12-10",
+    "build": "0.9.0",
+    "summary": "A simpler Filters page in the app with one button that always says what it does, the game's built-in sounds by default with extra sound packs as a choice, and clearer words for console players.",
+    "note": "",
+    "groups": [
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "tags": [
+              "Filters",
+              "Website",
+              "App"
+            ],
+            "text": "Every filter now plays the game's built-in sounds by default, so nothing extra goes in your game folder and a filter sounds the same on PC, PlayStation and Xbox. Sounds are two separate lists: Game sounds (built in, work everywhere) and Extra sound packs (poe2filters.com's own .mp3 files, a choice for PC). In the app both are in the Adaptive Filtering settings."
+          },
+          {
+            "tags": [
+              "Website"
+            ],
+            "text": "Console: the export for PlayStation and Xbox always uses the game's built-in sounds, and the console guide, the install guide and its questions explain why custom sounds can't work on a console."
+          },
+          {
+            "tags": [
+              "App"
+            ],
+            "text": "The end of the Filters page is short: one row of links to the website in place of the long text, and the Install box goes away when Adaptive Filtering has nothing to install."
+          },
+          {
+            "tags": [
+              "Website"
+            ],
+            "text": "Clearer for console players: Adaptive Filtering is not available on PlayStation or Xbox, and changing strictness there is done by hand. The Adaptive Filtering page, the console guide and the questions say so in every language, with what I'm doing about it."
+          },
+          {
+            "tags": [
+              "Website"
+            ],
+            "text": "Choosing a strictness is simpler: the guide suggests one from where you are in the game and shows the seven by name. The question about how much your items are worth is gone, and the advice no longer talks about Divine Orbs."
+          },
+          {
+            "tags": [
+              "Website"
+            ],
+            "text": "The globe next to the language list is gold, like the rest of the site."
+          },
+          {
+            "tags": [
+              "App"
+            ],
+            "text": "The Filters page reads top to bottom: turn Adaptive Filtering on, set it up, choose the filter. One button stays at the bottom of the window and always says what it will do, such as \"Apply and turn on\" or \"Apply changes\", so there is no scrolling back up. The window opens larger, the filter list shows two across and no longer scrolls inside the page."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "name": "Beta V6.1",
     "id": "beta-v6-1",
     "date": "2026-12-10",

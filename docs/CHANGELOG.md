@@ -15,6 +15,9 @@ How this file is written (scripts/changelog.mjs reads it; `node scripts/changelo
 
 ## Unreleased
 
+## Beta V7 - 2026-12-10
+<!-- build: 0.9.0 -->
+
 A simpler Filters page in the app with one button that always says what it does, the game's built-in sounds by default with extra sound packs as a choice, and clearer words for console players.
 
 ### Changed
