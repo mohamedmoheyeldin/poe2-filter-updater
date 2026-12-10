@@ -106,7 +106,7 @@ index/changes/{hour}.json             (small changes feed the app polls)
   "schemaVersion": 1,
   "id": "flt_8k2m9x",
   "slug": "ranger-deadeye-leveling-soft",
-  "name": "Deadeye Leveling - Soft",
+  "name": "Deadeye Leveling - Bonfire",
   "author": { "userId": "u_123", "displayName": "Eldin" },
   "description": "Clean leveling filter for bow builds.",
   "purpose": ["leveling"],
