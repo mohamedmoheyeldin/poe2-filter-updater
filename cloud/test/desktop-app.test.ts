@@ -40,7 +40,7 @@ describe("desktop app: share-link filters", () => {
   });
 });
 
-describe("desktop app: Match my character", () => {
+describe("desktop app: Adaptive Filtering", () => {
   it("builds a main filter for a look, strictness and class", async () => {
     const w = await ready();
     const looks = (await (await request(w, "/api/main-looks")).json()) as { looks: { id: string; name: string }[]; classes: string[] };
