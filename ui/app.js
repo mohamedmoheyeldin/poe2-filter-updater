@@ -865,7 +865,7 @@ function swatchBox(bg, rows) {
 }
 
 /** One row of the Filters list, like the editor's Filter style list. */
-function lookRow({ on, swatch, name, by, desc, meta = [], onToggle, details }) {
+function lookRow({ on, swatch, name, by, desc, meta = [], onToggle, details, pick = ["Add", "✓ Added"] }) {
   const row = el("div", `look-row${on ? " on" : ""}`);
   row.tabIndex = 0;
   row.setAttribute("role", "checkbox");
@@ -887,7 +887,7 @@ function lookRow({ on, swatch, name, by, desc, meta = [], onToggle, details }) {
     foot.append(d);
   }
   if (foot.childElementCount) text.append(foot);
-  row.append(swatch, text, el("span", `pick${on ? " on" : ""}`, on ? "✓ Added" : "Add"));
+  row.append(swatch, text, el("span", `pick${on ? " on" : ""}`, on ? pick[1] : pick[0]));
   return row;
 }
 
@@ -955,7 +955,69 @@ function siteCard(f) {
   });
 }
 
+// ---------- The Filters list while LootSync is on: one place to choose its filter ----------
+// LootSync keeps ONE filter, so the list becomes its picker: one card per look (strictness and
+// class are LootSync's choices, set above), NeverSink's filter, players' filters, and the player's own.
+
+const USE = ["Use", "✓ In use"];
+const syncOn = () => !!match && match.settings.mode !== "off";
+let syncShown = 30;
+
+function useLook(value) {
+  if (match.settings.look === value) return;
+  saveMatch({ look: value }).then(() => $("match-panel").scrollIntoView({ behavior: "smooth", block: "start" }));
+}
+
+function syncCard({ value, name, by, desc, swatch, meta, details }) {
+  const sw = Array.isArray(swatch) && swatch.length >= 4 ? swatch : ["#15120e", "#e9c77b", "#d8d0c0", "#c56a3d"];
+  return lookRow({
+    on: match.settings.look === value,
+    swatch: swatchBox(sw[0], [["Divine Orb", sw[1]], ["Exalted Orb", sw[2]], ["Unique Belt", sw[3]]]),
+    name, by, desc, meta, details, pick: USE,
+    onToggle: () => useLook(value),
+  });
+}
+
+function renderSyncList() {
+  const grid = $("site-grid");
+  const q = site.q.trim().toLowerCase();
+  const shown = (k) => !site.source || site.source === k;
+  const hit = (...words) => !q || words.join(" ").toLowerCase().includes(q);
+  const out = [];
+  const mine = (view && view.settings.site || []).filter((c) => hit(c.name));
+  if (!site.source && mine.length) {
+    out.push(el("h3", "look-group", "Your filters in this app"));
+    for (const c of mine) out.push(syncCard({ value: c.code ? `code:${c.code}` : `filter:${c.id}`, name: c.name, by: el("span", "by", c.code ? "Your filter, from a share link" : `By ${c.by || "a player"}`), desc: "Keeps its own rules. LootSync changes its strictness." }));
+  }
+  if (shown("poe2filters")) {
+    const looks = (matchLooks || []).filter((l) => hit(l.name, l.description || ""));
+    if (looks.length) out.push(el("h3", "look-group", "Made by poe2filters.com"));
+    for (const l of looks.slice(0, syncShown)) out.push(syncCard({ value: l.id, name: l.name, by: el("span", "by", "Made by poe2filters.com"), desc: l.description, swatch: l.swatch }));
+    if (looks.length > syncShown) {
+      const b = el("button", "btn small look-more", "Show more");
+      b.type = "button";
+      b.addEventListener("click", () => { syncShown += 30; renderSite(); });
+      out.push(b);
+    }
+  }
+  if (shown("neversink") && hit("NeverSink's filter neversink")) {
+    out.push(el("h3", "look-group", "By NeverSink"));
+    out.push(syncCard({ value: "neversink", name: "NeverSink's filter", by: neverSinkTag(), desc: "NeverSink's own filter, exactly as he makes it. LootSync changes its strictness; pick its color style above.", swatch: ["#0d0b09", "#ffffff", "#e0c080", "#af6025"] }));
+  }
+  if (shown("community") && site.groups.community.items.length) {
+    out.push(el("h3", "look-group", "Shared by players"));
+    for (const f of site.groups.community.items) out.push(syncCard({ value: `filter:${f.id}`, name: f.name, by: el("span", "by", `By ${f.author || "a player"}`), desc: f.description, swatch: f.swatch, details: () => invoke("open_site_filter", { id: f.slug || f.id }).catch(() => {}) }));
+  }
+  grid.replaceChildren(...out);
+  if (!out.length && !site.loading) grid.append(el("p", "site-empty", site.q ? "No filters match that search." : "Loading filters from poe2filters.com…"));
+}
+
 function renderSite() {
+  const sync = syncOn();
+  $("site-sync-lead").hidden = !sync;
+  $("site-picks").hidden = sync;
+  $("styles").hidden = sync;
+  if (sync) return renderSyncList();
   const grid = $("site-grid");
   // The site's own filters first, then NeverSink's, then the ones players share.
   const shown = (k) => !site.source || site.source === k;
@@ -1123,6 +1185,9 @@ function renderMatch() {
   renderReloadNote();
   const ms = match.settings;
   const choice = matchChoice(ms);
+  // The list below is this panel's filter picker while LootSync is on.
+  const sig = `${ms.mode !== "off"}|${ms.look}|${(matchLooks || []).length}`;
+  if (sig !== renderMatch.sig) { renderMatch.sig = sig; renderSite(); }
   const modes = $("match-mode");
   modes.replaceChildren();
   for (const m of MATCH_MODES) {
@@ -1155,6 +1220,7 @@ function renderMatch() {
   group("poe2filters.com looks", looks);
   group("By NeverSink", [["neversink", "NeverSink's filter"]]);
   look.value = ms.look;
+  $("match-look-name").textContent = look.selectedOptions[0] ? look.selectedOptions[0].textContent : "Choose one below";
   const ns = ms.look === "neversink";
   const own = /^(filter|code):/.test(ms.look);
   $("match-style-box").hidden = !ns;
@@ -1270,6 +1336,7 @@ async function setupMatch() {
   });
   $("match-find-log").addEventListener("click", () => saveMatch({ log_file: null }));
   $("match-how").addEventListener("change", (e) => saveMatch({ mode: e.target.value }));
+  $("match-look-change").addEventListener("click", () => $("site-section").scrollIntoView({ behavior: "smooth", block: "start" }));
   $("match-strict").addEventListener("change", (e) => {
     const v = e.target.value;
     saveMatch(v === "auto" ? { campaign_level: MATCH_AUTO.campaign_level, maps_level: MATCH_AUTO.maps_level } : { campaign_level: Number(v), maps_level: Number(v) });

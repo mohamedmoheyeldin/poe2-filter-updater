@@ -60,7 +60,12 @@
         <div id="match-mode" class="schedule match-mode" role="radiogroup" aria-label="LootSync"></div>
         <div id="match-options" hidden>
           <div class="match-grid">
-            <label class="wide">Filter<select id="match-look"></select></label>
+            <div class="wide match-filter">
+              <span>Filter</span>
+              <b id="match-look-name">&hellip;</b>
+              <button class="btn small" id="match-look-change" type="button">Change filter</button>
+              <select id="match-look" hidden aria-hidden="true" tabindex="-1"></select>
+            </div>
             <label id="match-style-box" hidden>NeverSink's color style<select id="match-style"></select></label>
             <label id="match-class-box">Class<select id="match-class"></select></label>
             <label id="match-strict-box">Strictness<select id="match-strict"></select></label>
@@ -114,6 +119,7 @@
     </section>
     <section data-page="filters" class="sec" id="site-section">
       <h2>Filters</h2>
+      <p class="lead" id="site-sync-lead" hidden>Choose the filter LootSync keeps for you. Press Use on the one you like: its strictness and class are handled above.</p>
       <div class="panel brand">
         <div class="site-bar">
           <input id="site-q" class="text" type="search" placeholder="Search by name, build or item" aria-label="Search the site's filters" spellcheck="false">

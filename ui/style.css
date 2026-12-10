@@ -452,4 +452,6 @@ button:focus-visible, a:focus-visible, input:focus-visible + .box, summary:focus
 .match-now { margin: 10px 0 4px; color: var(--p2-text); font-size: 14.5px; }
 .match-now:empty { display: none; }
 #match-manual { margin-top: 0; }
-.match-grid label.wide { grid-column: 1 / -1; }
+.match-grid .wide { grid-column: 1 / -1; }
+.match-filter { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; font-size: 13.5px; color: var(--p2-text-3); }
+.match-filter b { font-family: var(--p2-font-display); font-size: 19px; letter-spacing: .03em; color: var(--p2-brand-300, #dab773); }
