@@ -32,7 +32,7 @@
     "names": ["Gather Everything", "Relaxed", "Balanced", "Focused", "Maximum"],
     "class_target": [0, 1, 2, 3, 3]
   },
-  "strictness_names": ["Soft", "Regular", "Semi-Strict", "Strict", "Very Strict", "Uber Strict", "Uber Plus Strict"],
+  "strictness_names": ["Bonfire", "Brazier", "Lantern", "Torch", "Candle", "Ember", "Spark"],
   "strength_names": ["Off", "Light", "Medium", "High"],
   "defences": {
     "str": { "condition": "BaseArmour", "name": "Armour" },

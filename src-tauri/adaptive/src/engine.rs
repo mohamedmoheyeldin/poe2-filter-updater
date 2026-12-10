@@ -119,7 +119,7 @@ pub struct Why {
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
 pub struct Decision {
-    /// The look's strictness to use (0 Soft .. 6 Uber Plus Strict).
+    /// The look's strictness to use (0 shows most .. 6 shows least).
     pub strictness: u8,
     pub phase: Option<usize>,
     pub pinned: bool,
@@ -129,7 +129,7 @@ pub struct Decision {
     pub ascendancy: String,
     pub class_strength: u8,
     pub rules: Vec<Rule>,
-    /// "Mid campaign · Lv 38 · Witch → Blood Mage · Level: Balanced (Regular) · Class: Medium · showing Energy Shield armour"
+    /// "Mid campaign · Lv 38 · Witch → Blood Mage · Level: Balanced (Brazier) · Class: Medium · showing Energy Shield armour"
     pub status: String,
     /// One line for the Reload Alert.
     pub summary: String,

@@ -597,6 +597,7 @@ pub fn remove_files(forget: bool) {
 // ---------- the Reload Alert ----------
 
 static APP: OnceLock<tauri::AppHandle> = OnceLock::new();
+static ALERT_TURN: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 
 pub fn set_app(app: tauri::AppHandle) {
     let _ = APP.set(app);
@@ -670,6 +671,21 @@ fn corner_alert(app: &tauri::AppHandle, a: &AlertSettings, title: &str, path: &s
         if let Ok(win) = built {
             // Clicks go straight through it to whatever is underneath.
             let _ = win.set_ignore_cursor_events(true);
+        }
+    });
+    // It dismisses itself: closed after the chosen time, unless a newer alert replaced it.
+    let turn = ALERT_TURN.fetch_add(1, Ordering::SeqCst) + 1;
+    let (handle, secs) = (app.clone(), a.seconds.clamp(3, 60) as u64);
+    std::thread::spawn(move || {
+        std::thread::sleep(Duration::from_secs(secs));
+        if ALERT_TURN.load(Ordering::SeqCst) == turn {
+            let h = handle.clone();
+            let _ = handle.run_on_main_thread(move || {
+                use tauri::Manager;
+                if let Some(w) = h.get_webview_window("alert") {
+                    let _ = w.destroy();
+                }
+            });
         }
     });
 }
@@ -914,7 +930,7 @@ pub fn diagnostics(with_log: bool) -> Value {
         String::new()
     };
     serde_json::json!({
-        "app": env!("CARGO_PKG_VERSION"),
+        "app": crate::RELEASE_NAME,
         "data": pk.version,
         "os": std::env::consts::OS,
         "look": s.look,

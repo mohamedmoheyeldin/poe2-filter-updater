@@ -406,7 +406,7 @@ fn layer_on_a_real_look_reads_right() {
     assert!(text.contains("Hide # Adaptive Filtering: hidden (armour-off-attribute)"));
     assert!(text.contains("\tBaseEnergyShield == 0"));
     assert!(text.contains("# Layer: Class Awareness · rule: armour-off-attribute · strength: Medium"));
-    assert!(text.contains("# Layer: Level Awareness · Strictness: Regular"));
+    assert!(text.contains("# Layer: Level Awareness · Strictness: Brazier"));
     assert!(text.contains("Show # Adaptive Filtering: dimmed (weapons-unusual)"));
     // The header of the look stays first, and the hide rules come before the look's first rule.
     assert!(text.starts_with(look.lines().next().unwrap()));
