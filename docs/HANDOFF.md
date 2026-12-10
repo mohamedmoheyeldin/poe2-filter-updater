@@ -20,7 +20,7 @@
 
 - App: `cargo test --locked` in `src-tauri/` (includes the Client.txt samples: `cargo test log_fixture`; guide in `src-tauri/tests/fixtures/client-logs/README.md`).
 - Website: `npm run typecheck` and `npx vitest run` in `cloud/`, `npx tsc -b` and `npx vitest run` in `web/`.
-- Accessibility, keyboard and Lighthouse budgets: `quality/` (its README has the commands; `node local-site.mjs` starts a local site with filters built).
+- Accessibility and keyboard (every website pull request) and Lighthouse (weekly, report only): `quality/` (its README has the commands; `node local-site.mjs` starts a local site with filters built).
 - Updater: `bash scripts/updater-selftest.sh` (Linux; builds the app twice, about 10 minutes). Never test updates with a public release.
 - Dependencies: Dependabot opens grouped pull requests into `dev` on Mondays; minor and patch ones merge by themselves when green. See [DEPENDENCIES.md](DEPENDENCIES.md).
 - What was measured and what is still open: [project-health-report.md](project-health-report.md).

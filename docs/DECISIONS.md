@@ -89,6 +89,7 @@ Dated. **Open** items need Mohamed's answer; nothing irreversible is decided wit
 - **Pull requests don't do the optimized app build.** It took about two and a half minutes per
   system and found nothing the tests didn't. It still runs on `main`, on "Run workflow", and in
   the Release workflow before anything ships.
+- **Lighthouse does not block pull requests** (Eldin, 2026-12-10): on GitHub's shared runners its scores swing by several points and a run can fail to record at all, which turned pull requests red for no real reason. It runs weekly and on demand (`lighthouse.yml`) and only reports. Accessibility and keyboard checks still run on every website pull request.
 - **Lighthouse budgets start from today's scores** (performance minus 8 points of noise
   allowance) and only go up. Lowering one needs a line here saying why.
 - **The preview's loot labels are outside the accessibility checks** (colors and the 24px target
