@@ -20,11 +20,11 @@
 
 | Area | State | Gap against the spec |
 |---|---|---|
-| Desktop app (Tauri) | Installs and auto-updates NeverSink filters; daily app-update check | No community filters, changes feed or local-edit upload yet (Phase 7) |
+| Desktop app (Tauri) | Installs and auto-updates base filters; daily app-update check | No community filters, changes feed or local-edit upload yet (Phase 7) |
 | Website (Worker) | Home, dashboard, tester-gated cloud sync in demo mode, downloads | No community, no filter pages, no admin panel |
 | Filter engine `cloud/src/filter` | Parser (lossless), recipe (edits as a layer on a base), validator, item matcher, .filter import | Needs unit tests, a normalizer and fingerprints, a diff summary, a manifest schema |
 | Editor `/editor` (this branch) | poe2filter.com-style tabs, S–F tiers, cosmetic, preview, selector, gallery | No sounds, compare mode, simple mode, raw view or version history |
-| Source import | NeverSink from GitHub, in parts through the queue, every 30 min | Only one hard-coded source; no admin panel |
+| Source import | the base filter from GitHub, in parts through the queue, every 30 min | Only one hard-coded source; no admin panel |
 
 ## Decisions
 
@@ -69,7 +69,7 @@
 - **2026-12-07:** Task 1: shared lists (classes, ascendancies, purposes, strictness), the manifest
   schema with field checks and generated slugs, the normalizer and fingerprints (comments, spacing
   and line order inside a rule don't count; rule order does), and plain-language diff summaries
-  (from a recipe or from two texts). Task 2: 29 unit tests on a NeverSink-format fixture plus broken
+  (from a recipe or from two texts). Task 2: 29 unit tests on a base-format fixture plus broken
   examples. Run them with `cd cloud && npx vitest run`.
 - **2026-12-07:** The owner pushed the spec as `docs/POE2 Filters Product Spec.md` (now the one copy).
   The spec now asks for Untitled UI's free React components with PoE2 theme tokens, a clean product
@@ -81,11 +81,11 @@
 - **2026-12-07:** Task 3, the publish pipeline (`cloud/src/community/`, migration `0008_community.sql`):
   - Required fields → syntax check with line numbers → limits (1.5 MB, 4000 rules, no custom sound
     files yet).
-  - Fingerprint → refuse a copy of the NeverSink base, exact duplicates (with a link) and
+  - Fingerprint → refuse a copy of the the base filter base, exact duplicates (with a link) and
     "unchanged since x.y.z"; warn about near-duplicates (at most 2 differing rules) until confirmed.
   - Plain-language diff summary → R2 files (`filters/{id}/versions/{v}/…`, `latest.json`) → D1 →
     hourly changes feed.
-  - Re-basing: a new NeverSink release queues one "rebase" job per filter. Filters whose changes no
+  - Re-basing: a new version of the rules queues one "rebase" job per filter. Filters whose changes no
     longer fit are flagged with the reason ("attention").
   - Charts are rebuilt every 30 min (one vote can't top a chart; ratings count from 3 votes).
     Downloads count once per person per day.
@@ -136,7 +136,7 @@
   - Vite keeps its output folder while watching, so wrangler keeps serving new files.
 - **Dev seeding:** `cloud/scripts/dev-seed.mjs` signs in practice accounts and publishes 3 sample
   filters through the real publish API (localhost only). It also showed the pipeline refusing a
-  sample that only changed a tier missing at that strictness ("same as NeverSink's").
+  sample that only changed a tier missing at that strictness ("same as the base's").
 - **2026-12-07:** The owner's new logo (from `Downloads\poe2filters.png`) is now used everywhere:
   - **Preparing the image:** the picture had a checkerboard painted in instead of real transparency.
     It was cut out with a one-off script (flood fill of the gray/white squares from the edges; not in
@@ -158,7 +158,7 @@
   - **Sections:** hero with two actions, a live loot preview, features, top filters, desktop app
     downloads, and the "Account sync is coming" note. No big logo in the middle (owner's request).
   - **Fallbacks:** if the React build is missing (tests, CI), the Worker serves the old static page.
-    The app shell has a `<noscript>` block with the notice, NeverSink credit, downloads and the
+    The app shell has a `<noscript>` block with the notice, the base filter credit, downloads and the
     tester form.
 - **2026-12-07:** The old editor talks to the new community API:
   - Gallery lists `/api/filters`; Use, Follow and the update check work.
@@ -196,10 +196,10 @@
   - **Contact:** first person.
   - **Server messages fixed:** the "waiting for approval" sign-in text and the filter-limit message.
 - **Footer:** one clean footer on every page (React and static): links (About, Privacy, Terms,
-  Contact, GitHub), "Base filters by NeverSink. Built with open-source software. Credits", and the
+  Contact, GitHub), "Base filters by the base filter. Built with open-source software. Credits", and the
   required notice once.
 - **About:** a Credits section lists every public work used, with licenses checked from the packages:
-  NeverSink MIT, Untitled UI MIT, React MIT, React Aria Apache-2.0, Tailwind MIT, Vite MIT,
+  base MIT, Untitled UI MIT, React MIT, React Aria Apache-2.0, Tailwind MIT, Vite MIT,
   Tauri MIT/Apache-2.0, fonts SIL OFL.
 
 ## 2026-12-07 — editor: version history, first-visit setup
@@ -207,13 +207,13 @@
 - First visit to the editor: three questions (where you are in the game, class, look), then the Preview opens. Shown once; skipped for forks and saved filters.
 - "Undo all changes" now also clears mod lists and font size changes.
 - Presets use the shared class/weapon list.
-- Changelog "What moved": new `GET /api/editor/moved?level&style` compares the newest stored NeverSink release of that filter with the one before (from R2, result cached next to the file, so it goes away with release pruning). The editor lists the moves per item group and marks items the player placed themselves. Test: `cloud/test/moved.test.ts`.
+- Changelog "What moved": new `GET /api/editor/moved?level&style` compares the newest stored rule updates of that filter with the one before (from R2, result cached next to the file, so it goes away with release pruning). The editor lists the moves per item group and marks items the player placed themselves. Test: `cloud/test/moved.test.ts`.
 
 ## 2026-12-07 — admin panel
 - `/admin` (React) and `/api/admin/*`: only testers named in the `ADMIN_TESTERS` var (set to `eldin` in wrangler.jsonc), with their tester pass; changes must come from this site (Origin check).
 - `/beta` now works with the gate off too (`/beta?next=/admin` sends you back to the admin page).
-- Sources: list, pause/resume (a paused NeverSink source skips the release check), "Check now", import history, add/delete URL sources (https only, 5 MB cap, must look like a filter, polite user-agent, own interval 1-24 h, run from the 30-minute cron, a few per run). Stored in R2 under `sources/{id}/`.
-- NeverSink releases are logged in `source_imports` when they become current; history older than 90 days is pruned daily.
+- Sources: list, pause/resume (a paused the base filter source skips the release check), "Check now", import history, add/delete URL sources (https only, 5 MB cap, must look like a filter, polite user-agent, own interval 1-24 h, run from the 30-minute cron, a few per run). Stored in R2 under `sources/{id}/`.
+- the rules change are logged in `source_imports` when they become current; history older than 90 days is pruned daily.
 - Reports queue: dismiss, or take the filter down (closes every open report on it).
 - Numbers: community filters, needing attention, versions, downloads today, ratings, open reports, accounts.
 - Tests: `cloud/test/admin.test.ts` (158 pass).

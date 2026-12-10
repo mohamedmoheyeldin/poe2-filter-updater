@@ -9,7 +9,7 @@ Claude Code does the coding. These are the things only you can do.
 ## Now
 1. **Pick the product name** (`<AppName>`) and the **domain**: a subdomain of a domain on Cloudflare DNS, or a new domain from Cloudflare Registrar. The domain goes into the GGG application, so lock it in first.
 2. **Create a Cloudflare account** (free) and add the domain to it.
-3. **Create a GitHub fine-grained token** (read-only, public repos) for the NeverSink release checks.
+3. **Create a GitHub fine-grained token** (read-only, public repos) for the rule updates checks.
 4. On your PC: install Node.js LTS, then run `npx wrangler login` once.
 5. Put the 4 docs in `C:\Projects\poe2-filter-updater\docs\`, open Claude Code in that folder, and paste `CLAUDE_CODE_PROMPT.md`.
 6. Approve Claude Code's plan, and let it build phases 1–7 against the mocks.

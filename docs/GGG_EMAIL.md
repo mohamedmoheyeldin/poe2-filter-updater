@@ -13,15 +13,15 @@ Ready to send. Before sending, fill in the three `<…>` fields, and make a revi
 Hi Grinding Gear Games team,
 
 My name is Mohamed, and I play Path of Exile 2 as `<your PoE account name, e.g. Name#1234>`. I'd like to
-register a **confidential OAuth client** for **PoE2 Filters**, a free fan project that keeps NeverSink's PoE2 loot
+register a **confidential OAuth client** for **PoE2 Filters**, a free fan project that keeps the base's PoE2 loot
 filters up to date for players, including on Xbox and PlayStation.
 
 **What it is**
 
 - **Website:** https://poe2filters.com (privacy policy: https://poe2filters.com/privacy, terms: https://poe2filters.com/terms)
 - **Source code:** https://github.com/mohamedmoheyeldin/poe2-filters (open source)
-- **What it does:** a player signs in with their Path of Exile account, picks NeverSink filter styles and strictness
-  levels, and the service keeps those filters on their account up to date whenever NeverSink publishes a new
+- **What it does:** a player signs in with their Path of Exile account, picks base filters styles and strictness
+  levels, and the service keeps those filters on their account up to date whenever the rules change a new
   version. There's also a desktop app that installs the filters in the local filter folder. The desktop app never
   calls your API and contains no credentials; only the server does.
 - **Free for everyone, forever:** every filter, style and strictness level, with no paid tiers, no ads and no
@@ -37,7 +37,7 @@ filters up to date for players, including on Xbox and PlayStation.
 
 **How it uses the API (designed to be gentle on your servers)**
 
-- It calls the item filter endpoints only when there's real work: when NeverSink publishes a new filter version,
+- It calls the item filter endpoints only when there's real work: when the rules change a new filter version,
   when a player changes their selection, or when they click "Sync now" (limited to once per 10 minutes).
   It never polls.
 - Per player and release: one `GET /item-filter`, then one `POST /item-filter/<id>` per selected filter, and only

@@ -6,7 +6,7 @@ safe defaults and a mock GGG in tests. Record real behavior here, then adjust co
 | Question | Default used now | Measured | Date |
 |---|---|---|---|
 | Max item filters per PoE2 account | 10 (`ACCOUNT_FILTER_CAP_DEFAULT`) | | |
-| Max filter size (bytes) | not enforced (NeverSink filters are ~250 KB) | | |
+| Max filter size (bytes) | not enforced (base filters are ~250 KB) | | |
 | `filter_name` max length / allowed characters | 64 printable ASCII | | |
 | What `202` means in practice, and how long until it's processed | treated as success, re-checked next sync | | |
 | Rate-limit rules for `/item-filter` (confidential client) | min 1.5 s gap, `max_concurrency` 1 | | |
