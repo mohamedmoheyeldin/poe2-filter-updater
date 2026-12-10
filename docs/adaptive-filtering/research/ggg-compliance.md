@@ -19,7 +19,7 @@ Quotes are short excerpts; the linked pages are the source.
 ### Terms of Use, section 7 (without GGG's prior written approval you may not …)
 
 - **7b** modify or adapt the game client or its data, including through third-party tools.
-- **7c** "Utilise any automated software or 'bots'" in relation to the services.
+- **7c** "Utilise any automated software or 'bots'" in relation to the services. <!-- us-english-ok -->
 - **7e/7i** connect to the servers through software other than the client; reverse engineer the client or its protocols.
 - **7f** use data-gathering tools to extract information from the website.
 - **7g** "Use any meta tags or other hidden text which incorporate Grinding Gear Games' name" or trademarks.
@@ -29,7 +29,7 @@ Quotes are short excerpts; the linked pages are the source.
 - Three kinds of software: websites (safest), "Executable apps that run independently from the game" (allowed), and "Executable apps that interact with the game or game files" (against 7b, 7c, 7i; "immediate account termination").
 - Client logs, screen and clipboard: "You may only read this information as long as the user is aware of what you are doing with that data." Screen/clipboard reads once per key press (Adaptive reads neither).
 - Macros: "must be invoked manually by the user"; triggers from "timers, reacting to file changes, or from reading the screen are not allowed"; one action per press. (These describe tools that act in the game. Adaptive takes no action in the game at all.)
-- Not official: "You may not present your project or tool in a way that could be construed as it being developed or officially authorised" by GGG. Public apps show: "This product isn't affiliated with or endorsed by Grinding Gear Games in any way."
+- Not official: "You may not present your project or tool in a way that could be construed as it being developed or officially authorised" by GGG. Public apps show: "This product isn't affiliated with or endorsed by Grinding Gear Games in any way." <!-- us-english-ok -->
 - Commercial use of GGG IP isn't allowed (the project is free).
 
 ### Filters

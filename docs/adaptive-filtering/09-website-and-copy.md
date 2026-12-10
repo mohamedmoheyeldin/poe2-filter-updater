@@ -32,7 +32,7 @@ other UI names (translations note, 2026-12-09), with a translated explanation be
 
 ## Examples (public)
 
-1. Fresh Act 1 Witch: everything useful shows; once she reaches level 2 the app knows she's a Witch and dims armour without Energy Shield.
+1. Fresh Act 1 Witch: everything useful shows; once she reaches level 2 the app knows she's a Witch and dims armor without Energy Shield.
 2. Over-leveled Warrior back in Act 2: one notch stricter while he's far above the zone; back to normal in his own zone.
 3. Ranger right after ascending: the next level-up shows Deadeye; class filtering can go from dimming to hiding.
 4. Endgame character → new character: the first area tells the app this isn't the old character; it goes back to relaxed until the new one levels up.

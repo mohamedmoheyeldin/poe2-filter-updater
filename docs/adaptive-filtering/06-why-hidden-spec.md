@@ -6,9 +6,9 @@ Everything Adaptive hides or dims is explained, in the app, in the file and on t
 
 - **Now:** one row per active rule: `Hidden|Dimmed: <category> — <layer>, <strength/step>, because <reason>` with a
   **Show this again** button (adds the rule id to `settings.show_again`; the engine then skips it; undo in the same row).
-  Example: `Hidden: armour without Energy Shield (normal, magic) — Class Awareness, Medium, because Witch → Blood Mage uses Energy Shield`.
+  Example: `Hidden: armor without Energy Shield (normal, magic) — Class Awareness, Medium, because Witch → Blood Mage uses Energy Shield`.
   Level row: `Strictness: Strict — Level Awareness, Balanced, because mid endgame (area level 75) and you are 6 levels above it`.
-- **Would this show?** Pick an item class (and defence type for armour) and a rarity → Shows / Dimmed / Hidden by
+- **Would this show?** Pick an item class (and defense type for armor) and a rarity → Shows / Dimmed / Hidden by
   Adaptive and why; if Adaptive doesn't touch it: "Adaptive doesn't touch this. Your look decides at <strictness>."
 - **History:** last 50 changes: time, what changed, why (kept locally).
 
@@ -16,7 +16,7 @@ Everything Adaptive hides or dims is explained, in the app, in the file and on t
 
 ```
 #===== Adaptive Filtering (Beta) · poe2filters.com =====
-# Layer: Class Awareness · rule: armour-off-attribute · strength: Medium · intensity: Balanced
+# Layer: Class Awareness · rule: armor-off-attribute · strength: Medium · intensity: Balanced
 # Why: Witch → Blood Mage uses Energy Shield. Never touches rare/unique, corrupted, mirrored, enchanted, quality 20, 3 sockets, item level 82+.
 Hide
 	Class == "Body Armours" "Helmets" "Gloves" "Boots"

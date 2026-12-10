@@ -383,7 +383,7 @@ async function adLookup() {
   if (!s || !s.on || !$("ad-why").open) return;
   const defs = $("ad-q-def").value;
   try {
-    const v = await invoke("adaptive_would_show", { settings: s, query: { class: $("ad-q-class").value, rarity: $("ad-q-rarity").value, defences: defs ? defs.split(",") : [] } });
+    const v = await invoke("adaptive_would_show", { settings: s, query: { class: $("ad-q-class").value, rarity: $("ad-q-rarity").value, defenses: defs ? defs.split(",") : [] } });
     const word = { untouched: "Shows as your look decides.", dimmed: "Dimmed.", hidden: "Hidden." }[v.result] || "";
     $("ad-verdict").textContent = `${word} ${v.why}`;
     $("ad-verdict").className = `ad-verdict ${v.result}`;
@@ -429,15 +429,7 @@ async function adReportText() {
 
 // ---------- What's new (once after each update) ----------
 
-const NEWS = {
-  "Beta V6": [
-    "LootSync is now Adaptive Filtering (Beta): one filter that adapts to your level and your class as you play.",
-    "Adaptive Intensity: one slider, or Custom with separate Level Awareness and Class Awareness.",
-    "Why Hidden shows everything it dims or hides and why, with one click to show it again.",
-    "Reload Alert: a small corner alert, a sound and a tray dot tell you when to press Reload in game.",
-    "Nothing is written until you confirm how it works. If you used LootSync, look over your settings and press Apply once.",
-  ],
-};
+// NEWS comes from whats-new.js, which is generated from docs/CHANGELOG.md.
 
 function showNews() {
   const rel = view && view.release;

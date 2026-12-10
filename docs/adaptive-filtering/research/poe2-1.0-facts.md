@@ -49,9 +49,9 @@ Source: https://maxroll.gg/poe2/getting-started/trials-of-ascendancy (EA guide).
 
 ## Item classes and attributes
 
-- Armour defence types follow attributes: Str → Armour, Dex → Evasion, Int → Energy Shield; hybrids carry two.
+- Armour defense types follow attributes: Str → Armour, Dex → Evasion, Int → Energy Shield; hybrids carry two.
   Filters can test them directly: `BaseArmour`, `BaseEvasion`, `BaseEnergyShield` (already used by `presets.ts`),
-  so Class Awareness needs no per-base list for body armours, helmets, gloves, boots and shields.
+  so Class Awareness needs no per-base list for body armors, helmets, gloves, boots and shields.
 - Offhands: Shields (Str, Str hybrids), Bucklers (Dex), Foci (Int), Quivers (bow users).
 - Weapon classes in the own rules: Bows, Crossbows, One Hand Maces, Two Hand Maces, Quarterstaves, Spears,
   Sceptres, Staves, Wands, Talismans. 1.0 adds One Hand Swords, Two Hand Swords, Daggers and Traps (20+ bases each,

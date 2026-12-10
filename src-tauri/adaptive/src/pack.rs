@@ -36,7 +36,7 @@ pub struct Intensity {
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
-pub struct Defence {
+pub struct Defense {
     pub condition: String,
     pub name: String,
 }
@@ -83,7 +83,8 @@ pub struct Pack {
     pub intensity: Intensity,
     pub strictness_names: Vec<String>,
     pub strength_names: Vec<String>,
-    pub defences: BTreeMap<String, Defence>,
+    #[serde(alias = "defences")] // us-english-ok: the first packs spelled it this way
+    pub defenses: BTreeMap<String, Defense>,
     pub defence_classes: Vec<String>,
     pub weapon_classes: Vec<String>,
     pub never_touch: Vec<String>,
@@ -139,8 +140,8 @@ impl Pack {
         if self.strictness_names.len() != STRICTNESS_MAX as usize + 1 || self.strength_names.len() != 4 {
             return bad("strictness or strength names are missing");
         }
-        if self.defences.len() != 3 || ["str", "dex", "int"].iter().any(|a| !self.defences.contains_key(*a)) {
-            return bad("defences must cover str, dex and int");
+        if self.defenses.len() != 3 || ["str", "dex", "int"].iter().any(|a| !self.defenses.contains_key(*a)) {
+            return bad("defenses must cover str, dex and int");
         }
         let gear: Vec<&String> = self.defence_classes.iter().chain(&self.weapon_classes).collect();
         if gear.is_empty() || gear.iter().any(|g| self.never_touch.iter().any(|n| n.eq_ignore_ascii_case(g))) {
@@ -154,7 +155,7 @@ impl Pack {
             return bad("guards are missing");
         }
         for (name, c) in &self.classes {
-            if c.attrs.is_empty() || c.attrs.iter().any(|a| !self.defences.contains_key(a)) {
+            if c.attrs.is_empty() || c.attrs.iter().any(|a| !self.defenses.contains_key(a)) {
                 return bad(&format!("class {name} has unknown attributes"));
             }
             if c.weapons.iter().flatten().any(|w| !self.weapon_classes.contains(w)) {
@@ -165,7 +166,7 @@ impl Pack {
             if !self.classes.contains_key(&a.class) {
                 return bad(&format!("ascendancy {name} points at an unknown class"));
             }
-            if a.attrs.iter().flatten().any(|x| !self.defences.contains_key(x)) || a.weapons.iter().flatten().any(|w| !self.weapon_classes.contains(w)) {
+            if a.attrs.iter().flatten().any(|x| !self.defenses.contains_key(x)) || a.weapons.iter().flatten().any(|w| !self.weapon_classes.contains(w)) {
                 return bad(&format!("ascendancy {name} has unknown attributes or weapons"));
             }
         }

@@ -10,7 +10,7 @@ In Custom mode the player can fix a class instead (today's fixed-class choice).
 
 ## Strength
 
-| Strength | Off-attribute armour (none of the class's defences) | Unusual weapons / offhands |
+| Strength | Off-attribute armor (none of the class's defenses) | Unusual weapons / offhands |
 |---|---|---|
 | 0 Off | untouched | untouched |
 | 1 Light | normal + magic **dimmed** | untouched |
@@ -18,7 +18,7 @@ In Custom mode the player can fix a class instead (today's fixed-class choice).
 | 3 High | normal + magic **hidden** | normal **hidden**, magic **dimmed** |
 
 Rare items are never touched while Always Show Valuables is on. With it off (Custom, strong warning) High also dims
-off-attribute rare armour. Unique items are never touched under any setting.
+off-attribute rare armor. Unique items are never touched under any setting.
 
 Target strength by intensity step: Gather 0, Relaxed 1, Balanced 2, Focused 3, Maximum 3.
 
@@ -38,7 +38,7 @@ The number of ascendancy points isn't in the log; endgame stands in for "more as
 
 ## Guards (Always Show Valuables)
 
-Every hide/dim block only names armour and weapon classes from the pack, only `Rarity Normal Magic`, and carries
+Every hide/dim block only names armor and weapon classes from the pack, only `Rarity Normal Magic`, and carries
 `Mirrored False`, `Corrupted False`, `AnyEnchantment False`, `Quality <= 19`, `Sockets <= 2`, `ItemLevel <= 81`.
 So mirrored, corrupted, enchanted, 20-quality, 3-socket and top-item-level crafting bases keep the look's own rule.
 

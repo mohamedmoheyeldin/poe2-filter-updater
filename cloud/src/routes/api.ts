@@ -1,3 +1,4 @@
+import { submitReport } from "../reports";
 import { ICON_HOST, itemIcons } from "../art/icons";
 import { latestPrices, priceHistory, priceStatus } from "../prices/ninja";
 import { staleAfter } from "../filter/prices";
@@ -59,6 +60,7 @@ export async function handleApi(req: Request, env: Env, deps: Deps): Promise<Res
   }
   if (route === "GET /api/catalog") return catalogRoute(env, deps);
   if (route === "POST /api/client-error") return clientError(req, env, deps);
+  if (route === "POST /api/report") return submitReport(req, env, deps);
   if (route === "GET /api/filter-changes") {
     // Older desktop apps ask when another author's styles last changed: nothing to tell any more.
     return json({ version: null, released_at: null, styles: {}, levels: {}, filters: {} }, 200, { "cache-control": "public, max-age=3600" });
@@ -392,7 +394,7 @@ async function mainFilter(url: URL, env: Env): Promise<Response> {
   const q = url.searchParams;
   const level = Number(q.get("level"));
   if (!Number.isInteger(level) || level < 0 || level > 6) return apiError(400, "bad_level", "Strictness must be 0 to 6");
-  // LootSync with class Auto: the class the app saw in the game goes on top of the filter's own
+  // A link with class Auto (older app versions): the class the app saw in the game goes on top of the filter's own
   // rules, replacing any class rules it already had. Without "cls" the filter stays as it is.
   // "all" and "auto" are the site's words for no fixed class: the same as leaving it out.
   const asked = q.get("cls") ?? "";

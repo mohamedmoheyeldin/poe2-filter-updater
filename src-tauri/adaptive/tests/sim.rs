@@ -161,7 +161,7 @@ fn ascending_raises_the_class_cap() {
     s.up("Archer", "Deadeye", 25);
     let d = s.d();
     assert_eq!((d.class_strength, d.ascendancy.as_str()), (2, "Deadeye"));
-    assert!(d.rules.iter().any(|r| r.id == "armour-off-attribute" && r.action == Action::Hide));
+    assert!(d.rules.iter().any(|r| r.id == "armor-off-attribute" && r.action == Action::Hide));
     assert!(d.rules.iter().any(|r| r.id == "weapons-unusual" && r.action == Action::Dim));
     s.area(66);
     assert_eq!(s.d().class_strength, 3, "endgame + ascended: High");
@@ -281,7 +281,7 @@ fn custom_mode_pins_and_warnings() {
     s.t.valuables = false;
     let d = s.d();
     assert!(d.warnings.iter().any(|(strong, _)| *strong));
-    assert!(d.rules.iter().any(|r| r.id == "armour-off-attribute-rare" && r.action == Action::Dim && !r.guarded));
+    assert!(d.rules.iter().any(|r| r.id == "armor-off-attribute-rare" && r.action == Action::Dim && !r.guarded));
     s.t.valuables = true;
     // A fixed class works without any level-up.
     let mut f = Sim::new(3);
@@ -295,10 +295,10 @@ fn custom_mode_pins_and_warnings() {
     assert_eq!((d.strictness, d.pinned), (5, true));
     assert!(!d.rules.is_empty());
     // Show this again removes one rule and keeps its row.
-    s.t.show_again = vec!["armour-off-attribute".into()];
+    s.t.show_again = vec!["armor-off-attribute".into()];
     let d = s.d();
-    assert!(d.rules.iter().all(|r| r.id != "armour-off-attribute"));
-    assert!(d.why.iter().any(|w| w.id == "armour-off-attribute" && w.shown_again));
+    assert!(d.rules.iter().all(|r| r.id != "armor-off-attribute"));
+    assert!(d.why.iter().any(|w| w.id == "armor-off-attribute" && w.shown_again));
 }
 
 #[test]
@@ -324,7 +324,7 @@ fn would_this_show() {
     s.area(30);
     s.up("W", "Blood Mage", 30);
     let d = s.d();
-    let q = |class: &str, rarity: &str, def: &[&str]| would_show(&s.pack, &d, &Query { class: class.into(), rarity: rarity.into(), defences: def.iter().map(|x| x.to_string()).collect() });
+    let q = |class: &str, rarity: &str, def: &[&str]| would_show(&s.pack, &d, &Query { class: class.into(), rarity: rarity.into(), defenses: def.iter().map(|x| x.to_string()).collect() });
     assert_eq!(q("Body Armours", "Magic", &["str"]).result, "hidden");
     assert_eq!(q("Body Armours", "Magic", &["str", "int"]).result, "untouched");
     assert_eq!(q("Body Armours", "Rare", &["str"]).result, "untouched");
@@ -403,9 +403,9 @@ fn layer_on_a_real_look_reads_right() {
     let d = s.d();
     let look = LOOKS[0].1;
     let text = build_filter(look, &d, &pack, "Adaptive Intensity: Balanced (Auto)");
-    assert!(text.contains("Hide # Adaptive Filtering: hidden (armour-off-attribute)"));
+    assert!(text.contains("Hide # Adaptive Filtering: hidden (armor-off-attribute)"));
     assert!(text.contains("\tBaseEnergyShield == 0"));
-    assert!(text.contains("# Layer: Class Awareness · rule: armour-off-attribute · strength: Medium"));
+    assert!(text.contains("# Layer: Class Awareness · rule: armor-off-attribute · strength: Medium"));
     assert!(text.contains("# Layer: Level Awareness · Strictness: Brazier"));
     assert!(text.contains("Show # Adaptive Filtering: dimmed (weapons-unusual)"));
     // The header of the look stays first, and the hide rules come before the look's first rule.

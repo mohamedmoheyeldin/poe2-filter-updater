@@ -95,7 +95,7 @@ pub enum Action {
 pub struct Rule {
     pub id: String,
     pub action: Action,
-    /// What the player reads: "armour without Energy Shield (normal, magic)".
+    /// What the player reads: "armor without Energy Shield (normal, magic)".
     pub title: String,
     pub classes: Vec<String>,
     pub rarities: Vec<String>,
@@ -129,7 +129,7 @@ pub struct Decision {
     pub ascendancy: String,
     pub class_strength: u8,
     pub rules: Vec<Rule>,
-    /// "Mid campaign · Lv 38 · Witch → Blood Mage · Level: Balanced (Brazier) · Class: Medium · showing Energy Shield armour"
+    /// "Mid campaign · Lv 38 · Witch → Blood Mage · Level: Balanced (Brazier) · Class: Medium · showing Energy Shield armor"
     pub status: String,
     /// One line for the Reload Alert.
     pub summary: String,
@@ -341,7 +341,7 @@ pub fn decide(pack: &Pack, t: &Tuning, state: &State) -> Decision {
             Some(a) => format!("{} → {a}", pr.class),
             None => pr.class.clone(),
         };
-        let mine: Vec<String> = ["str", "dex", "int"].iter().filter(|a| pr.attrs.iter().any(|x| x == *a)).map(|a| pack.defences[*a].name.clone()).collect();
+        let mine: Vec<String> = ["str", "dex", "int"].iter().filter(|a| pr.attrs.iter().any(|x| x == *a)).map(|a| pack.defenses[*a].name.clone()).collect();
         keeps = join(&mine);
         let mk = |id: &str, action: Action, title: String, classes: Vec<String>, rarities: &[&str], zero: Vec<String>, why: String| Rule {
             id: id.to_string(),
@@ -356,12 +356,12 @@ pub fn decide(pack: &Pack, t: &Tuning, state: &State) -> Decision {
             why,
         };
         if pr.attrs.len() < 3 {
-            let zero: Vec<String> = ["str", "dex", "int"].iter().filter(|a| pr.attrs.iter().any(|x| x == *a)).map(|a| pack.defences[*a].condition.clone()).collect();
+            let zero: Vec<String> = ["str", "dex", "int"].iter().filter(|a| pr.attrs.iter().any(|x| x == *a)).map(|a| pack.defenses[*a].condition.clone()).collect();
             let why = format!("{who} uses {keeps}");
             let act = if strength >= 2 { Action::Hide } else { Action::Dim };
-            rules.push(mk("armour-off-attribute", act, format!("armour and offhands without {keeps} (normal, magic)"), pack.defence_classes.clone(), &["Normal", "Magic"], zero.clone(), why.clone()));
+            rules.push(mk("armor-off-attribute", act, format!("armor and offhands without {keeps} (normal, magic)"), pack.defence_classes.clone(), &["Normal", "Magic"], zero.clone(), why.clone()));
             if strength >= 3 && !t.valuables {
-                rules.push(mk("armour-off-attribute-rare", Action::Dim, format!("rare armour and offhands without {keeps}"), pack.defence_classes.clone(), &["Rare"], zero, why));
+                rules.push(mk("armor-off-attribute-rare", Action::Dim, format!("rare armor and offhands without {keeps}"), pack.defence_classes.clone(), &["Rare"], zero, why));
             }
         }
         if let (Some(usual), true) = (&pr.weapons, strength >= 2) {
@@ -434,7 +434,7 @@ pub fn decide(pack: &Pack, t: &Tuning, state: &State) -> Decision {
     });
     parts.push(format!("Class: {}", if class_step.is_none() { "off".to_string() } else { strength_name.clone() }));
     if !rules.is_empty() && !keeps.is_empty() {
-        parts.push(format!("showing {keeps} armour"));
+        parts.push(format!("showing {keeps} armor"));
     }
     let status = parts.join(" · ");
 
@@ -497,8 +497,8 @@ pub struct Query {
     pub class: String,
     /// "Normal", "Magic", "Rare" or "Unique".
     pub rarity: String,
-    /// The defences the base has: "str", "dex", "int".
-    pub defences: Vec<String>,
+    /// The defenses the base has: "str", "dex", "int".
+    pub defenses: Vec<String>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
@@ -518,8 +518,8 @@ pub fn would_show(pack: &Pack, d: &Decision, q: &Query) -> Verdict {
         if !r.classes.iter().any(|c| c == &q.class) || !r.rarities.iter().any(|x| x == &q.rarity) {
             continue;
         }
-        // A zero condition fails when the base has that defence.
-        let has = |cond: &str| pack.defences.iter().any(|(attr, def)| def.condition == cond && q.defences.contains(attr));
+        // A zero condition fails when the base has that defense.
+        let has = |cond: &str| pack.defenses.iter().any(|(attr, def)| def.condition == cond && q.defenses.contains(attr));
         if r.zero.iter().any(|z| has(z)) {
             continue;
         }

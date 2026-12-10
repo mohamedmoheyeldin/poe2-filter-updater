@@ -34,7 +34,7 @@
   },
   "strictness_names": ["Bonfire", "Brazier", "Lantern", "Torch", "Candle", "Ember", "Spark"],
   "strength_names": ["Off", "Light", "Medium", "High"],
-  "defences": {
+  "defenses": {
     "str": { "condition": "BaseArmour", "name": "Armour" },
     "dex": { "condition": "BaseEvasion", "name": "Evasion" },
     "int": { "condition": "BaseEnergyShield", "name": "Energy Shield" }

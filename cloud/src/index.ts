@@ -14,6 +14,7 @@ import { demoDeps, demoEnv, demoOn, handleDemo } from "./demo/ggg";
 import { handleDownload, updatesInfo } from "./routes/download";
 import { downloadFilter } from "./community/routes";
 import { authenticate } from "./db/sessions";
+import { changelogFeed } from "./changelog-feed";
 import { pageMeta, robots, sitemap, withPageMeta } from "./seo";
 
 /** Every request: API and OAuth routes, otherwise the static website. */
@@ -33,10 +34,11 @@ export async function handleFetch(req: Request, env: Env, deps: Deps): Promise<R
     else if (path.startsWith("/demo/") && demoOn(env)) res = await handleDemo(req, env, deps);
     else if (path.startsWith("/download/filter/") && req.method === "GET") res = await downloadFilter(req, env, deps, path.slice("/download/filter/".length), await authenticate(req, env, deps));
     else if (path.startsWith("/download/") && req.method === "GET") res = await handleDownload(req, env, deps);
-    // The LootSync page's first address.
-    else if (/^\/(?:(?:pt|es|de|ru|ko)\/)?auto-strictness\/?$/.test(path)) res = Response.redirect(new URL(path.replace(/auto-strictness\/?$/, "lootsync"), url.origin).toString(), 301);
+    // The Adaptive Filtering page's earlier addresses (Auto Strictness, then LootSync).
+    else if (/^\/(?:(?:pt|es|de|ru|ko)\/)?(?:auto-strictness|lootsync)\/?$/.test(path)) res = Response.redirect(new URL(path.replace(/(?:auto-strictness|lootsync)\/?$/, "adaptive"), url.origin).toString(), 301);
     else if (path === "/robots.txt" && req.method === "GET") res = robots(env, url.origin);
     else if (path === "/sitemap.xml" && req.method === "GET") res = await sitemap(env, url.origin);
+    else if (path === "/changelog.xml" && req.method === "GET") res = changelogFeed(env, url.origin);
     else if (path.startsWith("/api/")) res = await handleApi(req, env, deps);
     else if (path.startsWith("/oauth/")) res = await handleOAuth(req, env, deps);
     else if (REACT_ROUTES.test(path) && req.method === "GET") {
@@ -105,7 +107,7 @@ function aliasRedirect(url: URL, env: Env): Response | null {
  * of cloud sync itself is open.
  */
 /** Pages rendered by the React app (web/, built into public/app). */
-const REACT_ROUTES = /^\/(|index\.html|(?:pt|es|de|ru|ko)(?:\/(?:guide|desktop|lootsync))?|guide|lootsync|design|design-system|desktop|desktop\/whats-new|console|filters|charts|about|publish|publisher|admin|embed\/preview|contact|privacy|terms|contact\.html|privacy\.html|terms\.html|f\/[^/]+|p\/pub_[a-z0-9]{10})\/?$/;
+const REACT_ROUTES = /^\/(|index\.html|(?:pt|es|de|ru|ko)(?:\/(?:guide|desktop|adaptive|report))?|guide|adaptive|report|changelog|design|design-system|desktop|desktop\/whats-new|console|filters|charts|about|publish|publisher|admin|embed\/preview|contact|privacy|terms|contact\.html|privacy\.html|terms\.html|f\/[^/]+|p\/pub_[a-z0-9]{10})\/?$/;
 
 /** The public home page's pictures and the app downloads. */
 const OPEN_PREFIXES = ["/img/", "/download/app", "/download/info", "/download/windows", "/download/mac", "/download/linux", "/fonts/", "/app/assets/"];

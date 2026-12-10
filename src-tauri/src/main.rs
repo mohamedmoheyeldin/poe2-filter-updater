@@ -604,7 +604,7 @@ fn spawn_self(args: &[&str]) -> bool {
 /// The release name players see in the app ("Beta V1"). Never show the build number (Cargo.toml /
 /// tauri.conf.json), which only the updater compares. Change this with each named release and add
 /// it at the top of cloud/src/shared/app-releases.ts (scripts/check-versions.mjs checks they match).
-pub(crate) const RELEASE_NAME: &str = "Beta V6";
+pub(crate) const RELEASE_NAME: &str = "Beta V5";
 
 #[derive(Serialize)]
 struct View {
@@ -1046,7 +1046,7 @@ fn adaptive_character(action: String, name: String, intensity: Option<u8>, pin: 
     Ok(())
 }
 
-/// "Would this show?": an item class, rarity and its defences, against the settings on screen.
+/// "Would this show?": an item class, rarity and its defenses, against the settings on screen.
 #[tauri::command]
 async fn adaptive_would_show(settings: adaptive::AdaptiveSettings, query: poe2filters_adaptive::Query) -> Result<poe2filters_adaptive::Verdict, String> {
     blocking(move || poe2filters_adaptive::would_show(&adaptive::pack(), &adaptive::preview(&settings), &query)).await

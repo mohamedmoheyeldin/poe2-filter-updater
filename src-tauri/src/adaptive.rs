@@ -1004,4 +1004,25 @@ mod tests {
         assert!(!pack().version.is_empty());
         assert!(reload_text(&pack()).contains("Options"));
     }
+
+    #[test]
+    fn a_signed_pack_is_accepted_and_anything_else_is_refused() {
+        // Signed by the same tool that signs app updates, with a throwaway key (see the fixture's README).
+        let text = include_str!("../adaptive/tests/fixtures/signed/pack.json");
+        let latest: Value = serde_json::from_str(include_str!("../adaptive/tests/fixtures/signed/latest.json")).unwrap();
+        let key = include_str!("../adaptive/tests/fixtures/signed/test-key.txt").trim();
+        assert!(verify_pack(text, &latest, key).is_ok());
+        // One changed character: the checksum catches it.
+        let changed = text.replacen("\"format\": 1", "\"format\": 1 ", 1);
+        assert!(verify_pack(&changed, &latest, key).unwrap_err().contains("checksum"));
+        // A matching checksum but no signature, or a signature by another key: refused.
+        let mut unsigned = latest.clone();
+        unsigned["signature"] = Value::String(String::new());
+        assert!(verify_pack(text, &unsigned, key).unwrap_err().contains("isn't signed"));
+        assert!(verify_pack(text, &latest, PACK_KEY).unwrap_err().contains("signature is wrong"));
+        // A changed pack with its checksum recomputed by an attacker still fails on the signature.
+        let mut forged = latest.clone();
+        forged["sha256"] = Value::String(sha256_hex(changed.as_bytes()));
+        assert!(verify_pack(&changed, &forged, key).unwrap_err().contains("signature is wrong"));
+    }
 }
