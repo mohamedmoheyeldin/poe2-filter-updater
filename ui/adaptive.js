@@ -93,6 +93,7 @@ async function adApply() {
 /** Use on a card in the list below. */
 async function adaptiveUse(value, name) {
   adEdit((s) => { s.look = value; });
+  adMsg(""); // "Choose a filter first" is answered now
   toast(`${name || "This filter"} is chosen for Adaptive Filtering. Press Apply at the top of the page.`);
   renderSite();
   return true;
