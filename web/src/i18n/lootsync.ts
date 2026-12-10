@@ -217,7 +217,7 @@ export const AUTO_PAGE: Record<Lang, AutoPageText> = {
     reloadTitle: "Warum du einmal auf Neu laden klickst",
     reload: [
       "Das Spiel liest eine Filterdatei, wenn du sie auswählst, wenn du auf den Neu-laden-Knopf daneben klickst und wenn du dich einloggst. Es beobachtet die Datei nicht. Das wurde im Spiel getestet: Eine geänderte Datei bewirkt nichts, bis eines davon passiert.",
-      "Die App könnte das nur für dich tun, indem sie im Spiel Tasten drückt oder klickt, und Programme, die Eingaben an das Spiel senden, verstoßen gegen die Regeln von Grinding Gear Games. Deshalb macht die App das nie. Sie schickt dir eine Benachrichtigung, und du klickst auf Neu laden unter Optionen › Spiel › Gegenstandsfilter. Ein Klick, ein paar Mal pro Charakter.",
+      "Die App könnte das nur für dich tun, indem sie im Spiel Tasten drückt oder klickt, und Programme, die Eingaben an das Spiel senden, verstoßen gegen die Regeln von Grinding Gear Games. Deshalb macht die App das nie. Sie schickt dir eine Benachrichtigung, und du klickst auf Neu laden unter Optionen › Spiel › Gegenstandsfilter. Ein Klick, ein paar Mal pro Charakter.", // us-english-ok (German)
     ],
     noticeTitle: "Was du siehst",
     noticeLead: "Eine Benachrichtigung der App, wenn eine neue Strenge bereit ist, und die Einstellungen dahinter.",
