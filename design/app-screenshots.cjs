@@ -54,7 +54,7 @@ const site = { items: [
   // No version numbers or moving embers in the pictures.
   await p.addStyleTag({ content: '#footer { visibility: hidden; } .embers { display: none; }' });
   await p.screenshot({ path: path.join(OUT, 'app-top.png') });
-  for (const [sel, name, page] of [['#keep-running', 'updates', 'settings'], ['#match-mode', 'match', 'settings'], ['#site-grid', 'site', 'filters']]) {
+  for (const [sel, name, page] of [['#keep-running', 'updates', 'settings'], ['#match-mode', 'match', 'filters'], ['#site-grid', 'site', 'filters']]) {
     await p.click(`.nav-btn[data-go=${page}]`);
     await p.evaluate((s) => { const e = document.querySelector(s).closest('section'); e.scrollIntoView({ block: 'start' }); const g = document.getElementById('site-grid'); if (g) g.scrollTop = 0; }, sel);
     await p.waitForTimeout(400);

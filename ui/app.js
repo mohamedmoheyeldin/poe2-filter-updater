@@ -1038,14 +1038,18 @@ function setupSite() {
         // matched, so this turns LootSync on for it (and says so).
         if (!match) match = await invoke("match_view");
         const mode = match.settings.mode === "off" ? "switch" : match.settings.mode;
+        const fixed = /[#&?]level=([0-6])(?:&|$)/.test(text);
+        // A fixed strictness is a hand-set one: Manual. Otherwise LootSync (Auto), with its own settings.
+        localStorage.setItem("p2f.matchManual", fixed || mode === "suggest" ? "1" : "0");
         // "cls": "" = the class from the game, "all" = Any class, or one class. "level": a fixed
         // strictness (class Auto only), used in the campaign and in maps alike.
         const cls = /[#&?]cls=([A-Za-z]{0,20})(?:&|$)/.exec(text);
         const lvl = /[#&?]level=([0-6])(?:&|$)/.exec(text);
         const patch = { mode, look: `code:${c.code}`, class: cls ? (cls[1] || "auto") : "" };
         if (lvl) Object.assign(patch, { campaign_level: Number(lvl[1]), maps_level: Number(lvl[1]) });
+        else if (mode === "switch") Object.assign(patch, MATCH_AUTO);
         await saveMatch(patch);
-        siteMsg("own-status", `“${c.name}” now follows your character${lvl ? "" : ": its strictness changes as you level"}${patch.class === "auto" ? (lvl ? ": it is built for the class you play" : ", and it is built for the class you play") : ""}. This turned on LootSync, which reads the game's log file to see your level. Change it or turn it off in Settings.`, "ok");
+        siteMsg("own-status", `“${c.name}” now follows your character${lvl ? "" : ": its strictness changes as you level"}${patch.class === "auto" ? (lvl ? ": it is built for the class you play" : ", and it is built for the class you play") : ""}. This turned on LootSync, which reads the game's log file to see your level. Change it or turn it off under LootSync, at the top of this page.`, "ok");
         return;
       }
       if (!isChosen(c.id)) sel.site.push(c);
@@ -1067,11 +1071,23 @@ init();
 // ---------- Settings › LootSync ----------
 // Off by default. The app reads the game's log only while this is on (src-tauri/src/matcher.rs).
 
+// What the player picks: Off, LootSync (Auto) with everything but the filter and class set for
+// them, or Manual with every setting open. Auto and Manual are both the app's "switch" mode
+// (Manual can also be "suggest"); which one shows is the player's choice, kept in this window.
 const MATCH_MODES = [
   { key: "off", name: "Off", desc: "Nothing is read" },
-  { key: "suggest", name: "Tell me when to switch", desc: "A notification, with the filter ready" },
-  { key: "switch", name: "Switch automatically", desc: "One filter, one click on reload" },
+  { key: "auto", name: "LootSync (Auto)", desc: "Pick a filter, the rest is automatic" },
+  { key: "manual", name: "Manual", desc: "Set every option yourself" },
 ];
+const MATCH_AUTO = { campaign_level: 1, maps_level: 3, maps_from: 65, character: "" };
+const isManual = () => localStorage.getItem("p2f.matchManual") === "1";
+const matchChoice = (ms) => (ms.mode === "off" ? "off" : ms.mode === "suggest" || isManual() ? "manual" : "auto");
+function pickMatchMode(key) {
+  if (key === "off") return saveMatch({ mode: "off" });
+  localStorage.setItem("p2f.matchManual", key === "manual" ? "1" : "0");
+  // Auto means Auto: the settings Manual may have changed go back to what LootSync uses.
+  return saveMatch(key === "auto" ? { mode: "switch", ...MATCH_AUTO } : { mode: match.settings.mode === "off" ? "switch" : match.settings.mode });
+}
 const MATCH_LEVELS = ["Soft", "Regular", "Semi-Strict", "Strict", "Very Strict", "Uber Strict", "Uber Plus Strict"];
 const MATCH_CLASSES = ["Warrior", "Mercenary", "Ranger", "Huntress", "Monk", "Witch", "Sorceress", "Druid", "Duelist", "Shadow"];
 let match = null; // the last view from the app
@@ -1102,31 +1118,23 @@ function renderReloadNote() {
   if (show) $("reload-note-text").textContent = `${st.fits || "Your filter"} is ready in "${(st.file || "").replace(/\.filter$/, "")}". In the game, press the reload button next to it in Options > Game > Item Filter.`;
 }
 
-/** The LootSync card at the top of the Filters page: what it is, or what it's doing. */
-function renderAutoPromo() {
-  const on = match && match.settings.mode !== "off";
-  const st = on ? match.status : null;
-  $("auto-promo-text").textContent = !on
-    ? "Pick any filter once, and the app changes its strictness as your character goes from the campaign into maps."
-    : st && st.fits ? `On. ${st.fits} fits your character now${match.settings.mode === "switch" && st.file ? `, in "${st.file.replace(/\.filter$/, "")}"` : ""}.`
-      : "On. Waiting for the game's log.";
-  $("auto-promo-btn").textContent = on ? "Settings" : "Set it up";
-}
-
 function renderMatch() {
   if (!match) return;
   renderReloadNote();
-  renderAutoPromo();
   const ms = match.settings;
+  const choice = matchChoice(ms);
   const modes = $("match-mode");
   modes.replaceChildren();
   for (const m of MATCH_MODES) {
-    const t = tile("opt", ms.mode === m.key, () => saveMatch({ mode: m.key }), [el("span", "name", m.name), el("span", "desc", m.desc)]);
+    const t = tile("opt", choice === m.key, () => pickMatchMode(m.key), [el("span", "name", m.name), el("span", "desc", m.desc)]);
     t.setAttribute("role", "radio");
-    t.setAttribute("aria-checked", ms.mode === m.key ? "true" : "false");
+    t.setAttribute("aria-checked", choice === m.key ? "true" : "false");
     modes.append(t);
   }
-  $("match-options").hidden = ms.mode === "off";
+  $("match-options").hidden = choice === "off";
+  $("match-manual").hidden = choice !== "manual";
+  $("match-auto-note").hidden = choice !== "auto";
+  options($("match-how"), [["switch", "Switch the filter for me"], ["suggest", "Only tell me"]], ms.mode === "suggest" ? "suggest" : "switch");
   // Any filter: the player's own and picked ones from this app, every poe2filters.com look, NeverSink's.
   const look = $("match-look");
   look.replaceChildren();
@@ -1158,7 +1166,7 @@ function renderMatch() {
   // NeverSink's own filter has no class rules to add.
   $("match-class-box").hidden = ns;
   const seen = match.status && match.status.seen;
-  const auto = seen && seen.class ? `Auto: from the game (${seen.class} now)` : "Auto: from the game";
+  const auto = seen && seen.class ? `LootSync (Auto): ${seen.class} now` : "LootSync (Auto): from the game";
   const classes = (matchLooks && matchLooks.classes) || MATCH_CLASSES;
   // A player's own filter can also keep the class rules it was made with.
   options($("match-class"), own
@@ -1195,20 +1203,15 @@ function renderMatch() {
   else if (log) { ls.textContent = "found"; ls.className = "tag ok"; }
   else { ls.textContent = "not found: start the game once, or choose it"; ls.className = "tag bad"; }
 
-  const live = $("match-live");
-  live.replaceChildren();
+  // The log's place matters only when it's missing, or to a player who set things by hand.
+  $("match-log-box").hidden = !!log && choice !== "manual";
+  // One plain sentence, no character names or area levels: those are the app's business.
   const st = match.status;
-  if (ms.mode !== "off" && st) {
-    const line = (label, value) => { const p = el("div"); p.append(document.createTextNode(`${label}: `), el("b", null, value)); live.append(p); };
-    if (st.seen.character) line("Character", `${st.seen.character} (${st.seen.shown_class}${st.seen.class && st.seen.class !== st.seen.shown_class ? `, ${st.seen.class}` : ""}), level ${st.seen.level}`);
-    else line("Character", ms.class && ms.class !== "all" ? `not seen yet (using ${ms.class})` : "not seen yet: it shows after your next level-up, or pick your class above");
-    if (st.seen.area_level) line("Area level", `${st.seen.area_level}${st.seen.area_name ? ` (${st.seen.area_name})` : ""}`);
-    if (st.fits) line("Fits now", st.fits);
-    if (st.last) {
-      const when = st.last_at ? ` at ${new Date(st.last_at * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}` : "";
-      live.append(el("div", "hint", `${st.last}${when}.`));
-    }
-  }
+  const now = $("match-live");
+  now.textContent = choice === "off" || !st ? ""
+    : !log ? "The game's log wasn't found yet. Start Path of Exile 2 once, or choose the log below."
+      : st.fits ? (ms.mode === "switch" ? `LootSync is on. Your filter holds ${st.fits} right now.` : `LootSync is on. ${st.fits} fits right now.`)
+        : "LootSync is on. It starts when you enter an area in the game.";
 }
 
 async function saveMatch(patch) {
@@ -1262,10 +1265,15 @@ async function setupMatch() {
     if (p) saveMatch({ log_file: p });
   });
   $("match-find-log").addEventListener("click", () => saveMatch({ log_file: null }));
-  $("auto-promo-btn").addEventListener("click", () => {
-    document.querySelector('[data-go="settings"]').click();
-    setTimeout(() => $("match-panel").scrollIntoView({ behavior: "smooth", block: "start" }), 60);
-  });
+  $("match-how").addEventListener("change", (e) => saveMatch({ mode: e.target.value }));
+  // Settings from before this choice existed: LootSync (Auto) is the default, so they go back to
+  // Auto's own values once. Only "tell me" stays as it was, under Manual.
+  if (localStorage.getItem("p2f.matchManual") === null && match.settings.mode !== "off") {
+    const ms = match.settings;
+    localStorage.setItem("p2f.matchManual", ms.mode === "suggest" ? "1" : "0");
+    if (ms.mode === "switch" && Object.keys(MATCH_AUTO).some((k) => ms[k] !== MATCH_AUTO[k])) saveMatch({ ...MATCH_AUTO });
+    else renderMatch();
+  }
   $("reload-note-done").addEventListener("click", () => {
     if (match && match.status) localStorage.setItem("p2f.reloadDone", String(match.status.reload_at));
     renderReloadNote();
