@@ -21,6 +21,7 @@ How this file is written (scripts/changelog.mjs reads it; `node scripts/changelo
 - [App] Adaptive Filtering: the red "Choose a filter first" line now goes away once you press Use on a filter.
 - [App] Adaptive Filtering: the first-time popup now says that it waits for your answer to "are you new?", and after "Remove everything" the Adaptive settings start clean without reopening the app.
 - [App] Adaptive Filtering: if its filter file is deleted from the game folder while it is on, the app writes it again within a few seconds.
+- [App] While Adaptive Filtering is on and no other filter is picked, the Install Filters button is replaced by a line saying Adaptive Filtering writes its file itself.
 - [App] A button that can't be used yet, such as Install Filters with nothing picked, no longer shows the loading cursor as if the app were stuck. It now looks switched off and says what to do first.
 - [App] "Remove everything" and turning Adaptive Filtering off now also remove the poe2filters.com sound files, and changing filters removes the sounds of the old one. A sound that another filter in the folder still uses, and your own sound files, always stay.
 

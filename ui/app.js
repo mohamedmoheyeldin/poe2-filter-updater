@@ -94,6 +94,15 @@ function currentSettings() {
 // The Install box shows exactly what Save will leave in the game folder, asked from the app
 // itself (same file names Save uses), so it follows every pick live.
 let planAsk = 0;
+let planEmpty = true;
+let planNone = true;
+/** While Adaptive Filtering is on and nothing else is picked, the Install button has no job: say so and hide it. */
+function showInstallBox() {
+  const idle = syncOn() && planEmpty;
+  $("install").hidden = idle;
+  $("install-adaptive").hidden = !idle;
+  $("plan-empty").hidden = idle || !planNone;
+}
 async function renderPlan() {
   const ask = ++planAsk;
   let plan;
@@ -143,6 +152,9 @@ async function renderPlan() {
   const btn = $("install");
   btn.disabled = n === 0 && plan.remove.length === 0;
   btn.title = btn.disabled ? "Pick a filter above first" : "";
+  planEmpty = btn.disabled;
+  planNone = n === 0;
+  showInstallBox();
   btn.textContent = n === 0
     ? (plan.remove.length ? `Remove ${plural(plan.remove.length)}` : "Install Filters")
     : changed ? `Save & Install ${plural(n)}` : `Update ${plural(n)}`;
@@ -808,6 +820,7 @@ function renderSyncList() {
 function renderSite() {
   const sync = syncOn();
   $("site-sync-lead").hidden = !sync;
+  showInstallBox();
   $("site-picks").hidden = sync;
   if (sync) return renderSyncList();
   const grid = $("site-grid");
