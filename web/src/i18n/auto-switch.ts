@@ -61,7 +61,7 @@ export const AUTO_SWITCH: Record<Lang, AutoSwitchText> = {
       "Todos os visuais do poe2filters.com, como Frostbound ou Emberforge, com as armas e armaduras da sua classe.",
       "O próprio filtro do NeverSink, em qualquer estilo de cores dele.",
       "Seus filtros do editor e os filtros que os jogadores compartilham aqui: mantêm as próprias regras, só o rigor muda.",
-      "Prefere trocar você mesmo? Escolha **Manual**, then **Only tell me**, e receba uma notificação com o filtro pronto.",
+      "Prefere trocar você mesmo? Escolha **Manual**, depois **Only tell me**, e receba uma notificação com o filtro pronto.",
     ],
     safeTitle: "Seguro e dentro das regras da GGG",
     safe: [
@@ -89,7 +89,7 @@ export const AUTO_SWITCH: Record<Lang, AutoSwitchText> = {
       "Todos los estilos de poe2filters.com, como Frostbound o Emberforge, con las armas y armaduras de tu clase.",
       "El filtro propio de NeverSink, en cualquiera de sus estilos de color.",
       "Tus filtros del editor y los que comparten los jugadores aquí: mantienen sus reglas, solo cambia la rigurosidad.",
-      "¿Prefieres cambiarlo tú? Elige **Manual**, then **Only tell me**, y recibe una notificación con el filtro listo.",
+      "¿Prefieres cambiarlo tú? Elige **Manual**, luego **Only tell me**, y recibe una notificación con el filtro listo.",
     ],
     safeTitle: "Seguro y dentro de las reglas de GGG",
     safe: [
@@ -117,7 +117,7 @@ export const AUTO_SWITCH: Record<Lang, AutoSwitchText> = {
       "Jeder poe2filters.com-Look, etwa Frostbound oder Emberforge, mit den Waffen und Rüstungen deiner Klasse.",
       "NeverSinks eigener Filter, in jedem seiner Farbstile.",
       "Deine eigenen Filter aus dem Editor und Filter, die Spieler hier teilen: Ihre Regeln bleiben, nur die Strenge ändert sich.",
-      "Lieber selbst wechseln? Wähle **Manual**, then **Only tell me**, und erhalte eine Benachrichtigung mit dem fertigen Filter.",
+      "Lieber selbst wechseln? Wähle **Manual**, dann **Only tell me**, und erhalte eine Benachrichtigung mit dem fertigen Filter.",
     ],
     safeTitle: "Sicher und im Rahmen der GGG-Regeln",
     safe: [
@@ -145,7 +145,7 @@ export const AUTO_SWITCH: Record<Lang, AutoSwitchText> = {
       "Все стили poe2filters.com, например Frostbound или Emberforge, с оружием и бронёй вашего класса.",
       "Собственный фильтр NeverSink в любом из его цветовых стилей.",
       "Ваши фильтры из редактора и фильтры, которыми делятся игроки: их правила остаются, меняется только строгость.",
-      "Хотите переключать сами? Выберите **Manual**, then **Only tell me**, и получайте уведомление с готовым фильтром.",
+      "Хотите переключать сами? Выберите **Manual**, затем **Only tell me**, и получайте уведомление с готовым фильтром.",
     ],
     safeTitle: "Безопасно и по правилам GGG",
     safe: [
