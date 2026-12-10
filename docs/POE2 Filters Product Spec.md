@@ -1,5 +1,7 @@
 # POE2 Filters Product Spec
 
+> **Note (December 10, 2026):** publishing, publisher profiles, ratings, reports and top lists were retired. Mentions of them below are history. See [RETIRED-PUBLISHING.md](RETIRED-PUBLISHING.md).
+
 Dec 7, 2026 · @Mohamed Moheyeldin
 
 ## Instructions for Claude Code

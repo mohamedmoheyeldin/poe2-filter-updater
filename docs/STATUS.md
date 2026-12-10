@@ -1,5 +1,7 @@
 # Status
 
+> **Note (December 10, 2026):** publishing, publisher profiles, ratings, reports and top lists were retired. Mentions of them below are history. See [RETIRED-PUBLISHING.md](RETIRED-PUBLISHING.md).
+
 Branch `dev` (never `main`; `dev` replaced `website-v2` on 2026-12-08). Updated 2026-12-07. Latest commit: see `git log -1`.
 Plan: [MASTER-PLAN.md](MASTER-PLAN.md) (v3). Phase 0 done, Phase 1 (preview) in progress, Phase 4 publisher keys brought forward and built.
 
