@@ -29,9 +29,6 @@ A simpler Filters page in the app with one button that always says what it does,
 - [Website] Choosing a strictness is simpler: the guide suggests one from where you are in the game and shows the seven by name. The question about how much your items are worth is gone, and the advice no longer talks about Divine Orbs.
 - [Website] The globe next to the language list is gold, like the rest of the site.
 - [App] The Filters page reads top to bottom: turn Adaptive Filtering on, set it up, choose the filter. One button stays at the bottom of the window and always says what it will do, such as "Apply and turn on" or "Apply changes", so there is no scrolling back up. The window opens larger, the filter list shows two across and no longer scrolls inside the page.
-
-### Changed
-
 - [App] Downloads are simpler: one installer for Windows (.exe), one for Mac (.dmg), and an AppImage or a .deb for Linux. The .rpm package is gone; the AppImage works on Fedora and every other Linux.
 - [Website] Pages load faster, mostly on phones and on a second visit: fonts, pictures and page files are kept by the browser for longer, and pictures come in the size the screen needs.
 
@@ -39,6 +36,7 @@ A simpler Filters page in the app with one button that always says what it does,
 
 - [Website] Screen readers and keyboards: the phone menu button says what it is and whether it is open, the editor's live preview can be scrolled with the keyboard, and dimmed text on the Adaptive Filtering page is easier to read.
 - [Website] Filter pages and the Desktop page no longer jump while they load.
+
 ## Beta V6.1 - 2026-12-10
 <!-- build: 0.8.1 -->
 

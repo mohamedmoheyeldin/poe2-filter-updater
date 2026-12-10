@@ -75,6 +75,35 @@ export const CHANGELOG: ChangelogRelease[] = [
               "App"
             ],
             "text": "The Filters page reads top to bottom: turn Adaptive Filtering on, set it up, choose the filter. One button stays at the bottom of the window and always says what it will do, such as \"Apply and turn on\" or \"Apply changes\", so there is no scrolling back up. The window opens larger, the filter list shows two across and no longer scrolls inside the page."
+          },
+          {
+            "tags": [
+              "App"
+            ],
+            "text": "Downloads are simpler: one installer for Windows (.exe), one for Mac (.dmg), and an AppImage or a .deb for Linux. The .rpm package is gone; the AppImage works on Fedora and every other Linux."
+          },
+          {
+            "tags": [
+              "Website"
+            ],
+            "text": "Pages load faster, mostly on phones and on a second visit: fonts, pictures and page files are kept by the browser for longer, and pictures come in the size the screen needs."
+          }
+        ]
+      },
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "tags": [
+              "Website"
+            ],
+            "text": "Screen readers and keyboards: the phone menu button says what it is and whether it is open, the editor's live preview can be scrolled with the keyboard, and dimmed text on the Adaptive Filtering page is easier to read."
+          },
+          {
+            "tags": [
+              "Website"
+            ],
+            "text": "Filter pages and the Desktop page no longer jump while they load."
           }
         ]
       }

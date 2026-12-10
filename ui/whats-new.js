@@ -4,7 +4,8 @@ const NEWS = {
   "Beta V7": [
     "Every filter now plays the game's built-in sounds by default, so nothing extra goes in your game folder and a filter sounds the same on PC, PlayStation and Xbox. Sounds are two separate lists: Game sounds (built in, work everywhere) and Extra sound packs (poe2filters.com's own .mp3 files, a choice for PC). In the app both are in the Adaptive Filtering settings.",
     "The end of the Filters page is short: one row of links to the website in place of the long text, and the Install box goes away when Adaptive Filtering has nothing to install.",
-    "The Filters page reads top to bottom: turn Adaptive Filtering on, set it up, choose the filter. One button stays at the bottom of the window and always says what it will do, such as \"Apply and turn on\" or \"Apply changes\", so there is no scrolling back up. The window opens larger, the filter list shows two across and no longer scrolls inside the page."
+    "The Filters page reads top to bottom: turn Adaptive Filtering on, set it up, choose the filter. One button stays at the bottom of the window and always says what it will do, such as \"Apply and turn on\" or \"Apply changes\", so there is no scrolling back up. The window opens larger, the filter list shows two across and no longer scrolls inside the page.",
+    "Downloads are simpler: one installer for Windows (.exe), one for Mac (.dmg), and an AppImage or a .deb for Linux. The .rpm package is gone; the AppImage works on Fedora and every other Linux."
   ],
   "Beta V6.1": [
     "Reload Alert: \"Test alert\" did nothing on Windows. It now shows the corner alert, plays the sound and puts the dot on the tray icon.",
