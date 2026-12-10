@@ -439,16 +439,35 @@ function renderAdaptive() {
     own.setAttribute("aria-label", `Adaptive Intensity for ${c.name}`);
     options(own, [["", "Same intensity as above"], ...names.map((n, i) => [i, n])], c.intensity === null || c.intensity === undefined ? "" : c.intensity);
     own.addEventListener("change", () => adCharacter("tune", c.name, own.value === "" ? null : Number(own.value), c.pin));
+    // This character's own filter: its own "<Filter> Auto" file, kept up to date beside the others.
+    const lookSel = el("select");
+    lookSel.setAttribute("aria-label", `Filter for ${c.name}`);
+    const mainName = adLookName(view.settings.adaptive.look);
+    const lookRows = (adaptiveLooks || []).map((l) => [l.id, l.name]);
+    if (c.look && !lookRows.some(([id]) => id === c.look)) lookRows.unshift([c.look, adLookName(c.look)]);
+    options(lookSel, [["", mainName ? `Main filter (${mainName})` : "Main filter"], ...lookRows], c.look || "");
+    lookSel.addEventListener("change", () => adCharacter("look", c.name, c.intensity, c.pin, lookSel.value));
     const mine = el("button", "btn small", "This is my character");
     mine.type = "button";
     mine.addEventListener("click", () => adCharacter("pick", c.name));
     const forget = el("button", "btn link", "Forget");
     forget.type = "button";
     forget.addEventListener("click", () => adCharacter("forget", c.name));
-    li.append(own, mine, forget);
+    li.append(lookSel, own, mine, forget);
     cl.append(li);
   }
   if (!chars.length) cl.append(el("li", null, live ? "None yet. Level up once in the game and your character appears here." : "Shown once Adaptive Filtering is on."));
+
+  // Every Adaptive file in the game folder (more than one when characters have their own filter).
+  const files = (st && st.files) || [];
+  const fl = $("ad-files-list");
+  fl.replaceChildren();
+  for (const f of files) {
+    const li = el("li");
+    li.append(el("b", null, f.file), document.createTextNode(f.current ? " (for the character you are playing now)" : " (kept up to date for your other character)"));
+    fl.append(li);
+  }
+  $("ad-files").hidden = files.length < 2;
 
   // Log and data.
   const log = st && st.log ? st.log : ad.log;
@@ -482,9 +501,9 @@ async function adLookup() {
   } catch { $("ad-verdict").textContent = ""; }
 }
 
-async function adCharacter(action, name, intensity = null, pin = null) {
+async function adCharacter(action, name, intensity = null, pin = null, look = null) {
   try {
-    await invoke("adaptive_character", { action, name, intensity, pin });
+    await invoke("adaptive_character", { action, name, intensity, pin, look });
     adMsg(action === "forget" ? `Forgot ${name}.` : action === "pick" ? `Now following ${name}.` : `Saved for ${name}.`, "ok");
     setTimeout(adRefresh, 3500); // the watcher picks it up on its next look
   } catch (e) { adMsg(String(e), "bad"); }

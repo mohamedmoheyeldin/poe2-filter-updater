@@ -15,6 +15,11 @@ How this file is written (scripts/changelog.mjs reads it; `node scripts/changelo
 
 ## Unreleased
 
+### Added
+
+- [App] Adaptive Filtering: every character can have its own filter. Choose it under Characters; each one gets its own Auto file in the game folder, the app keeps all of them up to date, and when you switch characters it tells you which file to choose in the game.
+- [Website] The Adaptive Filtering page answers how several characters and several Auto filters work, in every language.
+
 ## Beta V7 - 2026-12-10
 <!-- build: 0.9.0 -->
 
