@@ -388,7 +388,7 @@ export function LootPreview({ items, background, onBackgroundChange, showHidden 
   const theme = BACKGROUNDS[bg] ?? BACKGROUNDS.cave;
   const revealHidden = opt.hidden || altHeld || forceHidden;
   // A small scene (the editor's frame): the pile starts below the minimap and the Alt chip instead of under them.
-  const top = !compact && !narrow && W > 0 && W < 900 ? (opt.minimap ? 142 : 50) : 26;
+  const top = !compact && !narrow && W > 0 && W < 900 ? (opt.minimap ? 164 : 50) : 26;
 
   const tallest = useRef({ W: 0, h: 0 });
   const { placed, H } = useMemo(() => {
