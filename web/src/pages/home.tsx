@@ -146,8 +146,8 @@ export default function Home() {
         title={T.title}
         lead={T.lead}
         actions={<div className="flex flex-wrap gap-3">
-          <Button size="lg" href="/editor">{T.getFilter}</Button>
-          <Button size="lg" color="secondary" href={href("/lootsync")}>LootSync</Button>
+          <Button size="lg" href={href("/lootsync")}>LootSync</Button>
+          <Button size="lg" color="secondary" href="/editor">{T.getFilter}</Button>
           <Button size="lg" color="secondary" href="#story">{T.startBeginning}</Button>
         </div>}
       >
