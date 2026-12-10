@@ -16,6 +16,15 @@
 - App screenshots on the site: `node design/app-screenshots.cjs` (mocked back end; update the mock when the UI changes).
 - Checks: `cd src-tauri/adaptive && cargo test`, `cd src-tauri && cargo test`, `cd cloud && npm run typecheck && npx vitest run`, `cd web && npx tsc -b && npx vitest run`, `node scripts/us-english.mjs`, `node scripts/check-versions.mjs`.
 
+## Checks every change must pass (project health, December 10, 2026)
+
+- App: `cargo test --locked` in `src-tauri/` (includes the Client.txt samples: `cargo test log_fixture`; guide in `src-tauri/tests/fixtures/client-logs/README.md`).
+- Website: `npm run typecheck` and `npx vitest run` in `cloud/`, `npx tsc -b` and `npx vitest run` in `web/`.
+- Accessibility and keyboard (every website pull request) and Lighthouse (weekly, report only): `quality/` (its README has the commands; `node local-site.mjs` starts a local site with filters built).
+- Updater: `bash scripts/updater-selftest.sh` (Linux; builds the app twice, about 10 minutes). Never test updates with a public release.
+- Dependencies: Dependabot opens grouped pull requests into `dev` on Mondays; minor and patch ones merge by themselves when green. See [DEPENDENCIES.md](DEPENDENCIES.md).
+- What was measured and what is still open: [project-health-report.md](project-health-report.md).
+
 ## Current task
 
 Phase 1, preview overhaul (plan section 7). The new scene is in. Next steps, in order:
