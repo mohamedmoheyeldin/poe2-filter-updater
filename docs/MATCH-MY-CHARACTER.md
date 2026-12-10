@@ -96,3 +96,25 @@ the parser was right. Nothing names the character or class at login or on enteri
 first level-up in the part of the log the app reads (the last 1 MB at start). "[SCENE] Set Source" also fires for menus
 ("Act 1", "(unknown)"), so areas come from "Generating level" lines only. Links copied with LootSync from a plain site look
 carry `&look=<id>&cls=<class>`: empty class means "from the game", `all` means every class.
+
+## Class and strictness are separate choices (2026-12-10)
+
+Each one follows the game or stays fixed, in any combination.
+
+| Choice | Site link | App setting `class` | What the app asks the site for |
+| --- | --- | --- | --- |
+| Class: LootSync (Auto) | `cls=` left out (or `cls=auto`) | `auto` | the class last seen in a level-up line; Any class until one is seen |
+| Class: Any class | `cls=all` | `all` | no class |
+| Class: one class | `cls=Monk` | `Monk` | that class |
+| Strictness: LootSync (Auto) | `auto=1` | campaign and maps strictness | level by area level |
+| Strictness: fixed | `level=N` | both strictnesses set to N | always N |
+
+- A player's own filter (`filter:`/`code:`) keeps the class it was made with unless the app's
+  class is set to Auto or a class; then `/api/main-filter` gets `&cls=` and rebuilds the class
+  rules for it. NeverSink's filter has no class versions.
+- The class is only in the level-up line, read with the game in English. In another game
+  language the line may differ (unchecked); then the class stays Any class.
+- Tests: `cloud/test/class-filters.test.ts` scans every look for two classes at the campaign and
+  maps strictness; `cloud/test/desktop-app.test.ts` covers `cls` on shared filters;
+  `matcher.rs` tests cover the app's choice. The App workflow runs them on Windows, macOS and
+  Linux (start it by hand for a branch without a PR).
