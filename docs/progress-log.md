@@ -143,7 +143,7 @@
     the repo).
   - **Two versions:** the full logo for headers and installers; the shield emblem alone for favicons
     and app icons, where text can't be read.
-  - **Website:** `favicon.ico` (16-64), `favicon-32.png`, `apple-touch-icon.png`, `img/logo.png`,
+  - **Website:** `favicon.ico` (16-64), `favicon-32.png`, `favicon-48/96/192.png` (Google wants a multiple of 48px), `apple-touch-icon.png`, `img/logo.png`,
     `img/logo-emblem.png`, `img/icon-512.png`. Every page has the favicon and header mark. The old
     crest SVG is removed.
   - **Desktop app:** icons regenerated with `tauri icon` (only the desktop sizes kept), the header

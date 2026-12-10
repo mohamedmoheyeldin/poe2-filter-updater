@@ -49,7 +49,7 @@ describe("desktop app: Match my character", () => {
     const look = looks.looks[0];
     const res = await request(w, `/api/main-filter?look=${look.id}&level=3&cls=Monk`);
     expect(res.status).toBe(200);
-    expect(decodeURIComponent(res.headers.get("x-filter-name")!)).toBe(`${look.name} Strict (Monk)`);
+    expect(decodeURIComponent(res.headers.get("x-filter-name")!)).toBe(`${look.name} Torch (Monk)`);
     expect(res.headers.get("x-filter-rev")).toMatch(/^own-\d+\.\d+\.\d+:/);
     expect((await res.text()).length).toBeGreaterThan(100);
     // Without a class: the look for every class.
@@ -58,7 +58,7 @@ describe("desktop app: Match my character", () => {
     expect(big.status).toBe(200);
     expect(big.headers.get("x-filter-rev")).not.toBe(all.headers.get("x-filter-rev"));
     expect((await request(w, `/api/main-filter?look=${look.id}&level=3&size=huge`)).status).toBe(400);
-    expect(decodeURIComponent(all.headers.get("x-filter-name")!)).toBe(`${look.name} Strict`);
+    expect(decodeURIComponent(all.headers.get("x-filter-name")!)).toBe(`${look.name} Torch`);
     // The site's words for "no fixed class" answer the same file, not an error.
     const allText = await all.text();
     for (const word of ["all", "auto"]) {

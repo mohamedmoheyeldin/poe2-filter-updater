@@ -5,7 +5,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Eye, SearchLg, XClose } from "@untitledui/icons";
-import { CLASSES, CLASSES_SOON, SOON_TEXT } from "@shared/lists";
+import { CLASSES, CLASSES_SOON, SOON_TEXT, STRICTNESS, STRICTNESS_LABELS } from "@shared/lists";
 import { Button } from "@/components/base/buttons/button";
 import { EmptyPanel } from "@/components/poe2/states";
 import { FilterDirectory } from "@/components/poe2/filter-directory";
@@ -39,7 +39,7 @@ const MOODS: [string, string][] = ([
 
 /** Where the player is in the game: sets the strictness a card opens with. */
 /** Strictness quick picks: Auto (no level in the address), or one fixed level. */
-const LEVELS: [string, string][] = [["1", "Regular"], ["3", "Strict"], ["4", "Very Strict"], ["5", "Uber Strict"]];
+const LEVELS: [string, string][] = [1, 3, 4, 5].map((i) => [String(i), STRICTNESS_LABELS[STRICTNESS[i]]]);
 const PAGE = 24;
 
 const COUNTS = filterCounts();

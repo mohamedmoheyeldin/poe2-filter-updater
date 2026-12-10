@@ -53,7 +53,7 @@ const SAMPLE_ITEMS: PreviewItem[] = [
 ];
 
 const CARD: FilterCardData = {
-  id: "flt_demo000001", slug: "deadeye-bow-leveling-soft", name: "Deadeye Leveling - Soft", description: "Clean leveling filter for bow builds. Louder exalts, quieter shards.", author: "PoE2 Filters",
+  id: "flt_demo000001", slug: "deadeye-bow-leveling-soft", name: "Deadeye Leveling - Bonfire", description: "Clean leveling filter for bow builds. Louder exalts, quieter shards.", author: "PoE2 Filters",
   classes: ["Ranger"], ascendancies: ["Deadeye"], purpose: ["leveling"], strictness: "soft", downloads: 1284, source: "poe2filters",
   diffSummary: [{ area: "Currency", change: "Exalted Orb moved from C tier to A tier" }, { area: "Currency", change: "S tier: sound changed" }, { area: "Custom rules", change: "Shows Bows, Quivers" }],
   preview: [{ text: "Divine Orb", look: S_TIER }, { text: "Exalted Orb", look: { ...C_TIER, bg: [245, 105, 90, 255] } }, { text: "Heavy Belt", look: UNIQUE }],
@@ -165,8 +165,8 @@ export default function DesignSystem() {
           <Toggle label="Keep my filters updated" defaultSelected />
           <Toggle label="Off" />
           <RadioGroup aria-label="Strictness" defaultValue="soft" className="flex-row gap-4">
-            <RadioButton value="soft" label="Soft" />
-            <RadioButton value="strict" label="Strict" />
+            <RadioButton value="soft" label="I Bonfire" />
+            <RadioButton value="strict" label="IV Torch" />
           </RadioGroup>
         </Row>
         <div className="w-80"><Slider aria-label="Area level" minValue={1} maxValue={100} defaultValue={65} labelPosition="bottom" labelFormatter={(v) => `Area level ${v}`} /></div>
@@ -275,12 +275,12 @@ export default function DesignSystem() {
       <Section id="community" title="FilterCard, DiffView">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <FilterCard f={CARD} href="#" onDownload={() => {}} />
-          <FilterCard f={{ ...CARD, id: "2", name: "Witch Minions - Strict", ascendancies: [], classes: ["Witch"], downloads: 3, preview: undefined }} href="#" />
+          <FilterCard f={{ ...CARD, id: "2", name: "Witch Minions - Torch", ascendancies: [], classes: ["Witch"], downloads: 3, preview: undefined }} href="#" />
           <FilterCardSkeleton />
           <FilterCardSkeleton />
         </div>
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="rounded-xl border border-secondary bg-secondary p-4"><DiffView lines={CARD.diffSummary} base="Emberforge Soft" /></div>
+          <div className="rounded-xl border border-secondary bg-secondary p-4"><DiffView lines={CARD.diffSummary} base="Emberforge Bonfire" /></div>
           <div className="rounded-xl border border-secondary bg-secondary p-4"><DiffView lines={[]} /></div>
         </div>
       </Section>
