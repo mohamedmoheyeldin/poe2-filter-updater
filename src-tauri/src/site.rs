@@ -138,22 +138,6 @@ pub fn browse(q: &str, source: &str, sort: &str, page: u32, pick: &str) -> Resul
     serde_json::from_str(&body).map_err(|_| "poe2filters.com sent an unexpected answer".to_string())
 }
 
-/// The site's own sound files a filter asks for ("p2f-<pack>-<slot>.mp3"). The game plays them
-/// when they sit next to the filter; without them it plays its built-in alert instead.
-pub fn sound_files(text: &str) -> BTreeSet<String> {
-    let mut out = BTreeSet::new();
-    let mut rest = text;
-    while let Some(i) = rest.find("p2f-") {
-        let tail = &rest[i..];
-        let n = tail.bytes().take_while(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || *b == b'-').count();
-        if n > 4 && n <= 60 && tail[n..].starts_with(".mp3") {
-            out.insert(format!("{}.mp3", &tail[..n]));
-        }
-        rest = &tail[4..];
-    }
-    out
-}
-
 /// Download one sound file from the site (at most 2 MB).
 fn get_sound(name: &str) -> Result<Vec<u8>, String> {
     let url = format!("{}/sounds/{name}", base()?);
@@ -309,13 +293,13 @@ pub const OLD_LEVEL_NAMES: [&str; 7] = ["Soft", "Regular", "Semi-Strict", "Stric
 /// Any filter Adaptive Filtering can use, at one strictness: (text, name, rev).
 /// `source` is a look id ("frost"), "filter:<id>" for a listed filter (players' or a starter),
 /// or "code:<share code>" for the player's own editor filter. `class`: "" = every class.
-/// A source may end in "?pack=<id>&lib=<id>" (adaptive.rs `source_key`): the player's sound choices.
+/// A source may end in "?pack=<id>&lib=<id>&size=<name>" (adaptive.rs `source_for`): the player's sound and text size choices.
 pub fn main_filter(source: &str, level: u8, class: &str) -> Result<(String, String, String), String> {
     let (source, sounds) = source.split_once('?').unwrap_or((source, ""));
     let mut path = format!("/api/main-filter?level={level}");
     for part in sounds.split('&') {
         if let Some((k, v)) = part.split_once('=') {
-            if (k == "pack" || k == "lib") && !v.is_empty() && v.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit()) {
+            if (k == "pack" || k == "lib" || k == "size") && !v.is_empty() && v.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit()) {
                 path += &format!("&{k}={v}");
             }
         }
@@ -623,7 +607,7 @@ mod tests {
     #[test]
     fn finds_the_sites_sound_files_and_nothing_else() {
         let text = "PlayAlertSound 6 300\nCustomAlertSoundOptional \"p2f-forge-jackpot.mp3\" 300\nCustomAlertSoundOptional \"p2f-resonance-great-1.mp3;p2f-resonance-great-2.mp3\" 250\nCustomAlertSound \"mine.mp3\" 100\n# p2f-x.txt p2f-../../evil.mp3";
-        let got: Vec<String> = sound_files(text).into_iter().collect();
+        let got: Vec<String> = sound_refs(text).0.into_iter().collect();
         assert_eq!(got, ["p2f-forge-jackpot.mp3", "p2f-resonance-great-1.mp3", "p2f-resonance-great-2.mp3"]);
         assert_eq!(pick_query("exclusive"), "&mood=exclusive");
         assert_eq!(pick_query("&source=x"), "");

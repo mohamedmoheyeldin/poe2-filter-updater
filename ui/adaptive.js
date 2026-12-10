@@ -362,6 +362,7 @@ function renderAdaptive() {
   const kept = (list, v) => (v && !list.some((p) => p.id === v) ? [[v, v]] : []);
   options($("ad-game-sounds"), [["", "The filter's own (built into the game)"], ...adaptiveSounds.game.map((p) => [p.id, p.name]), ...kept(adaptiveSounds.game, s.game_sounds)], s.game_sounds || "");
   options($("ad-sound-pack"), [["", "None: game sounds only"], ...adaptiveSounds.extra.map((p) => [p.id, p.name]), ...kept(adaptiveSounds.extra, s.sound_pack)], s.sound_pack || "");
+  $("ad-text-size").value = s.text_size || "";
   const extraNow = adaptiveSounds.extra.find((p) => p.id === s.sound_pack);
   $("ad-sounds-hint").textContent = s.sound_pack
     ? `Sounds: the ${extraNow ? extraNow.name : s.sound_pack} pack. The app keeps its .mp3 files in one folder named poe2filters-sounds inside your filter folder, so the filter list stays clean, and removes them when you stop using the pack. PC only: consoles can't use sound files.`
@@ -591,6 +592,7 @@ async function setupAdaptive() {
   $("ad-hold").addEventListener("change", (e) => adEdit((s) => { s.tuning.hold_until_town = e.target.value === "1"; }));
   $("ad-game-sounds").addEventListener("change", (e) => adEdit((s) => { s.game_sounds = e.target.value; }));
   $("ad-sound-pack").addEventListener("change", (e) => adEdit((s) => { s.sound_pack = e.target.value; }));
+  $("ad-text-size").addEventListener("change", (e) => adEdit((s) => { s.text_size = e.target.value; }));
   $("ad-back-auto").addEventListener("click", () => adEdit((s) => {
     // One click back to the recommended setup: Auto, everything on, nothing forced.
     const keep = s.tuning;

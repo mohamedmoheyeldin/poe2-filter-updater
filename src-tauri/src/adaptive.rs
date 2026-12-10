@@ -115,6 +115,8 @@ pub struct AdaptiveSettings {
     pub game_sounds: String,
     /// An extra sound pack that needs .mp3 files next to the filter ("" = none: game sounds only).
     pub sound_pack: String,
+    /// The size of every item label: "small", "large" or "xlarge" ("" = the filter's standard size).
+    pub text_size: String,
 }
 
 impl AdaptiveSettings {
@@ -129,7 +131,7 @@ impl AdaptiveSettings {
         self.source_for(&self.look)
     }
 
-    /// The same for any look: a character can play with its own (the sound choices are shared).
+    /// The same for any look: a character can play with its own (the sound and text size choices are shared).
     pub fn source_for(&self, look: &str) -> String {
         let clean = |v: &str| v.chars().filter(|c| c.is_ascii_lowercase() || c.is_ascii_digit()).take(24).collect::<String>();
         let (pack, lib) = (clean(&self.game_sounds), clean(&self.sound_pack));
@@ -139,6 +141,9 @@ impl AdaptiveSettings {
         }
         if !lib.is_empty() {
             parts.push(format!("lib={lib}"));
+        }
+        if matches!(self.text_size.as_str(), "small" | "large" | "xlarge") {
+            parts.push(format!("size={}", self.text_size));
         }
         if parts.is_empty() { look.to_string() } else { format!("{look}?{}", parts.join("&")) }
     }
@@ -1456,6 +1461,11 @@ mod tests {
         // Nothing but a plain id ever reaches the address.
         s.sound_pack = "x&level=6 ".into();
         assert_eq!(s.source_key(), "code:AbC-_9?pack=quiet&lib=xlevel6");
+        // Text size: standard asks for nothing; only the three known sizes are ever sent.
+        let mut s = AdaptiveSettings { look: "frost".into(), text_size: "large".into(), ..Default::default() };
+        assert_eq!(s.source_key(), "frost?size=large");
+        s.text_size = "huge&x=1".into();
+        assert_eq!(s.source_key(), "frost");
     }
 }
 
