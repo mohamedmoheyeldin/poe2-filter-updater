@@ -455,7 +455,7 @@
 .p2-random:active svg { transform: rotate(90deg); }
 .p2-random svg { transition: transform 160ms ease; }
 
-/* ---- /auto-strictness ---- */
+/* ---- /lootsync ---- */
 .as-track { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 0; max-width: 60rem; margin-inline: auto; width: 100%; }
 .as-leg { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 22px 18px; border: 1px solid var(--p2-panel-border, rgba(201, 162, 90, .25)); border-radius: 14px 0 0 14px; background: linear-gradient(90deg, rgba(107, 58, 26, .28), rgba(107, 58, 26, .08)); text-align: center; }
 .as-leg-maps { border-radius: 0 14px 14px 0; background: linear-gradient(90deg, rgba(31, 74, 90, .1), rgba(31, 74, 90, .38)); }

@@ -47,8 +47,8 @@ export const STATIC_PAGES: Record<string, { title: string; description: string; 
     description: "Install a PoE2 loot filter on Windows, Mac, Linux, Steam Deck, PlayStation or Xbox, pick the right strictness for your wealth, and keep your filter up to date. Plain steps and answers.",
     priority: 0.8,
   },
-  "/auto-strictness": {
-    title: `Auto Strictness: a PoE2 loot filter that changes as you level - ${SITE_NAME}`,
+  "/lootsync": {
+    title: `LootSync: a PoE2 loot filter that changes as you level - ${SITE_NAME}`,
     description: "Pick any Path of Exile 2 loot filter once. The free desktop app keeps it updated and changes its strictness as you go from the campaign into maps. How it works, and how it stays inside GGG's rules.",
     priority: 0.9,
   },

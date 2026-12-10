@@ -147,7 +147,7 @@ export function MainOptions({ m, choice, onChange, onClose }: { m: Main; choice:
       </div>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <label className="flex flex-col gap-1 text-start"><span className="sp-label-inline">Strictness</span>
-          <Picker label="Strictness" value={auto ? "" : String(choice.level)} placeholder="Auto: follows your character" onChange={(v) => onChange({ level: v })}
+          <Picker label="Strictness" value={auto ? "" : String(choice.level)} placeholder="Auto (LootSync)" onChange={(v) => onChange({ level: v })}
             options={STRICTNESS.map((s, i) => ({ value: String(i), label: STRICTNESS_NAMES[s] }))} /></label>
         {ns ? (
           <label className="flex flex-col gap-1 text-start"><span className="sp-label-inline">NeverSink's color style</span>
@@ -170,8 +170,8 @@ export function MainOptions({ m, choice, onChange, onClose }: { m: Main; choice:
       </p>
       {auto && (
         <p className="mx-auto max-w-3xl text-center text-sm text-secondary">
-          <b>Auto strictness</b> works with the <a className="underline hover:text-primary" href="/auto-strictness">desktop app</a>: it loads {levelName(AUTO_LEVELS.campaign)} in the campaign and {levelName(AUTO_LEVELS.maps)} from maps on (both can be changed in the app), and you press the reload button in the game's options once each time.{" "}
-          {ns ? "In the app, pick NeverSink's filter under Settings, Auto Strictness." : "Copy the link and paste it in the app."} Without the app, Download gives you the {levelName(level)} file, or pick a strictness above.
+          <b>Auto strictness is <a className="underline hover:text-primary" href="/lootsync">LootSync</a></b>, in the free desktop app: it loads {levelName(AUTO_LEVELS.campaign)} in the campaign and {levelName(AUTO_LEVELS.maps)} from maps on (both can be changed in the app), and you press the reload button in the game's options once each time.{" "}
+          {ns ? "In the app, pick NeverSink's filter under Settings, LootSync." : "Copy the link and paste it in the app."} Without the app, Download gives you the {levelName(level)} file, or pick a strictness above.
         </p>
       )}
       <div className="flex flex-wrap items-center justify-center gap-2">

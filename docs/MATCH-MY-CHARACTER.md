@@ -82,9 +82,9 @@ Strictness is "Auto" by default on /filters and is a choice in the editor (`pref
 (Switch mode unless a mode is already on), and the app says so. A file downloaded or saved without the app holds one
 strictness and is named after it. Settings has "Show me the reload notification" to see the notification once.
 
-## Auto Strictness: the feature's public name (2026-12-09)
+## LootSync: the feature's public name (2026-12-09)
 
-Players see this feature as "Auto Strictness" everywhere: the page /auto-strictness (translated, in the menu, linked from
+Players see this feature as "LootSync" everywhere: the page /lootsync (translated, in the menu, linked from
 the home page, /filters, /desktop and the guide's FAQ), the app's Settings panel and the card on the app's Filters page.
 "Match my character" remains only in code names (matcher.rs, match_* commands). When a Switch file changes, the app's
 window also shows the reload message (Status.reload_at) for players whose notifications are off.

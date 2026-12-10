@@ -36,7 +36,7 @@ export function maybeOnboard(): void {
   const body = h("div", { class: "ob" },
     h("p", { class: "muted", text: "Three quick questions and you'll have a filter that fits. You can change everything later." }),
     h("h3", { text: "1. Strictness" }),
-    pick([["-1", "Auto (the desktop app changes it as you level)"], ...STAGES.map((s, i): [string, string] => [String(i), `${STRICT_NAMES[s.strict]} (${s.name}, ${s.level})`])], () => String(stage), (v) => (stage = Number(v))),
+    pick([["-1", "Auto (LootSync: the desktop app changes it as you level)"], ...STAGES.map((s, i): [string, string] => [String(i), `${STRICT_NAMES[s.strict]} (${s.name}, ${s.level})`])], () => String(stage), (v) => (stage = Number(v))),
     h("h3", { text: "2. Which class are you playing?" }),
     classRow(),
     h("h3", { text: "3. Which look do you like?" }),

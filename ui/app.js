@@ -1035,11 +1035,11 @@ function setupSite() {
       $("own-input").value = "";
       if (c.code && /[#&?]auto=1\b/.test(text)) {
         // A link copied with Auto strictness: the player asked for the app to keep its strictness
-        // matched, so this turns Auto Strictness on for it (and says so).
+        // matched, so this turns LootSync on for it (and says so).
         if (!match) match = await invoke("match_view");
         const mode = match.settings.mode === "off" ? "switch" : match.settings.mode;
         await saveMatch({ mode, look: `code:${c.code}` });
-        siteMsg("own-status", `“${c.name}” now follows your character: its strictness changes as you level. This turned on Auto Strictness, which reads the game's log file to see your level. Change it or turn it off in Settings.`, "ok");
+        siteMsg("own-status", `“${c.name}” now follows your character: its strictness changes as you level. This turned on LootSync, which reads the game's log file to see your level. Change it or turn it off in Settings.`, "ok");
         return;
       }
       if (!isChosen(c.id)) sel.site.push(c);
@@ -1058,7 +1058,7 @@ function setupSite() {
 }
 init();
 
-// ---------- Settings › Auto Strictness ----------
+// ---------- Settings › LootSync ----------
 // Off by default. The app reads the game's log only while this is on (src-tauri/src/matcher.rs).
 
 const MATCH_MODES = [
@@ -1096,7 +1096,7 @@ function renderReloadNote() {
   if (show) $("reload-note-text").textContent = `${st.fits || "Your filter"} is ready in "${(st.file || "").replace(/\.filter$/, "")}". In the game, press the reload button next to it in Options > Game > Item Filter.`;
 }
 
-/** The Auto Strictness card at the top of the Filters page: what it is, or what it's doing. */
+/** The LootSync card at the top of the Filters page: what it is, or what it's doing. */
 function renderAutoPromo() {
   const on = match && match.settings.mode !== "off";
   const st = on ? match.status : null;

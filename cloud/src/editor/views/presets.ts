@@ -158,9 +158,9 @@ export function renderPresets(root: HTMLElement, arg = ""): void {
     feature({
       tint: stage?.tint,
       kicker: auto ? "With the desktop app" : stage ? stage.level : "Custom",
-      title: auto ? "Auto strictness" : stage ? stage.name : "Strictness",
+      title: auto ? "Auto strictness (LootSync)" : stage ? stage.name : "Strictness",
       blurb: auto
-        ? `The desktop app loads this filter at the strictness that fits your character: Regular in the campaign, Strict from maps on, both yours to change in the app. Copy the Share link and paste it in the app. A file saved from here stays at ${STRICT_NAMES[level]}.`
+        ? `LootSync in the desktop app loads this filter at the strictness that fits your character: Regular in the campaign, Strict from maps on, both yours to change in the app. Copy the Share link and paste it in the app. A file saved from here stays at ${STRICT_NAMES[level]}.`
         : stage ? stage.text : "Strictness set by hand.",
       art: glyph(stage?.glyph ?? STAGES[3].glyph, 150),
       extra: h("div", { class: "feature-controls" },

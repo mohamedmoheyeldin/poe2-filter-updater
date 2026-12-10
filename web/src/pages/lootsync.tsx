@@ -1,8 +1,8 @@
 /**
- * /auto-strictness: the site's main feature on its own page. The desktop app keeps any filter up
+ * /lootsync: the site's main feature on its own page. The desktop app keeps any filter up
  * to date and at the strictness that fits the character; the player presses reload once.
  * How it works, how it knows the level (the game's own log), how the file changes, why one
- * reload, and how it stays inside GGG's rules. Words: i18n/auto-strictness.ts and auto-switch.ts.
+ * reload, and how it stays inside GGG's rules. Words: i18n/lootsync.ts and auto-switch.ts.
  */
 import { Download01, File06, RefreshCcw01, Stars02 } from "@untitledui/icons";
 import { STRICTNESS, STRICTNESS_NAMES } from "@shared/lists";
@@ -11,13 +11,13 @@ import { Button } from "@/components/base/buttons/button";
 import { AutoSteps } from "@/components/poe2/auto-switch";
 import { Disclosure, PageHeader, Panel, Section, SiteShell } from "@/components/site-shell";
 import { href, t } from "@/i18n";
-import { AUTO_PAGE } from "@/i18n/auto-strictness";
+import { AUTO_PAGE } from "@/i18n/lootsync";
 import { AUTO_SWITCH } from "@/i18n/auto-switch";
 import { rich } from "@/i18n/rich";
 
 const T = t(AUTO_PAGE);
 const S = t(AUTO_SWITCH);
-const NAME = "Auto Strictness";
+const NAME = "LootSync";
 const level = (i: number) => STRICTNESS_NAMES[STRICTNESS[i]];
 const DOES_ICONS = [RefreshCcw01, Stars02, File06];
 const list = (items: string[]) => (
@@ -59,7 +59,7 @@ function Notice() {
 
 export default function AutoStrictnessPage() {
   return (
-    <SiteShell active="/auto-strictness">
+    <SiteShell active="/lootsync">
       <PageHeader
         kicker={T.kicker}
         title={NAME}

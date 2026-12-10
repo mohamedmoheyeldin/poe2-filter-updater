@@ -47,7 +47,7 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Cross-Origin-Opener-Policy: same-origin
 
-/auto-strictness
+/lootsync
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; frame-src 'self'; style-src 'self' 'sha256-38RhXrc7EdReTKsOm23ZPOCUgniTUUcjky8QOOrQx6o='; img-src 'self' data: https://web.poecdn.com; connect-src 'self' https://cloudflareinsights.com https://data.poe2filters.com; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Cross-Origin-Opener-Policy: same-origin
@@ -107,7 +107,7 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Cross-Origin-Opener-Policy: same-origin
 
-/pt/auto-strictness
+/pt/lootsync
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; frame-src 'self'; style-src 'self' 'sha256-38RhXrc7EdReTKsOm23ZPOCUgniTUUcjky8QOOrQx6o='; img-src 'self' data: https://web.poecdn.com; connect-src 'self' https://cloudflareinsights.com https://data.poe2filters.com; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Cross-Origin-Opener-Policy: same-origin
@@ -127,7 +127,7 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Cross-Origin-Opener-Policy: same-origin
 
-/es/auto-strictness
+/es/lootsync
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; frame-src 'self'; style-src 'self' 'sha256-38RhXrc7EdReTKsOm23ZPOCUgniTUUcjky8QOOrQx6o='; img-src 'self' data: https://web.poecdn.com; connect-src 'self' https://cloudflareinsights.com https://data.poe2filters.com; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Cross-Origin-Opener-Policy: same-origin
@@ -147,7 +147,7 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Cross-Origin-Opener-Policy: same-origin
 
-/de/auto-strictness
+/de/lootsync
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; frame-src 'self'; style-src 'self' 'sha256-38RhXrc7EdReTKsOm23ZPOCUgniTUUcjky8QOOrQx6o='; img-src 'self' data: https://web.poecdn.com; connect-src 'self' https://cloudflareinsights.com https://data.poe2filters.com; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Cross-Origin-Opener-Policy: same-origin
@@ -167,7 +167,7 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Cross-Origin-Opener-Policy: same-origin
 
-/ru/auto-strictness
+/ru/lootsync
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; frame-src 'self'; style-src 'self' 'sha256-38RhXrc7EdReTKsOm23ZPOCUgniTUUcjky8QOOrQx6o='; img-src 'self' data: https://web.poecdn.com; connect-src 'self' https://cloudflareinsights.com https://data.poe2filters.com; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Cross-Origin-Opener-Policy: same-origin
@@ -187,7 +187,7 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Cross-Origin-Opener-Policy: same-origin
 
-/ko/auto-strictness
+/ko/lootsync
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; frame-src 'self'; style-src 'self' 'sha256-38RhXrc7EdReTKsOm23ZPOCUgniTUUcjky8QOOrQx6o='; img-src 'self' data: https://web.poecdn.com; connect-src 'self' https://cloudflareinsights.com https://data.poe2filters.com; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Cross-Origin-Opener-Policy: same-origin

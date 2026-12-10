@@ -1,8 +1,8 @@
 /**
- * /auto-strictness: the page about the site's main feature. The desktop app keeps any filter at
+ * /lootsync: the page about the site's main feature. The desktop app keeps any filter at
  * the strictness that fits the character, and the player presses reload once. Its words in every
  * language (the steps, the "any filter" list and the safety list come from i18n/auto-switch.ts).
- * Rich text uses rich.tsx markup. App names ("Auto Strictness", "Switch automatically") and the
+ * Rich text uses rich.tsx markup. App names ("LootSync", "Switch automatically") and the
  * notification's text stay in English: that's what the app shows.
  *
  * Keep it honest: never "fully automatic" (the game loads a changed filter only after its reload
