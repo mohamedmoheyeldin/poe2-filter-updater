@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { filterCounts, roundedDown } from "../src/filter/counts";
+import { TEMPLATES } from "../src/filter/template";
 import { evaluate, type Item } from "../src/filter/match";
 import { ownBase, ownRules, STRICTNESS_COUNT } from "../src/filter/own/rules";
 import { parse } from "../src/filter/parse";
@@ -57,5 +59,19 @@ describe("filter syntax check: everything the game's filter page lists", () => {
     const ok = ['Import "extra.filter" Optional', "", "Show", "\tVestigial True", "\tExceptional True", "\tSockets >= 2", "\tSockets 3RGB", "\tHasSearingExarchImplicit >= 4", "\tPlayAlertSound None", '\tCustomAlertSound "None"', "\tMinimapIcon -1", "\tPlayEffect None"].join("\n");
     expect(validate(ok)).toEqual([]);
     expect(validate("Import extra.filter")[0]).toMatchObject({ level: "error" });
+  });
+});
+
+describe("headline counts", () => {
+  it("are counted from the real lists, with 300+ looks and a Pro family in several text sizes", () => {
+    const c = filterCounts();
+    expect(c.looks).toBe(TEMPLATES.length);
+    expect(c.looks).toBeGreaterThanOrEqual(300);
+    expect(c.filters).toBe(c.looks * c.strictness * c.classes);
+    expect(c.variants).toBe(c.filters * c.sizes);
+    expect(roundedDown(19215)).toBe("19,000+");
+    const pro = TEMPLATES.filter((t) => t.family === "pro");
+    expect(pro.length).toBeGreaterThanOrEqual(6);
+    expect(new Set(pro.map((t) => t.sizes.join())).size).toBe(pro.length);
   });
 });
