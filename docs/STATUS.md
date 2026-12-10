@@ -4,6 +4,8 @@
 
 > **Adaptive Filtering (December 10, 2026, Beta V6):** LootSync / Match my character became Adaptive Filtering. Start at [ADAPTIVE-FILTERING.md](ADAPTIVE-FILTERING.md); specs, review log and final report are in [adaptive-filtering/](adaptive-filtering/). Licenses changed (Apache 2.0 code, proprietary engine in `src-tauri/adaptive/` + `data/adaptive/`, CC BY 4.0 filters): [../LICENSING.md](../LICENSING.md). One changelog feeds every "what's new" surface: [CHANGELOG.md](CHANGELOG.md), `scripts/changelog.mjs`, `scripts/release.mjs`. New site pages: /adaptive, /report, /changelog (+ /changelog.xml).
 
+> **Project health (December 10, 2026):** dependencies, signed updates, log reader tests, site speed and accessibility checks, and CI were gone through. Results and evidence: [project-health-report.md](project-health-report.md).
+
 Branch `dev` (never `main`; `dev` replaced `website-v2` on 2026-12-08). Updated 2026-12-07. Latest commit: see `git log -1`.
 Plan: [MASTER-PLAN.md](MASTER-PLAN.md) (v3). Phase 0 done, Phase 1 (preview) in progress, Phase 4 publisher keys brought forward and built.
 
@@ -59,5 +61,7 @@ pathofexile.com sign-in (real and practice), account sync, the old dashboard flo
 
 ## Broken / known issues
 
+- The editor shifts its layout while it loads on phones (Lighthouse layout shift about 0.29). Needs a loading skeleton that matches the final layout.
+- `release.yml`: three actions are pinned by tag, not commit (upload-artifact, download-artifact, SignPath).
 - URL sources added in the admin panel are stored but can't be used as editor bases yet.
 - The editor's old preview CSS (`.lp-*` in `editor.css`) is now unused and can be removed.
