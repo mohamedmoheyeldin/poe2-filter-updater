@@ -4,7 +4,7 @@
  * How it works, how it knows the level (the game's own log), how the file changes, why one
  * reload, and how it stays inside GGG's rules. Words: i18n/lootsync.ts and auto-switch.ts.
  */
-import { Download01, File06, RefreshCcw01, Stars02 } from "@untitledui/icons";
+import { Download01, File06, Globe01, RefreshCcw01, Stars02, User01 } from "@untitledui/icons";
 import { STRICTNESS, STRICTNESS_NAMES } from "@shared/lists";
 import { AUTO_LEVELS } from "@filter/mains";
 import { Button } from "@/components/base/buttons/button";
@@ -13,13 +13,16 @@ import { Disclosure, PageHeader, Panel, Section, SiteShell } from "@/components/
 import { href, t } from "@/i18n";
 import { AUTO_PAGE } from "@/i18n/lootsync";
 import { AUTO_SWITCH } from "@/i18n/auto-switch";
+import { AUTO_CLASS } from "@/i18n/lootsync-class";
 import { rich } from "@/i18n/rich";
 
 const T = t(AUTO_PAGE);
 const S = t(AUTO_SWITCH);
+const C = t(AUTO_CLASS);
 const NAME = "LootSync";
 const level = (i: number) => STRICTNESS_NAMES[STRICTNESS[i]];
 const DOES_ICONS = [RefreshCcw01, Stars02, File06];
+const CLASS_ICONS = [Stars02, Globe01, User01];
 const list = (items: string[]) => (
   <ul className="flex list-disc flex-col gap-2 pl-5 text-start text-md text-secondary marker:text-brand-secondary">{items.map((x) => <li key={x}>{rich(x)}</li>)}</ul>
 );
@@ -107,6 +110,30 @@ export default function AutoStrictnessPage() {
         </div>
       </Section>
 
+      <Section id="class" title={C.title} lead={C.lead}>
+        <ul className="grid gap-4 lg:grid-cols-3">
+          {C.options.map(([title, text], i) => {
+            const Icon = CLASS_ICONS[i];
+            return (
+              <li key={title} className="p2-plate p2-center flex flex-col items-center gap-2 rounded-xl border p-6 text-center">
+                <Icon className="size-7 text-fg-brand-primary" aria-hidden />
+                <h3 className="font-display text-lg text-primary">{title}</h3>
+                <p className="text-md text-secondary">{text}</p>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="grid items-start gap-4 lg:grid-cols-2">
+          <Panel align="start">{list(C.notes)}</Panel>
+          <figure className="flex flex-col gap-2">
+            <pre className="as-log" aria-label="Client.txt"><code>
+              <span className="as-dim">2026/12/09 19:54:31 [INFO Client 4120] : </span>Kael (<b>Sorceress</b>) is now level <b>2</b>
+            </code></pre>
+            <figcaption className="text-center text-sm text-tertiary">{C.logCaption}</figcaption>
+          </figure>
+        </div>
+      </Section>
+
       <Section id="file" title={T.changesTitle}>
         <div className="grid gap-4 lg:grid-cols-2">
           <Panel align="start">{list(T.changes)}</Panel>
@@ -136,7 +163,7 @@ export default function AutoStrictnessPage() {
 
       <Section id="questions" title={T.faqTitle}>
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-3">
-          {T.faq.map(([q, a]) => <Disclosure key={q} title={q}><p className="pt-3 text-center text-md text-secondary">{rich(a)}</p></Disclosure>)}
+          {[...T.faq.slice(0, 1), ...C.faq, ...T.faq.slice(1)].map(([q, a]) => <Disclosure key={q} title={q}><p className="pt-3 text-center text-md text-secondary">{rich(a)}</p></Disclosure>)}
         </div>
       </Section>
 

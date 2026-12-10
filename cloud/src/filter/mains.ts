@@ -27,6 +27,8 @@ export interface MainChoice {
    * character"). `level` is then only what a file built on its own holds.
    */
   auto?: boolean;
+  /** Auto class: the desktop app reads the class from the game. Until it has, the filter is for every class. */
+  clsAuto?: boolean;
 }
 
 /** What Auto strictness loads with the desktop app's own settings: Regular in the campaign, Strict from maps on. */

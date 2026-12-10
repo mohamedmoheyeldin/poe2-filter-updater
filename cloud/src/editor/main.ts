@@ -197,10 +197,13 @@ async function shareLink(): Promise<void> {
   const code = await encodeRecipe({ name: S.doc.name, recipe: S.doc.recipe });
   // Auto strictness: "&auto=1" tells the desktop app to keep the strictness matched to the character.
   const auto = S.doc.recipe.prefs?.auto === true;
-  const url = `${location.origin}/editor#f=${code}${auto ? "&auto=1" : ""}`;
+  const prefs = S.doc.recipe.prefs ?? {};
+  // "cls": the class LootSync uses ("" = from the game, "all" = Any class).
+  const cls = prefs.clsOwn ? (typeof prefs.cls === "string" && prefs.cls ? prefs.cls : "all") : "";
+  const url = `${location.origin}/editor#f=${code}${auto ? `&auto=1&cls=${encodeURIComponent(cls)}` : ""}`;
   modal("Share link", h("div", {},
     h("p", { text: "Anyone with this link opens a copy of your filter: your look, choices and changes." }),
-    auto ? h("p", { text: "Strictness is Auto: paste this link in the desktop app and it changes the strictness as your character levels." }) : null,
+    auto ? h("p", { text: "Strictness is Auto: paste this link in the desktop app and LootSync changes the strictness as your character levels." + (prefs.clsOwn ? "" : " It also follows your character's class.") }) : null,
     h("textarea", { rows: 3, readOnly: true, value: url, onfocus: (e: Event) => (e.target as HTMLTextAreaElement).select() })),
     [h("button", { class: "primary", text: "Copy link", onclick: () => navigator.clipboard?.writeText(url).then(() => toast("Link copied")) })]);
 }

@@ -14,7 +14,7 @@ import { ChipChoice, Picker, type PickOption } from "@/components/poe2/search-pa
 import { api, filterHref } from "@/lib/api";
 import { FiltersPreview, downloadInLook } from "@/components/poe2/filters-preview";
 import { FAMILIES, NEVERSINK_LOOK, TEMPLATES } from "@filter/template";
-import { MAINS, MainCard, MainOptions, readChoice } from "@/components/poe2/main-filters";
+import { MAINS, MainCard, MainOptions, keepClass, readChoice } from "@/components/poe2/main-filters";
 import { LaunchBanner } from "@/components/poe2/launch-banner";
 
 const SORTS: PickOption[] = [
@@ -132,15 +132,15 @@ export default function Filters() {
         <div className="flex flex-col items-center gap-3">
           <div className="flex flex-wrap items-center justify-center gap-1.5" role="group" aria-label="Strictness">
             <span className="sp-label-inline">Strictness</span>
-            <Button size="sm" color={choice.auto ? "primary" : "tertiary"} aria-pressed={!!choice.auto} onClick={() => update({ level: "" })}>LootSync (Auto)</Button>
+            <Button size="sm" color={choice.auto ? "primary" : "tertiary"} aria-pressed={!!choice.auto} onClick={() => update({ level: "", cls: keepClass(choice, false) })}>LootSync (Auto)</Button>
             {LEVELS.map(([v, l]) => (
-              <Button key={v} size="sm" color={q.level === v ? "primary" : "tertiary"} aria-pressed={q.level === v} onClick={() => update({ level: q.level === v ? "" : v })}>{l}</Button>
+              <Button key={v} size="sm" color={q.level === v ? "primary" : "tertiary"} aria-pressed={q.level === v} onClick={() => update({ level: q.level === v ? "" : v, cls: keepClass(choice, q.level !== v) })}>{l}</Button>
             ))}
           </div>
           <div className="flex flex-wrap items-center justify-center gap-1.5" role="group" aria-label="Your class">
-            <span className="sp-label-inline">Playing a</span>
-            <Button size="sm" color={!q.cls ? "primary" : "tertiary"} aria-pressed={!q.cls} onClick={() => update({ cls: "" })}>{choice.auto ? "LootSync (Auto)" : "Any class"}</Button>
-            {choice.auto && <Button size="sm" color={q.cls === "all" ? "primary" : "tertiary"} aria-pressed={q.cls === "all"} onClick={() => update({ cls: q.cls === "all" ? "" : "all" })}>Any class</Button>}
+            <span className="sp-label-inline">Class</span>
+            <Button size="sm" color={choice.clsAuto ? "primary" : "tertiary"} aria-pressed={!!choice.clsAuto} onClick={() => update({ cls: choice.auto ? "" : "auto" })}>LootSync (Auto)</Button>
+            <Button size="sm" color={!choice.clsAuto && !choice.cls ? "primary" : "tertiary"} aria-pressed={!choice.clsAuto && !choice.cls} onClick={() => update({ cls: choice.auto ? "all" : "" })}>Any class</Button>
             {Object.keys(CLASSES).map((c) => (
               <Button key={c} size="sm" color={q.cls === c ? "primary" : "tertiary"} aria-pressed={q.cls === c} onClick={() => update({ cls: q.cls === c ? "" : c })}>{c}</Button>
             ))}

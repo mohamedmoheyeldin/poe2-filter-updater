@@ -74,6 +74,16 @@ describe("desktop app: Match my character", () => {
     expect(b).toContain("Chaos Orb"); // the player's own changes stay
     expect(a).not.toBe(b); // and the strictness changed
     expect(soft.headers.get("x-filter-rev")).not.toBe(strict.headers.get("x-filter-rev"));
+    // LootSync with class Auto: the class the app saw in the game goes on top of the player's own filter.
+    const monk = await request(w, `/api/main-filter?f=${code}&level=1&cls=Monk`);
+    const witch = await request(w, `/api/main-filter?f=${code}&level=1&cls=Witch`);
+    const [m, wi] = [await monk.text(), await witch.text()];
+    expect(m).toContain("Leveling: hide weapons a Monk can't use");
+    expect(wi).toContain("Leveling: hide weapons a Witch can't use");
+    expect(m).toContain("Chaos Orb");
+    expect(a).not.toContain("Leveling: hide weapons");
+    expect(monk.headers.get("x-filter-rev")).not.toBe(witch.headers.get("x-filter-rev"));
+    expect((await request(w, `/api/main-filter?f=${code}&level=1&cls=Nobody`)).status).toBe(400);
     // A published filter, by id.
     const who = await signInWeb(w, "uuid-m", "Mia#1");
     const fields: PublishFields = {

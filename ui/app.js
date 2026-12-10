@@ -1038,12 +1038,14 @@ function setupSite() {
         // matched, so this turns LootSync on for it (and says so).
         if (!match) match = await invoke("match_view");
         const mode = match.settings.mode === "off" ? "switch" : match.settings.mode;
-        // A plain site look travels by its id, so the class can come from the game ("" = from the
-        // game, "all" = every class); anything customized travels as the whole recipe.
-        const look = /[#&?]look=([a-z0-9-]{1,60})(?:&|$)/.exec(text);
+        // "cls": "" = the class from the game, "all" = Any class, or one class. "level": a fixed
+        // strictness (class Auto only), used in the campaign and in maps alike.
         const cls = /[#&?]cls=([A-Za-z]{0,20})(?:&|$)/.exec(text);
-        await saveMatch(look ? { mode, look: look[1], class: cls ? cls[1] : "" } : { mode, look: `code:${c.code}` });
-        siteMsg("own-status", `“${c.name}” now follows your character: its strictness changes as you level. This turned on LootSync, which reads the game's log file to see your level. Change it or turn it off in Settings.`, "ok");
+        const lvl = /[#&?]level=([0-6])(?:&|$)/.exec(text);
+        const patch = { mode, look: `code:${c.code}`, class: cls ? (cls[1] || "auto") : "" };
+        if (lvl) Object.assign(patch, { campaign_level: Number(lvl[1]), maps_level: Number(lvl[1]) });
+        await saveMatch(patch);
+        siteMsg("own-status", `“${c.name}” now follows your character${lvl ? "" : ": its strictness changes as you level"}${patch.class === "auto" ? (lvl ? ": it is built for the class you play" : ", and it is built for the class you play") : ""}. This turned on LootSync, which reads the game's log file to see your level. Change it or turn it off in Settings.`, "ok");
         return;
       }
       if (!isChosen(c.id)) sel.site.push(c);
@@ -1153,11 +1155,21 @@ function renderMatch() {
       .map((k) => [k.replace(/^\(STYLE\) /, ""), (STYLE_INFO[k] || { name: titleCase(k.replace(/^\(STYLE\) /, "")) }).name]);
     options($("match-style"), styles, ms.style || "");
   }
-  $("match-class-box").hidden = own;
+  // NeverSink's own filter has no class rules to add.
+  $("match-class-box").hidden = ns;
   const seen = match.status && match.status.seen;
-  const auto = seen && seen.class ? `From the game (${seen.class} now)` : "From the game";
+  const auto = seen && seen.class ? `Auto: from the game (${seen.class} now)` : "Auto: from the game";
   const classes = (matchLooks && matchLooks.classes) || MATCH_CLASSES;
-  options($("match-class"), [["", auto], ["all", "Every class"], ...classes.map((c) => [c, c])], ms.class);
+  // A player's own filter can also keep the class rules it was made with.
+  options($("match-class"), own
+    ? [["", "As the filter was made"], ["auto", auto], ["all", "Any class"], ...classes.map((c) => [c, c])]
+    : [["", auto], ["all", "Any class"], ...classes.map((c) => [c, c])], !own && ms.class === "auto" ? "" : ms.class);
+  $("match-class-hint").textContent = ns ? ""
+    : (ms.class === "" && !own) || ms.class === "auto"
+      ? (seen && seen.class ? `Your filter is built for a ${seen.class}: its weapons and armor stand out, and plain weapons it can't use are hidden while leveling.`
+        : "The game names your class in its log when your character levels up. Until the first level-up, the filter is for any class.")
+      : ms.class === "all" ? "No class rules: the same filter for every class."
+        : ms.class ? `Always built for a ${ms.class}, whoever you play.` : "The filter keeps the class rules it was made with.";
   const levels = MATCH_LEVELS.map((n, i) => [i, `${i} ${n}`]);
   options($("match-campaign"), levels, ms.campaign_level);
   options($("match-maps"), levels, ms.maps_level);
@@ -1169,7 +1181,7 @@ function renderMatch() {
 
   const lookName = look.selectedOptions[0] ? look.selectedOptions[0].textContent : "";
   const file = match.auto_file ? `"${match.auto_file}"` : !ns && !own && lookName ? `"${lookName} Auto"` : "the filter whose name ends in Auto";
-  const keeps = own ? " It keeps the filter's own rules and only changes its strictness." : "";
+  const keeps = own ? (ms.class ? " It keeps the filter's own rules and changes its strictness and class rules." : " It keeps the filter's own rules and only changes its strictness.") : "";
   $("match-howto").textContent = ms.mode === "switch"
     ? `Pick ${file} once in Options > Game > Item Filter. The app keeps that file matched to your character.${keeps} ${match.reload_hint}`
     : ms.mode === "suggest"

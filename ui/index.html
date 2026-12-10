@@ -163,6 +163,7 @@
             <label>Maps start at area level<input id="match-from" type="number" min="1" max="100" step="1"></label>
             <label>Character<select id="match-character"></select></label>
           </div>
+          <p class="hint" id="match-class-hint"></p>
           <p class="hint" id="match-howto"></p>
           <div class="match-live" id="match-live" role="status"></div>
           <div class="folder">
@@ -180,6 +181,9 @@
           <ul>
             <li>It reads the log file Path of Exile 2 writes while you play (Client.txt in the game's logs folder):
               the area level of each area you enter, and your character's class and level when you level up.</li>
+            <li><b>Class:</b> with Auto, the filter is built for the class the game names when your character levels up
+              (a new character is known after its first level-up). Pick Any class for no class rules, or one class to
+              always use it. Strictness and class are separate: set both strictness boxes to the same value to keep one strictness.</li>
             <li><b>Tell me when to switch:</b> you get a notification when a different filter fits, and that filter
               is already in your filter folder, ready to pick in Options &gt; Game &gt; Item Filter.</li>
             <li><b>Switch automatically:</b> you pick one filter in game once. The app then rewrites that same file
