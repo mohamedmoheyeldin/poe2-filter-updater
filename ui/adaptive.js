@@ -100,6 +100,68 @@ async function adReset() {
   renderAdaptive();
 }
 
+// ---------- the one action button at the bottom of the Filters page ----------
+
+/** What Adaptive Filtering has to apply (null while it is off). */
+let adBar = null;
+let actionKind = "pick";
+
+/** The button's words follow what there is to do: turn on, apply a change, install, or nothing. */
+function renderAction() {
+  const main = $("action-main");
+  if (!main) return;
+  const inst = $("install");
+  let title = "", note = "", text = "", off = false, discard = false;
+  if (adBar && !adBar.look) {
+    actionKind = "pick";
+    title = "Choose your filter";
+    note = "Press Use on a filter in the list. Then this button turns Adaptive Filtering on.";
+    text = "Show me the filters";
+    discard = adBar.draft;
+  } else if (adBar && adBar.needsFirst) {
+    actionKind = "apply";
+    title = `${adBar.look} · Adaptive Filtering`;
+    note = "Nothing is written until you press the button and confirm how it works.";
+    text = "Apply and turn on";
+    discard = adBar.draft;
+  } else if (adBar && adBar.draft) {
+    actionKind = "apply";
+    title = `${adBar.look} · changes not applied yet`;
+    note = "Your filter file changes when you press Apply.";
+    text = "Apply changes";
+    discard = true;
+  } else if (inst && !inst.disabled) {
+    actionKind = "install";
+    title = inst.textContent;
+    note = "Writes the filters you picked to your game folder.";
+    text = inst.textContent;
+  } else if (adBar) {
+    actionKind = "none";
+    title = `${adBar.look} Auto is on`;
+    note = "Everything is applied. Change a setting or the filter and this button applies it.";
+    text = "Applied ✓";
+    off = true;
+  } else {
+    actionKind = "pick";
+    title = "Nothing picked yet";
+    note = "Turn Adaptive Filtering on at the top, or add a filter from the list.";
+    text = "Show me the filters";
+  }
+  $("action-title").textContent = title;
+  $("action-note").textContent = note;
+  main.textContent = text;
+  main.disabled = off;
+  main.classList.toggle("done", off);
+  $("ad-discard").hidden = !discard;
+}
+
+function runAction() {
+  if (actionKind === "apply") return adApply();
+  if (actionKind === "install") return install();
+  if (actionKind === "pick") $("site-section").scrollIntoView({ behavior: "smooth", block: "start" });
+  return null;
+}
+
 /** Use on a card in the list below. */
 async function adaptiveUse(value, name) {
   adEdit((s) => { s.look = value; });
@@ -238,7 +300,7 @@ function renderAdaptive() {
   }
   $("ad-body").hidden = !s.on;
   $("ad-details").hidden = !s.on;
-  if (!s.on) { $("ad-draft").hidden = true; $("ad-apply-bar").classList.remove("live"); $("ad-howto").textContent = ""; }
+  if (!s.on) { adBar = null; $("ad-howto").textContent = ""; renderAction(); }
   // The list below is this panel's filter picker while it is on.
   const sig = `${s.on}|${s.look}|${(adaptiveLooks || []).length}`;
   if (sig !== renderAdaptive.sig) { renderAdaptive.sig = sig; renderSite(); }
@@ -300,17 +362,9 @@ function renderAdaptive() {
   warn.replaceChildren(...(d.warnings || []).map(([strong, text]) => el("li", strong ? "strong" : "", text)));
 
   // The draft bar.
-  const bar = $("ad-draft");
   const needsFirst = !ad.settings.on || !ad.settings.confirmed;
-  bar.hidden = !draft && !needsFirst;
-  $("ad-apply-bar").classList.toggle("live", !bar.hidden);
-  const lookName = adLookName(s.look);
-  $("ad-draft-look").textContent = lookName ? `${lookName}.` : "No filter chosen yet: press Use on one above.";
-  $("ad-draft-text").textContent = needsFirst
-    ? "Preview only. Nothing is written until you press Apply and confirm how Adaptive Filtering works."
-    : "Preview. Your filter file changes when you press Apply.";
-  $("ad-discard").hidden = !draft;
-  $("ad-apply").textContent = needsFirst ? "Apply and turn on" : "Apply";
+  adBar = { draft: !!draft, needsFirst, look: adLookName(s.look) };
+  renderAction();
 
   const file = ad.file ? `"${ad.file}"` : adLookName(s.look) ? `"${adLookName(s.look)} Auto"` : "the filter whose name ends in Auto";
   $("ad-howto").textContent = live
@@ -511,7 +565,7 @@ async function setupAdaptive() {
     const keep = s.tuning;
     s.tuning = { ...keep, mode: "auto", level_on: true, class_on: true, valuables: true, class_choice: "auto", pin: null, show_again: [] };
   }));
-  $("ad-apply").addEventListener("click", adApply);
+  $("action-main").addEventListener("click", runAction);
   $("ad-discard").addEventListener("click", () => { draft = null; draftDecision = null; touchedIntensity = false; renderAdaptive(); renderSite(); });
   $("ad-look-change").addEventListener("click", () => $("site-section").scrollIntoView({ behavior: "smooth", block: "start" }));
   // Apply sits at the bottom now; the settings it applies are above.

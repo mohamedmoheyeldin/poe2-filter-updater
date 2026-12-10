@@ -124,7 +124,7 @@
     </section>
     <section data-page="filters" class="sec" id="site-section">
       <h2><span class="step" id="step-3" hidden>3</span> <span id="site-title">Filters</span></h2>
-      <p class="lead" id="site-sync-lead" hidden>Choose the filter Adaptive Filtering keeps for you. Press Use on the one you like: its strictness and class rules are handled by the settings above. Then press Apply at the bottom.</p>
+      <p class="lead" id="site-sync-lead" hidden>Choose the filter Adaptive Filtering keeps for you. Press Use on the one you like: its strictness and class rules are handled by the settings above. Then press the button at the bottom of the window.</p>
       <div class="panel brand">
         <div class="site-bar">
           <input id="site-q" class="text" type="search" placeholder="Search by name, build or item" aria-label="Search the site's filters" spellcheck="false">
@@ -158,19 +158,6 @@
           <h3>Added <small id="site-count" class="hint"></small></h3>
           <ul id="site-chosen" class="chosen"></ul>
         </div>
-      </div>
-    </section>
-    <section data-page="filters" class="apply-bar" id="ad-apply-bar" aria-label="Apply Adaptive Filtering">
-      <div class="apply-inner">
-          <div class="ad-draft" id="ad-draft" hidden>
-            <p><span class="step">4</span> <b id="ad-draft-look"></b> <span id="ad-draft-text"></span></p>
-            <div class="row center">
-              <button class="btn primary" id="ad-apply" type="button">Apply</button>
-              <button class="btn" id="ad-discard" type="button">Discard</button>
-            </div>
-          </div>
-
-        <div id="ad-status" class="status" role="status"></div>
       </div>
     </section>
     <section data-page="filters" class="sec" id="ad-more-section">
@@ -322,8 +309,8 @@
           <summary id="plan-remove-title"></summary>
           <ul id="plan-remove" class="log"></ul>
         </details>
-        <p id="install-adaptive" class="hint" hidden>Adaptive Filtering is on, so there is nothing to install here: it writes its one filter file itself when you press Apply.</p>
-        <button class="btn primary" id="install" type="button">Install Filters</button>
+        <p id="install-adaptive" class="hint" hidden>Adaptive Filtering is on, so there is nothing to install here: it writes its one filter file itself when you press the button at the bottom of the window.</p>
+        <button class="btn primary" id="install" type="button" hidden>Install Filters</button>
         <div id="status" class="status" role="status"></div>
         <ul id="log" class="log"></ul>
         <p class="hint" id="plan-hint">In game, open <b>Options &rsaquo; Game &rsaquo; Item Filter</b> and pick one of these names. Click <b>Copy</b> to copy a name.</p>
@@ -424,6 +411,21 @@
     <p>Path of Exile is a trademark of Grinding Gear Games. This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</p>
     <p id="footer" class="foot-small"></p>
   </footer>
+  </div>
+  <!-- One action button, always in reach on the Filters page: its text follows what there is to do. -->
+  <div class="action-bar" id="action-bar" data-page="filters">
+    <div class="action-inner">
+      <div class="action-text">
+        <b id="action-title"></b>
+        <span id="action-note"></span>
+        <div id="ad-status" class="status" role="status"></div>
+        <div id="action-status" class="status" role="status"></div>
+      </div>
+      <div class="action-btns">
+        <button class="btn" id="ad-discard" type="button" hidden>Discard</button>
+        <button class="btn primary" id="action-main" type="button">Apply</button>
+      </div>
+    </div>
   </div>
   <dialog id="how-dialog" class="modal" aria-labelledby="how-title">
     <h2 id="how-title">How Adaptive Filtering works <span class="tag beta">Beta</span></h2>

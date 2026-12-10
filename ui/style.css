@@ -392,7 +392,7 @@ button:focus-visible, a:focus-visible, input:focus-visible + .box, summary:focus
 
 /* The Filters list: rows like the editor's Filter style list. A look preview on the left, the name,
    who made it and a one-line description on the right. The picked rows are gilded. */
-#site-grid.site-grid { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; gap: 8px; max-height: 620px; overflow-y: auto; padding: 2px 6px 2px 2px; text-align: start; }
+#site-grid.site-grid { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; gap: 8px; padding: 2px; text-align: start; }
 .look-group { margin: 10px 0 2px; text-align: center; font: 500 12px var(--display); letter-spacing: .18em; text-transform: uppercase; color: var(--p2-brand-text); }
 .look-group:first-child { margin-top: 0; }
 .look-row {
@@ -523,18 +523,22 @@ dialog.modal .hint { margin: 8px 0; }
 /* The Filters page reads top to bottom: 1 on/off, 2 settings, 3 the filter, 4 Apply. */
 .step { display: inline-flex; align-items: center; justify-content: center; width: 1.7em; height: 1.7em; margin-inline-end: .35em; border: 1px solid var(--p2-brand); border-radius: 50%; color: var(--p2-brand-text); font: 600 .62em var(--display); vertical-align: middle; }
 .ad-step { margin: 16px 0 10px; text-align: center; font: 500 15px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--p2-brand-text); }
-/* Apply stays in reach at the bottom of the window while there is something to apply. */
-.apply-bar { padding: 0; }
-.apply-bar.live { position: sticky; bottom: 0; z-index: 5; padding-bottom: 8px; }
-.apply-bar.off { display: none; }
-.apply-inner { margin: 0 auto; max-width: 900px; }
-.apply-bar .ad-draft { margin: 8px 0 0; padding: 10px 14px; background: #14110d; box-shadow: 0 -10px 24px rgba(0, 0, 0, .6); text-align: center; }
-.apply-bar .ad-draft p { margin: 0 0 8px; }
-.apply-bar .status:empty { display: none; }
-.apply-bar .status { margin: 6px 0 0; padding: 6px 10px; background: #14110d; border-radius: var(--radius-sm); text-align: center; }
+/* One action button, always at the bottom of the window on the Filters page. */
+.action-bar { flex: none; border-top: 1px solid var(--p2-brand); background: linear-gradient(180deg, #1a1611, #100d0a); box-shadow: 0 -12px 28px rgba(0, 0, 0, .55); }
+.action-bar.off { display: none; }
+.action-inner { display: flex; align-items: center; gap: 16px; max-width: 1280px; margin: 0 auto; padding: 12px clamp(14px, 3vw, 36px); }
+.action-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; text-align: start; }
+.action-text b { font: 500 15px var(--display); letter-spacing: .06em; color: var(--p2-brand-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.action-text span { color: var(--p2-text-2, #b9b0a0); font-size: 13.5px; line-height: 1.35; }
+.action-text .status { margin: 2px 0 0; padding: 0; text-align: start; font-size: 13.5px; }
+.action-text .status:empty { display: none; }
+.action-btns { flex: none; display: flex; align-items: center; gap: 10px; }
+.action-btns .btn.primary { min-width: 190px; padding: 12px 22px; font-size: 16px; }
+.action-btns .btn.primary.done:disabled { opacity: .75; filter: none; cursor: default; }
+@media (max-width: 640px) { .action-inner { flex-direction: column; align-items: stretch; gap: 8px; } .action-text { text-align: center; } .action-text .status { text-align: center; } .action-btns { justify-content: center; } }
 #ad-more-section { padding-top: 16px; }
 /* A wider window shows the filter list two across. */
 @media (min-width: 880px) {
-  #site-grid.site-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
+  #site-grid.site-grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: auto; align-items: stretch; }
   #site-grid.site-grid > .look-group, #site-grid.site-grid > .look-more, #site-grid.site-grid > .status, #site-grid.site-grid > p { grid-column: 1 / -1; }
 }
