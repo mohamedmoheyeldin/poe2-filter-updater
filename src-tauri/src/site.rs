@@ -90,6 +90,11 @@ fn get_ok(path: &str) -> Result<(String, Option<String>, Option<String>), String
     }
 }
 
+/// A plain file of the site (the Adaptive Filtering data pack), as text.
+pub fn plain(path: &str) -> Result<String, String> {
+    get_ok(path).map(|(body, _, _)| body)
+}
+
 fn enc(s: &str) -> String {
     let mut out = String::new();
     for b in s.bytes() {
