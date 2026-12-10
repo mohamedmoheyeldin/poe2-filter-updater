@@ -51,7 +51,7 @@ changed before release.
 | Check | Result |
 |---|---|
 | Root LICENSE is the unmodified Apache 2.0 text (checked against the canonical file's checksum) under one top paragraph that excludes the engine folders. NOTICE has Eldin's exact text. | Pass |
-| Every file in `src-tauri/adaptive/` and `data/adaptive/` carries the proprietary header or sits next to the LICENSE (JSON can't hold a comment; the pack has a `license` field). | Pass |
+| Every file in `src-tauri/adaptive/` and `data/adaptive/` carries the proprietary header or sits next to the LICENSE (JSON can't hold a comment; the pack has a `_license` field). | Pass |
 | No decision logic outside the engine crate. The website's examples are fixed sample outcomes written for the page. | Pass |
 | Filter notice says CC BY 4.0 with the credit line; tests updated; the app's JSON-LD license is Apache 2.0. | Pass |
 | `package.json` and `Cargo.toml` license fields | Fixed (were MIT). |
