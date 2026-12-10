@@ -222,3 +222,10 @@
 
 ## 2026-12-07 — master plan v3: preview overhaul, sign-in parked, living docs
 - Owner's plan saved as docs/MASTER-PLAN.md; living docs added (STATUS, HANDOFF, ROADMAP, DECISIONS, DEPENDENCIES, CHANGELOG, FUTURE-GGG). From now on those are the source of truth; this log stays as history.
+
+## 2026-12-10 — Adaptive Filtering (Beta V6)
+- LootSync / Match my character extended and renamed to Adaptive Filtering: engine crate `src-tauri/adaptive/` (log, per-character state, one decision for Level Awareness and Class Awareness, filter layer), data pack `data/adaptive/`, app glue and screens, website pages /adaptive, /report, /changelog and feed.
+- Nothing is written until the player confirms "How Adaptive Filtering works"; later changes are previewed. Reload Alert: corner alert, sound, tray dot, notification. The app never sends input to the game.
+- One changelog with CI check and release script; data packs signed and checked like app updates.
+- Licenses: Apache 2.0 (code), proprietary (engine, data), CC BY 4.0 (filters). Earlier versions stay MIT.
+- Docs: [ADAPTIVE-FILTERING.md](ADAPTIVE-FILTERING.md), [adaptive-filtering/](adaptive-filtering/) 00 to 13.

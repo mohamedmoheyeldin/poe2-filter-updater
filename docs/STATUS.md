@@ -2,6 +2,8 @@
 
 > **Note (December 10, 2026):** publishing, publisher profiles, ratings, reports and top lists were retired. Mentions of them below are history. See [RETIRED-PUBLISHING.md](RETIRED-PUBLISHING.md).
 
+> **Adaptive Filtering (December 10, 2026, Beta V6):** LootSync / Match my character became Adaptive Filtering. Start at [ADAPTIVE-FILTERING.md](ADAPTIVE-FILTERING.md); specs, review log and final report are in [adaptive-filtering/](adaptive-filtering/). Licenses changed (Apache 2.0 code, proprietary engine in `src-tauri/adaptive/` + `data/adaptive/`, CC BY 4.0 filters): [../LICENSING.md](../LICENSING.md). One changelog feeds every "what's new" surface: [CHANGELOG.md](CHANGELOG.md), `scripts/changelog.mjs`, `scripts/release.mjs`. New site pages: /adaptive, /report, /changelog (+ /changelog.xml).
+
 Branch `dev` (never `main`; `dev` replaced `website-v2` on 2026-12-08). Updated 2026-12-07. Latest commit: see `git log -1`.
 Plan: [MASTER-PLAN.md](MASTER-PLAN.md) (v3). Phase 0 done, Phase 1 (preview) in progress, Phase 4 publisher keys brought forward and built.
 

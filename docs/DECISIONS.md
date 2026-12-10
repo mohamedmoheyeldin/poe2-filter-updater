@@ -2,6 +2,31 @@
 
 Dated. **Open** items need Mohamed's answer; nothing irreversible is decided without him.
 
+## 2026-12-10: Adaptive Filtering (Beta V6)
+
+### Made (by Eldin's spec, 05:41 and 05:43 UTC)
+- **LootSync becomes Adaptive Filtering**, with the fixed names Level Awareness, Class Awareness, Adaptive Intensity, Always Show Valuables, Why Hidden, Reload Alert. Old pages redirect, old settings migrate.
+- **Three licenses**: code Apache 2.0 + NOTICE, engine and data packs proprietary (own folders, own LICENSE), filters CC BY 4.0. Versions up to Beta V5 stay MIT. See LICENSING.md. A lawyer should review.
+- **One changelog** (`docs/CHANGELOG.md`) feeds /changelog, its feed, /desktop/whats-new and the app's "What's new". Every pull request adds to Unreleased; CI checks it.
+
+### Made while building (reversible; say if any should change)
+- **"Only tell me" (Suggest) mode removed.** Adaptive Filtering always keeps one file and the Reload Alert says when it changed. A second mode that only suggests would need its own files per strictness and class, which is what the feature replaces.
+- **The separate per-class filter versions are no longer what the app switches between.** Class Awareness is a layer on top of the look, so it can dim before it hides and can follow the ascendancy. The site's manual class pick stays, labeled as the static version.
+- **Neutral wording instead of "We"** in the popup and pages. The spec's sample sentences say "We"; the project rule (one developer, never "we") wins, so the text says "the app" or "I".
+- **Fifth intensity step is named "Maximum"** (Gather Everything, Relaxed, Balanced, Focused, Maximum).
+- **No automatic reload, ever**, and no "hold a key to reload" helper: anything that sends input to the game is against GGG's rules. The player presses Reload.
+- **Reports**: /report stores each report in the site's own database first (table `site_reports`), then files a GitHub issue if `REPORTS_GITHUB_TOKEN` is set, else emails it if alert email is set. Contact details never go into a public issue. Screenshots can't be uploaded on /report (no file storage cost, no moderation); they can be added to the GitHub issue.
+- **The app sends nothing** for "Report a problem": it prepares text the player reads and copies.
+- **CC BY 4.0 legal text is linked, not copied**, in `filters/LICENSE` and in each filter's notice (the license allows a link). The full text could not be fetched from the build environment.
+- **Demo video**: a slot exists on /adaptive (`DEMO_VIDEO` in `web/src/pages/adaptive.tsx`), hidden until a real recording is added.
+- **Report IP hashes** are cleared after 8 days (privacy page says so).
+
+### Open (Eldin)
+- Lawyer review of the three licenses, especially the proprietary one.
+- `REPORTS_GITHUB_TOKEN` (optional): a fine-grained token with Issues write on this repository, as a Worker secret, so reports become issues.
+- The deploy job needs `TAURI_SIGNING_PRIVATE_KEY` (+ password) to sign data packs; they are repository secrets already used by the app release job.
+- Existing page descriptions mention "Path of Exile 2" (needed to say what the site is). ToS 7g forbids using GGG's marks in meta tags to mislead; the new pages' descriptions avoid GGG's company name. Decide whether to reword the older ones.
+
 ## 2026-12-07
 
 ### Made (reversible)
