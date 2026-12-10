@@ -18,6 +18,7 @@ How this file is written (scripts/changelog.mjs reads it; `node scripts/changelo
 ### Added
 
 - [App] Adaptive Filtering: every character can have its own filter. Choose it under Characters; each one gets its own Auto file in the game folder, the app keeps all of them up to date, and when you switch characters it tells you which file to choose in the game.
+- [App] Extra sound packs: the app now keeps their .mp3 files in one folder named poe2filters-sounds inside your filter folder, so only your filters show there. Loose sound files from older versions are moved in automatically.
 - [Website] The Adaptive Filtering page answers how several characters and several Auto filters work, in every language.
 
 ## Beta V7 - 2026-12-10

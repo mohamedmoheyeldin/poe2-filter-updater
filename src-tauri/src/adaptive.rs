@@ -63,6 +63,9 @@ const START_TAIL: u64 = 1024 * 1024;
 /// Look for a newer version of the look, and of the data pack, this often while playing.
 const REFRESH_EVERY: u64 = 6 * 3600;
 const BACKUPS: usize = 5;
+/// Part of what a written file is remembered by: raising it writes every Adaptive file once
+/// more after an update of the app. 2 = sound files are read from their own folder.
+const FILE_FORMAT: u8 = 2;
 
 // ---------- settings ----------
 
@@ -618,7 +621,7 @@ fn act(s: &AdaptiveSettings, pack: &Pack, mem: &mut Memory, d: &Decision, look: 
         std::thread::spawn(move || prefetch(&src));
     }
     let file_ok = !mem.file.is_empty() && dest.join(&mem.file).exists();
-    let key = format!("{}|{}|{}|{}", source, d.key, pack.version, s.tuning_line(pack));
+    let key = format!("{}|{}|{}|{}|{}", source, d.key, pack.version, s.tuning_line(pack), FILE_FORMAT);
     let same = mem.key == key && file_ok;
     let stale = now.saturating_sub(mem.checked) >= REFRESH_EVERY;
     if same && !stale {
@@ -643,6 +646,8 @@ fn act(s: &AdaptiveSettings, pack: &Pack, mem: &mut Memory, d: &Decision, look: 
     if engine::check_layer(&text, pack, s.tuning.valuables).is_err() || engine::strip_layer(&text) != base {
         text = base;
     }
+    // The site's sound files are read from their own folder, so the filter folder stays tidy.
+    let text = crate::site::sounds_in_folder(&text);
     let wanted = crate::site::file_name_for(&auto_name(&name), &Default::default());
     let taken: std::collections::BTreeSet<String> =
         fs::read_dir(&dest).map(|rd| rd.flatten().map(|e| e.file_name().to_string_lossy().to_lowercase()).collect()).unwrap_or_default();
@@ -701,7 +706,7 @@ fn refresh_others(s: &AdaptiveSettings, pack: &Pack, mem: &mut Memory, dest: &st
     for (look, rec) in mem.others.iter_mut() {
         let source = s.source_for(look);
         let Some(d) = rec.decision.clone() else { continue };
-        let key = format!("{}|{}|{}|{}", source, d.key, pack.version, rec.tuning);
+        let key = format!("{}|{}|{}|{}|{}", source, d.key, pack.version, rec.tuning, FILE_FORMAT);
         let gone = !dest.join(&rec.file).exists();
         let stale = now.saturating_sub(rec.checked) >= REFRESH_EVERY;
         if rec.file.is_empty() || !(stale || gone || rec.key != key) {
@@ -716,6 +721,7 @@ fn refresh_others(s: &AdaptiveSettings, pack: &Pack, mem: &mut Memory, dest: &st
         if engine::check_layer(&text, pack, s.tuning.valuables).is_err() || engine::strip_layer(&text) != base {
             text = base;
         }
+        let text = crate::site::sounds_in_folder(&text);
         backup(dest, &rec.file);
         if write_atomic(&dest.join(&rec.file), text.as_bytes()).is_ok() {
             crate::site::ensure_sounds(&text, dest);

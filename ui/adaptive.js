@@ -364,8 +364,8 @@ function renderAdaptive() {
   options($("ad-sound-pack"), [["", "None: game sounds only"], ...adaptiveSounds.extra.map((p) => [p.id, p.name]), ...kept(adaptiveSounds.extra, s.sound_pack)], s.sound_pack || "");
   const extraNow = adaptiveSounds.extra.find((p) => p.id === s.sound_pack);
   $("ad-sounds-hint").textContent = s.sound_pack
-    ? `Sounds: the ${extraNow ? extraNow.name : s.sound_pack} pack. The app puts its .mp3 files (named p2f-...) next to your filter and removes them when you stop using it. PC only: consoles can't use sound files.`
-    : "Sounds: built into the game, so no extra files go in your game folder. Extra sound packs are optional and add .mp3 files next to your filter.";
+    ? `Sounds: the ${extraNow ? extraNow.name : s.sound_pack} pack. The app keeps its .mp3 files in one folder named poe2filters-sounds inside your filter folder, so the filter list stays clean, and removes them when you stop using the pack. PC only: consoles can't use sound files.`
+    : "Sounds: built into the game, so no extra files go in your game folder. Extra sound packs are optional; their .mp3 files go in one folder named poe2filters-sounds.";
 
   // Warnings come from the engine: allowed, but marked.
   const warn = $("ad-warnings");
