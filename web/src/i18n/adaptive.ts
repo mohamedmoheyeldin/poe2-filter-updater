@@ -82,7 +82,7 @@ export const ADAPTIVE: Record<Lang, AdaptiveText> = {
     ],
     whyClick: "Why one click? The game loads a changed filter only when you press Reload (or at your next login). Pressing it for you would mean sending input to the game, which the app never does.",
     needs: "Adaptive Filtering is for PC players (Windows, Mac or Linux) using the desktop app, because it reads the game's local log.",
-    get: "Get the app", more: "See how it works", shotAlt: "Adaptive Filtering at the top of the app's Filters page: the Adaptive Intensity slider, the status line and the Why Hidden list.",
+    get: "Get the app", more: "See how it works", shotAlt: "Adaptive Filtering in the app's Filters page: switched on, with the chosen filter, the status line and the Adaptive Intensity slider.",
 
     pageKicker: "Beta · For PC players, in the desktop app", pageTitle: "How Adaptive Filtering works",
     pageLead: "One filter for the whole game. The desktop app reads the game's local log, knows your area, level, class and ascendancy, and keeps your filter fitted to them. You click Reload.",
@@ -200,7 +200,7 @@ export const ADAPTIVE: Record<Lang, AdaptiveText> = {
     ],
     whyClick: "Por que um clique? O jogo só carrega um filtro alterado quando você pressiona Reload (ou no próximo login). Pressionar por você significaria enviar comandos ao jogo, o que o app nunca faz.",
     needs: "O Adaptive Filtering é para jogadores de PC (Windows, Mac ou Linux) que usam o app, porque ele lê o log local do jogo.",
-    get: "Baixar o app", more: "Veja como funciona", shotAlt: "Adaptive Filtering no topo da página Filters do app: o controle Adaptive Intensity, a linha de status e a lista Why Hidden.",
+    get: "Baixar o app", more: "Veja como funciona", shotAlt: "Adaptive Filtering na página Filters do app: ligado, com o filtro escolhido, a linha de status e o controle Adaptive Intensity.",
 
     pageKicker: "Beta · Para jogadores de PC, no app", pageTitle: "Como o Adaptive Filtering funciona",
     pageLead: "Um filtro para o jogo inteiro. O app lê o log local do jogo, sabe sua área, nível, classe e ascendência, e mantém seu filtro ajustado a eles. Você clica em Reload.",
@@ -318,7 +318,7 @@ export const ADAPTIVE: Record<Lang, AdaptiveText> = {
     ],
     whyClick: "¿Por qué un clic? El juego solo carga un filtro modificado cuando pulsas Reload (o en tu próximo inicio de sesión). Pulsarlo por ti significaría enviar acciones al juego, algo que la app nunca hace.",
     needs: "Adaptive Filtering es para jugadores de PC (Windows, Mac o Linux) que usan la app de escritorio, porque lee el registro local del juego.",
-    get: "Descargar la app", more: "Mira cómo funciona", shotAlt: "Adaptive Filtering en la parte superior de la página Filters de la app: el control Adaptive Intensity, la línea de estado y la lista Why Hidden.",
+    get: "Descargar la app", more: "Mira cómo funciona", shotAlt: "Adaptive Filtering en la página Filters de la app: activado, con el filtro elegido, la línea de estado y el control Adaptive Intensity.",
 
     pageKicker: "Beta · Para jugadores de PC, en la app de escritorio", pageTitle: "Cómo funciona Adaptive Filtering",
     pageLead: "Un filtro para todo el juego. La app de escritorio lee el registro local del juego, conoce tu zona, nivel, clase y ascendencia, y mantiene tu filtro ajustado a ellos. Tú haces clic en Reload.",
@@ -436,7 +436,7 @@ export const ADAPTIVE: Record<Lang, AdaptiveText> = {
     ],
     whyClick: "Warum ein Klick? Das Spiel lädt einen geänderten Filter nur, wenn du Reload drückst (oder beim nächsten Login). Das für dich zu drücken hieße, Eingaben ans Spiel zu senden, und das tut die App nie.",
     needs: "Adaptive Filtering ist für PC-Spieler (Windows, Mac oder Linux) mit der Desktop-App, weil es das lokale Log des Spiels liest.",
-    get: "App holen", more: "So funktioniert es", shotAlt: "Adaptive Filtering oben auf der Seite Filters der App: der Regler Adaptive Intensity, die Statuszeile und die Liste Why Hidden.",
+    get: "App holen", more: "So funktioniert es", shotAlt: "Adaptive Filtering auf der Seite Filters der App: eingeschaltet, mit dem gewählten Filter, der Statuszeile und dem Regler Adaptive Intensity.",
 
     pageKicker: "Beta · Für PC-Spieler, in der Desktop-App", pageTitle: "So funktioniert Adaptive Filtering",
     pageLead: "Ein Filter für das ganze Spiel. Die Desktop-App liest das lokale Log des Spiels, kennt dein Gebiet, dein Level, deine Klasse und deinen Aufstieg und hält deinen Filter darauf abgestimmt. Du klickst auf Reload.",
@@ -554,7 +554,7 @@ export const ADAPTIVE: Record<Lang, AdaptiveText> = {
     ],
     whyClick: "Почему один клик? Игра загружает изменённый фильтр, только когда вы нажимаете Reload (или при следующем входе). Нажать за вас значило бы отправлять ввод в игру, а приложение этого никогда не делает.",
     needs: "Adaptive Filtering предназначен для игроков на ПК (Windows, Mac или Linux) с приложением, потому что читает локальный лог игры.",
-    get: "Скачать приложение", more: "Как это работает", shotAlt: "Adaptive Filtering вверху страницы Filters в приложении: ползунок Adaptive Intensity, строка состояния и список Why Hidden.",
+    get: "Скачать приложение", more: "Как это работает", shotAlt: "Adaptive Filtering на странице Filters в приложении: включён, с выбранным фильтром, строкой состояния и ползунком Adaptive Intensity.",
 
     pageKicker: "Beta · Для игроков на ПК, в приложении", pageTitle: "Как работает Adaptive Filtering",
     pageLead: "Один фильтр на всю игру. Приложение читает локальный лог игры, знает вашу область, уровень, класс и восхождение и держит фильтр в соответствии с ними. Вы нажимаете Reload.",
@@ -672,7 +672,7 @@ export const ADAPTIVE: Record<Lang, AdaptiveText> = {
     ],
     whyClick: "왜 한 번 클릭해야 하나요? 게임은 Reload를 누를 때(또는 다음 로그인 때)만 바뀐 필터를 불러옵니다. 대신 눌러 주려면 게임에 입력을 보내야 하는데, 앱은 절대 그렇게 하지 않습니다.",
     needs: "Adaptive Filtering은 게임의 로컬 로그를 읽기 때문에 데스크톱 앱을 쓰는 PC 플레이어(Windows, Mac, Linux)용입니다.",
-    get: "앱 받기", more: "작동 방식 보기", shotAlt: "앱 Filters 페이지 맨 위의 Adaptive Filtering: Adaptive Intensity 슬라이더, 상태 줄, Why Hidden 목록.",
+    get: "앱 받기", more: "작동 방식 보기", shotAlt: "앱 Filters 페이지의 Adaptive Filtering: 켜진 상태, 선택한 필터, 상태 줄, Adaptive Intensity 슬라이더.",
 
     pageKicker: "Beta · PC 플레이어용, 데스크톱 앱", pageTitle: "Adaptive Filtering 작동 방식",
     pageLead: "게임 전체를 위한 필터 하나. 데스크톱 앱이 게임의 로컬 로그를 읽어 지역, 레벨, 직업, 전직을 파악하고 필터를 거기에 맞게 유지합니다. Reload만 누르세요.",

@@ -238,7 +238,7 @@ function desktopLd(env: Pick<Env, "PUBLIC_ORIGIN">, lang: Lang = "en") {
     image: abs(env, "/img/app/app-top.webp"),
     screenshot: ["app-top", "app-site", "app-updates"].map((n) => abs(env, `/img/app/${n}.webp`)),
     isAccessibleForFree: true,
-    license: "https://opensource.org/licenses/MIT",
+    license: "https://www.apache.org/licenses/LICENSE-2.0",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     author: { "@type": "Organization", name: SITE_NAME, url: abs(env, "/") },
   };

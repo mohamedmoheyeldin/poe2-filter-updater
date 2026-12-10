@@ -91,6 +91,8 @@ export async function submitReport(req: Request, env: Env, deps: Deps): Promise<
     facts.length ? facts.map(([l, v]) => `- **${l}:** ${v}`).join("\n") : "",
     ...texts.map(([l, v]) => `### ${l}\n\n${l === "Details from the app" ? `\`\`\`\n${block(v)}\n\`\`\`` : block(v)}`),
   ].filter(Boolean).join("\n\n");
+  // The hash is only for the daily limit: older reports lose it (the privacy page says 8 days).
+  await env.DB.prepare("UPDATE site_reports SET ip = '' WHERE ip != '' AND created_at < ?").bind(now - 8 * 86400).run();
   const id = `rpt_${[...crypto.getRandomValues(new Uint8Array(12))].map((b) => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join("")}`;
   await env.DB.prepare("INSERT INTO site_reports (id, created_at, ip, kind, title, body, contact) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(id, now, ip, kind, title, body, contact).run();
 

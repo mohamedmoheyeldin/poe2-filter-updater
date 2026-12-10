@@ -21,3 +21,26 @@ describe("the changelog feed", () => {
     for (const r of APP_RELEASES) expect(CHANGELOG.some((c) => c.name === r.name && c.build === r.build)).toBe(true);
   });
 });
+
+import { request, world } from "./helpers";
+
+describe("addresses around Adaptive Filtering", () => {
+  it("sends the feature's earlier addresses to /adaptive, in every language", async () => {
+    const w = await world();
+    for (const [from, to] of [["/lootsync", "/adaptive"], ["/auto-strictness", "/adaptive"], ["/de/lootsync", "/de/adaptive"], ["/ko/auto-strictness/", "/ko/adaptive"]] as const) {
+      const res = await request(w, from, { redirect: "manual" });
+      expect(res.status, from).toBe(301);
+      expect(new URL(res.headers.get("location")!).pathname, from).toBe(to);
+    }
+  });
+
+  it("serves the feed and sends /licensing to the licenses", async () => {
+    const w = await world();
+    const feed = await request(w, "/changelog.xml");
+    expect(feed.status).toBe(200);
+    expect(await feed.text()).toContain("<feed xmlns=\"http://www.w3.org/2005/Atom\">");
+    const lic = await request(w, "/licensing", { redirect: "manual" });
+    expect(lic.status).toBe(302);
+    expect(lic.headers.get("location")).toContain("LICENSING.md");
+  });
+});
