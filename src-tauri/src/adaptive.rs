@@ -580,6 +580,7 @@ fn act(s: &AdaptiveSettings, pack: &Pack, mem: &mut Memory, d: &Decision) -> Res
 /// The player's other filters are never touched. Remembered characters stay unless `forget`.
 /// Returns the names of the files removed from the game folder.
 pub fn remove_files(forget: bool) -> Vec<String> {
+    let _gate = GATE.lock();
     let mut mem = memory();
     let mut removed = Vec::new();
     if let Ok(dest) = resolve_folder(&Settings::load()) {
@@ -618,7 +619,7 @@ pub fn reload_title() -> &'static str {
 }
 
 pub fn reload_text(pack: &Pack) -> String {
-    format!("{} → reload it in game", pack.texts.reload_path)
+    format!("In game: {}", pack.texts.reload_path)
 }
 
 /// Why the app can't press Reload itself (also on the popup and in Help).
@@ -777,6 +778,10 @@ fn corner_alert(app: &tauri::AppHandle, a: &AlertSettings, title: &str, path: &s
 }
 
 // ---------- the watcher ----------
+
+/// Held while the watcher writes and while files are removed, so turning the feature off or
+/// "Remove everything" can never be followed by a write that was already on its way.
+static GATE: Mutex<()> = Mutex::new(());
 
 /// On/off for the watcher thread, so "Off" means no file is touched at all.
 static ON: AtomicBool = AtomicBool::new(false);
@@ -954,6 +959,11 @@ fn watch() {
         // Also when a held change may now be written, and every few hours for a newer look.
         let due = !status.waiting.is_empty() || now.saturating_sub(mem.checked) >= REFRESH_EVERY;
         if changed || due {
+            let _gate = GATE.lock();
+            // Switched off while this look at the log was running: write nothing more.
+            if !ON.load(Ordering::SeqCst) {
+                break;
+            }
             let d = engine::decide(&pk, &s.tuning, &mem.state);
             match act(&s, &pk, &mut mem, &d) {
                 Ok(Wrote::Same) => status.waiting.clear(),
