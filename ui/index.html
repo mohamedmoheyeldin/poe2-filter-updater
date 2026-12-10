@@ -60,9 +60,10 @@
         <div id="match-mode" class="schedule match-mode" role="radiogroup" aria-label="LootSync"></div>
         <div id="match-options" hidden>
           <div class="match-grid">
-            <label>Filter<select id="match-look"></select></label>
+            <label class="wide">Filter<select id="match-look"></select></label>
             <label id="match-style-box" hidden>NeverSink's color style<select id="match-style"></select></label>
             <label id="match-class-box">Class<select id="match-class"></select></label>
+            <label id="match-strict-box">Strictness<select id="match-strict"></select></label>
           </div>
           <div class="match-grid" id="match-manual" hidden>
             <label>Strictness in the campaign<select id="match-campaign"></select></label>
@@ -71,7 +72,7 @@
             <label>Character<select id="match-character"></select></label>
             <label>When another strictness fits<select id="match-how"></select></label>
           </div>
-          <p class="hint" id="match-auto-note" hidden>Strictness and your character are on Auto. Pick Manual to set them yourself.</p>
+          <p class="hint" id="match-auto-note" hidden>Class and Strictness each follow the game on LootSync (Auto), or stay where you put them. Manual has more: a strictness for the campaign and another for maps, and where maps start.</p>
           <p class="hint" id="match-class-hint"></p>
           <p class="hint" id="match-howto"></p>
           <p class="match-now" id="match-live" role="status"></p>
@@ -92,8 +93,9 @@
           <ul>
             <li>It reads the log file Path of Exile 2 writes while you play (Client.txt in the game's logs folder):
               the area level of each area you enter, and your character's class and level when you level up.</li>
-            <li><b>LootSync (Auto):</b> you choose the filter and, if you like, the class. Strictness is Regular in the
-              campaign and Strict from maps on (area level 65), for whichever character you play.</li>
+            <li><b>LootSync (Auto):</b> you choose the filter. Class and Strictness are two separate choices, and each one
+              can be on LootSync (Auto) or fixed. Auto strictness is Regular in the campaign and Strict from maps on
+              (area level 65), for whichever character you play.</li>
             <li><b>Manual:</b> you set both strictnesses, where maps start, which character counts and whether the app
               switches the filter or only tells you. Set both strictness boxes to the same value to keep one strictness.</li>
             <li><b>Class:</b> with LootSync (Auto), the filter is built for the class the game names when your character levels up

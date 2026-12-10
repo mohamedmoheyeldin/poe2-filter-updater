@@ -1038,16 +1038,15 @@ function setupSite() {
         // matched, so this turns LootSync on for it (and says so).
         if (!match) match = await invoke("match_view");
         const mode = match.settings.mode === "off" ? "switch" : match.settings.mode;
-        const fixed = /[#&?]level=([0-6])(?:&|$)/.test(text);
-        // A fixed strictness is a hand-set one: Manual. Otherwise LootSync (Auto), with its own settings.
-        localStorage.setItem("p2f.matchManual", fixed || mode === "suggest" ? "1" : "0");
+        // The simple view holds both cases: Strictness on LootSync (Auto), or one fixed strictness.
+        localStorage.setItem("p2f.matchManual", mode === "suggest" ? "1" : "0");
         // "cls": "" = the class from the game, "all" = Any class, or one class. "level": a fixed
         // strictness (class Auto only), used in the campaign and in maps alike.
         const cls = /[#&?]cls=([A-Za-z]{0,20})(?:&|$)/.exec(text);
         const lvl = /[#&?]level=([0-6])(?:&|$)/.exec(text);
         const patch = { mode, look: `code:${c.code}`, class: cls ? (cls[1] || "auto") : "" };
+        if (mode === "switch") Object.assign(patch, MATCH_AUTO);
         if (lvl) Object.assign(patch, { campaign_level: Number(lvl[1]), maps_level: Number(lvl[1]) });
-        else if (mode === "switch") Object.assign(patch, MATCH_AUTO);
         await saveMatch(patch);
         siteMsg("own-status", `“${c.name}” now follows your character${lvl ? "" : ": its strictness changes as you level"}${patch.class === "auto" ? (lvl ? ": it is built for the class you play" : ", and it is built for the class you play") : ""}. This turned on LootSync, which reads the game's log file to see your level. Change it or turn it off under LootSync, at the top of this page.`, "ok");
         return;
@@ -1083,6 +1082,7 @@ const MATCH_AUTO = { campaign_level: 1, maps_level: 3, maps_from: 65, character:
 const isManual = () => localStorage.getItem("p2f.matchManual") === "1";
 const matchChoice = (ms) => (ms.mode === "off" ? "off" : ms.mode === "suggest" || isManual() ? "manual" : "auto");
 function pickMatchMode(key) {
+  if (key === matchChoice(match.settings)) return undefined;
   if (key === "off") return saveMatch({ mode: "off" });
   localStorage.setItem("p2f.matchManual", key === "manual" ? "1" : "0");
   // Auto means Auto: the settings Manual may have changed go back to what LootSync uses.
@@ -1178,6 +1178,10 @@ function renderMatch() {
         : "The game names your class in its log when your character levels up. Until the first level-up, the filter is for any class.")
       : ms.class === "all" ? "No class rules: the same filter for every class."
         : ms.class ? `Always built for a ${ms.class}, whoever you play.` : "The filter keeps the class rules it was made with.";
+  // Auto view: one Strictness box, LootSync (Auto) or one strictness for the whole game.
+  $("match-strict-box").hidden = choice !== "auto";
+  const oneLevel = ms.campaign_level === ms.maps_level;
+  options($("match-strict"), [["auto", "LootSync (Auto): Regular, then Strict in maps"], ...MATCH_LEVELS.map((n, i) => [i, n])], oneLevel ? ms.campaign_level : "auto");
   const levels = MATCH_LEVELS.map((n, i) => [i, `${i} ${n}`]);
   options($("match-campaign"), levels, ms.campaign_level);
   options($("match-maps"), levels, ms.maps_level);
@@ -1266,12 +1270,19 @@ async function setupMatch() {
   });
   $("match-find-log").addEventListener("click", () => saveMatch({ log_file: null }));
   $("match-how").addEventListener("change", (e) => saveMatch({ mode: e.target.value }));
+  $("match-strict").addEventListener("change", (e) => {
+    const v = e.target.value;
+    saveMatch(v === "auto" ? { campaign_level: MATCH_AUTO.campaign_level, maps_level: MATCH_AUTO.maps_level } : { campaign_level: Number(v), maps_level: Number(v) });
+  });
   // Settings from before this choice existed: LootSync (Auto) is the default, so they go back to
   // Auto's own values once. Only "tell me" stays as it was, under Manual.
   if (localStorage.getItem("p2f.matchManual") === null && match.settings.mode !== "off") {
     const ms = match.settings;
     localStorage.setItem("p2f.matchManual", ms.mode === "suggest" ? "1" : "0");
-    if (ms.mode === "switch" && Object.keys(MATCH_AUTO).some((k) => ms[k] !== MATCH_AUTO[k])) saveMatch({ ...MATCH_AUTO });
+    // One strictness for the whole game is a choice the simple view shows: it stays.
+    const keep = ms.campaign_level === ms.maps_level ? { campaign_level: ms.campaign_level, maps_level: ms.maps_level } : {};
+    const want = { ...MATCH_AUTO, ...keep };
+    if (ms.mode === "switch" && Object.keys(want).some((k) => ms[k] !== want[k])) saveMatch(want);
     else renderMatch();
   }
   $("reload-note-done").addEventListener("click", () => {

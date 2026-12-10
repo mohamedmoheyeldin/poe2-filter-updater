@@ -452,3 +452,4 @@ button:focus-visible, a:focus-visible, input:focus-visible + .box, summary:focus
 .match-now { margin: 10px 0 4px; color: var(--p2-text); font-size: 14.5px; }
 .match-now:empty { display: none; }
 #match-manual { margin-top: 0; }
+.match-grid label.wide { grid-column: 1 / -1; }
