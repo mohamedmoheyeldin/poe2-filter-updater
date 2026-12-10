@@ -7,6 +7,8 @@ let ad = null; // the last view from the app
 let draft = null; // choices on screen that are not applied yet
 let draftDecision = null; // what the engine would do with the draft
 let adaptiveLooks = null; // [{ id, name, ... }] from poe2filters.com
+// The two sound lists from poe2filters.com: sets of the game's built-in sounds, and extra packs that need .mp3 files.
+let adaptiveSounds = { game: [], extra: [] };
 let adTimer = 0;
 let previewRun = 0;
 let touchedIntensity = false;
@@ -356,6 +358,14 @@ function renderAdaptive() {
   const followNames = [...new Set([t.follow, ...chars.filter((c) => c.mine).map((c) => c.name)].filter(Boolean))];
   options($("ad-follow"), [["", "Whoever levels up"], ...followNames.map((n) => [n, n])], t.follow);
   $("ad-hold").value = t.hold_until_town ? "1" : "0";
+  // Sounds: the game's own by default. An extra pack is a choice, because it puts .mp3 files in the game folder.
+  const kept = (list, v) => (v && !list.some((p) => p.id === v) ? [[v, v]] : []);
+  options($("ad-game-sounds"), [["", "The filter's own (built into the game)"], ...adaptiveSounds.game.map((p) => [p.id, p.name]), ...kept(adaptiveSounds.game, s.game_sounds)], s.game_sounds || "");
+  options($("ad-sound-pack"), [["", "None: game sounds only"], ...adaptiveSounds.extra.map((p) => [p.id, p.name]), ...kept(adaptiveSounds.extra, s.sound_pack)], s.sound_pack || "");
+  const extraNow = adaptiveSounds.extra.find((p) => p.id === s.sound_pack);
+  $("ad-sounds-hint").textContent = s.sound_pack
+    ? `Sounds: the ${extraNow ? extraNow.name : s.sound_pack} pack. The app puts its .mp3 files (named p2f-...) next to your filter and removes them when you stop using it. PC only: consoles can't use sound files.`
+    : "Sounds: built into the game, so no extra files go in your game folder. Extra sound packs are optional and add .mp3 files next to your filter.";
 
   // Warnings come from the engine: allowed, but marked.
   const warn = $("ad-warnings");
@@ -539,7 +549,7 @@ async function setupAdaptive() {
   }
   renderAdaptive();
   adPoll();
-  invoke("adaptive_looks").then((v) => { adaptiveLooks = v.looks || []; renderAdaptive(); }).catch(() => {});
+  invoke("adaptive_looks").then((v) => { adaptiveLooks = v.looks || []; adaptiveSounds = { game: v.gameSounds || [], extra: v.soundPacks || [] }; renderAdaptive(); }).catch(() => {});
 
   for (const b of document.querySelectorAll("#ad-mode .seg-btn")) {
     b.addEventListener("click", () => adEdit((s) => {
@@ -560,6 +570,8 @@ async function setupAdaptive() {
   $("ad-pin").addEventListener("change", (e) => adEdit((s) => { s.tuning.pin = e.target.value === "" ? null : Number(e.target.value); }));
   $("ad-follow").addEventListener("change", (e) => adEdit((s) => { s.tuning.follow = e.target.value; }));
   $("ad-hold").addEventListener("change", (e) => adEdit((s) => { s.tuning.hold_until_town = e.target.value === "1"; }));
+  $("ad-game-sounds").addEventListener("change", (e) => adEdit((s) => { s.game_sounds = e.target.value; }));
+  $("ad-sound-pack").addEventListener("change", (e) => adEdit((s) => { s.sound_pack = e.target.value; }));
   $("ad-back-auto").addEventListener("click", () => adEdit((s) => {
     // One click back to the recommended setup: Auto, everything on, nothing forced.
     const keep = s.tuning;

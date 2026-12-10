@@ -74,7 +74,7 @@ const PROBLEMS: { q: string; a: ReactNode }[] = [
     <p>Then go back to the character select screen and in again, or restart the game, so it reads your account's filters again.</p></> },
   { q: "The text won't paste, or only part of it pasted", a: <>
     <p>Filters are long: thousands of lines. Some phones and tablets cut very long text when copying. Use a computer if you can. To check, scroll to the end of the box on pathofexile.com: the last lines should match the end of the filter in the editor's Filter Output.</p>
-    <p>If the site refuses the filter as too long, pick a stricter level or turn off extras you don't need (custom rules, extra sounds), then copy it again. pathofexile.com doesn't publish an exact size limit.</p></> },
+    <p>If the site refuses the filter as too long, pick a stricter level or turn off extras you don't need (custom rules), then copy it again. pathofexile.com doesn't publish an exact size limit.</p></> },
   { q: "It saved, but nothing changed in game", a: <>
     <p>Pick the filter again in {b("Options › Game › Item Filter")}, save, and load a new area: the game applies a filter when an area loads. Make sure you picked your new filter and not one with a similar name.</p>
     <p>Players on the official forum have reported very large filters failing to load on console without an error. If that happens, try a stricter version of the same filter.</p></> },
@@ -97,12 +97,15 @@ export default function Console() {
       />
 
       <Section title="What you need">
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           <Panel title="A browser">
             <p className="text-md text-secondary">On a computer is easiest. A phone or tablet works too, but very long filters can get cut when copied there.</p>
           </Panel>
           <Panel title="Your Path of Exile account">
             <p className="text-md text-secondary">The one your console plays on. No account yet? Make one free on pathofexile.com, then link your console in step 4.</p>
+          </Panel>
+          <Panel title="Sounds on console">
+            <p className="text-md text-secondary">Console filters play the game's built-in sounds only. A custom sound is an .mp3 file that the PC game reads from the folder next to the filter. A console gets its filter from your pathofexile.com account, which holds the filter's text and nothing else, so there is nowhere to put sound files. Every filter here uses the game's sounds by default, and the console export never includes sound files, so nothing goes silent.</p>
           </Panel>
           <Panel title="Nothing else">
             <p className="text-md text-secondary">No app, no sign-in here, no payment. Everything on poe2filters.com is free.</p>

@@ -113,7 +113,10 @@
             <label>Pin a strictness<select id="ad-pin"></select></label>
             <label>Follow a character<select id="ad-follow"></select></label>
             <label>When a change is ready<select id="ad-hold"><option value="0">Write it right away</option><option value="1">Wait for my next town or hideout</option></select></label>
+            <label>Game sounds<select id="ad-game-sounds" aria-describedby="ad-sounds-hint"></select></label>
+            <label>Extra sound pack (.mp3 files)<select id="ad-sound-pack" aria-describedby="ad-sounds-hint"></select></label>
           </div>
+          <p class="hint" id="ad-sounds-hint"></p>
 
           <ul class="ad-warnings" id="ad-warnings" aria-live="polite"></ul>
           <p class="hint" id="ad-howto"></p>
@@ -136,7 +139,7 @@
           <button type="button" class="pick-btn" data-pick="maps" title="Mapping filters at IV Torch">Maps</button>
           <button type="button" class="pick-btn" data-pick="endgame" title="Late maps and farming">Endgame</button>
           <button type="button" class="pick-btn" data-pick="bossing" title="Only the best drops, loud">Bossing</button>
-          <button type="button" class="pick-btn" data-pick="sounds" title="Filters built around poe2filters.com sound packs">With sound packs</button>
+          <button type="button" class="pick-btn" data-pick="sounds" title="Filters with an extra poe2filters.com sound pack: they add .mp3 files next to the filter (PC only)">With extra sounds (.mp3)</button>
           <button type="button" class="pick-btn" data-pick="quiet" title="Fewer beams, softer sounds">Calm and quiet</button>
           <button type="button" class="pick-btn" data-pick="accessible" title="Color-blind safe, high contrast, big labels">Easy to see</button>
         </div>
@@ -227,7 +230,6 @@
           <button class="btn link" id="ad-how" type="button">How Adaptive Filtering works</button>
           <button class="btn link" id="ad-report" type="button">Report a problem</button>
         </div>
-        <p class="hint ad-beta">Adaptive Filtering is in Beta. I've tested it in every way I can and I'm doing my best to keep the website and every filter updated. If anything doesn't work as expected, please report it. Suggestions and changes are very welcome.</p>
     </section>
 
     <section data-page="settings" class="sec">
@@ -301,7 +303,7 @@
 
     <section data-page="filters" class="sec" id="install-section">
       <h2>Install</h2>
-      <p class="lead">Exactly what goes in your game folder when you save. It changes as you pick.</p>
+      <p class="lead">What goes in your game folder when you save.</p>
       <div class="panel brand">
         <ul id="plan" class="chosen plan" aria-live="polite"></ul>
         <p id="plan-empty" class="hint" hidden>Nothing picked yet, so there is nothing to install. Pick a filter above first; with Adaptive Filtering, press Use on a filter and then Apply.</p>
@@ -381,6 +383,7 @@
         <div id="about-status" class="status" role="status" aria-live="polite"></div>
         <p class="hint" id="about-last"></p>
       </div>
+      <p class="hint about-legal">PoE2 Filters by Mohamed Moheyeldin · poe2filters.com · Code: Apache 2.0 · Adaptive engine: all rights reserved · Filters: CC BY 4.0<br>Path of Exile is a trademark of Grinding Gear Games. This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</p>
     </section>
 
     <section data-page="settings" class="sec" id="settings-save">
@@ -401,15 +404,14 @@
     <nav class="foot-nav" aria-label="Links">
       <a href="#" data-link="/">poe2filters.com</a>
       <a href="#" data-link="/guide">Install guide</a>
+      <a href="#" data-link="/adaptive">Adaptive Filtering</a>
       <a href="#" data-link="/about#credits">Credits</a>
+      <a href="#" data-link="/licensing">Licenses</a>
       <a href="#" data-link="/privacy">Privacy</a>
       <a href="mailto:contact@poe2filters.com" id="contact-link">Contact</a>
       <a href="#" data-link="github">GitHub</a>
     </nav>
-    <p>Every filter here updates by itself. poe2filters.com does its best to keep every filter up to date, and new filters keep being added. Free for every player, made by a PoE2 player who loves the game.</p>
-    <p>PoE2 Filters by Mohamed Moheyeldin · poe2filters.com · Code: Apache 2.0 · Adaptive engine: all rights reserved · Filters: CC BY 4.0</p>
-    <p>Path of Exile is a trademark of Grinding Gear Games. This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</p>
-    <p id="footer" class="foot-small"></p>
+    <p class="foot-small">This product isn't affiliated with or endorsed by Grinding Gear Games in any way. <span id="footer"></span></p>
   </footer>
   </div>
   <!-- One action button, always in reach on the Filters page: its text follows what there is to do. -->

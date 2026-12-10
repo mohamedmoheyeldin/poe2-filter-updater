@@ -101,6 +101,8 @@ function showInstallBox() {
   const idle = syncOn() && planEmpty;
   renderAction();
   $("install-adaptive").hidden = !idle;
+  // With Adaptive Filtering on and nothing else picked there is nothing to install: the whole section goes.
+  $("install-section").hidden = idle;
   $("plan-empty").hidden = idle || !planNone;
 }
 async function renderPlan() {

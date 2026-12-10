@@ -55,7 +55,7 @@ export const GUIDE: Record<Lang, GuideText> = {
         actions: ["Get the desktop app for Linux"],
       },
       console: {
-        label: "PlayStation and Xbox", title: "Use it on PlayStation or Xbox", lead: "Consoles can't load files, so the filter goes on your pathofexile.com account and the game picks it up from there. You need a computer or phone for a few minutes.",
+        label: "PlayStation and Xbox", title: "Use it on PlayStation or Xbox", lead: "Consoles can't load files, so the filter goes on your pathofexile.com account and the game picks it up from there. You need a computer or phone for a few minutes. Console filters play the game's built-in sounds only: custom sounds are files on a PC, and a console has nowhere to put them.",
         steps: [
           ["1. Copy the filter", "Open your filter in the [editor](/editor) (or press **Customize it** on any filter), then **Export** › **For Xbox or PlayStation** › **Copy the filter text**."],
           ["2. Paste it on pathofexile.com", "Sign in at [pathofexile.com](https://www.pathofexile.com) with the account linked to your console (link it once under **Manage Account** › **Secondary Login**). Open your profile's **Item Filters** tab, create a filter for Path of Exile 2, paste and save."],
@@ -117,7 +117,7 @@ export const GUIDE: Record<Lang, GuideText> = {
         actions: ["Baixar o app para Linux"],
       },
       console: {
-        label: "PlayStation e Xbox", title: "Usar no PlayStation ou Xbox", lead: "Consoles não carregam arquivos, então o filtro vai para sua conta do pathofexile.com e o jogo pega de lá. Você precisa de um computador ou celular por alguns minutos.",
+        label: "PlayStation e Xbox", title: "Usar no PlayStation ou Xbox", lead: "Consoles não carregam arquivos, então o filtro vai para sua conta do pathofexile.com e o jogo pega de lá. Você precisa de um computador ou celular por alguns minutos. No console, o filtro toca só os sons que já vêm no jogo: sons personalizados são arquivos no PC, e o console não tem onde guardá-los.",
         steps: [
           ["1. Copie o filtro", "Abra seu filtro no [editor](/editor) (ou aperte **Customize it** em qualquer filtro), depois **Export** › **For Xbox or PlayStation** › **Copy the filter text**."],
           ["2. Cole no pathofexile.com", "Entre no [pathofexile.com](https://www.pathofexile.com) com a conta ligada ao seu console (ligue uma vez em **Manage Account** › **Secondary Login**). Abra a aba **Item Filters** do seu perfil, crie um filtro para Path of Exile 2, cole e salve."],
@@ -179,7 +179,7 @@ export const GUIDE: Record<Lang, GuideText> = {
         actions: ["Descargar la app para Linux"],
       },
       console: {
-        label: "PlayStation y Xbox", title: "Usarlo en PlayStation o Xbox", lead: "Las consolas no cargan archivos, así que el filtro va a tu cuenta de pathofexile.com y el juego lo toma de ahí. Necesitas un ordenador o un móvil unos minutos.",
+        label: "PlayStation y Xbox", title: "Usarlo en PlayStation o Xbox", lead: "Las consolas no cargan archivos, así que el filtro va a tu cuenta de pathofexile.com y el juego lo toma de ahí. Necesitas un ordenador o un móvil unos minutos. En consola, el filtro usa solo los sonidos incluidos en el juego: los sonidos personalizados son archivos en un PC, y la consola no tiene dónde guardarlos.",
         steps: [
           ["1. Copia el filtro", "Abre tu filtro en el [editor](/editor) (o pulsa **Customize it** en cualquier filtro), luego **Export** › **For Xbox or PlayStation** › **Copy the filter text**."],
           ["2. Pégalo en pathofexile.com", "Inicia sesión en [pathofexile.com](https://www.pathofexile.com) con la cuenta vinculada a tu consola (vincúlala una vez en **Manage Account** › **Secondary Login**). Abre la pestaña **Item Filters** de tu perfil, crea un filtro para Path of Exile 2, pega y guarda."],
@@ -241,7 +241,7 @@ export const GUIDE: Record<Lang, GuideText> = {
         actions: ["Desktop-App für Linux holen"],
       },
       console: {
-        label: "PlayStation und Xbox", title: "Auf PlayStation oder Xbox nutzen", lead: "Konsolen können keine Dateien laden, also kommt der Filter in dein pathofexile.com-Konto, und das Spiel holt ihn von dort. Du brauchst ein paar Minuten einen Computer oder ein Handy.",
+        label: "PlayStation und Xbox", title: "Auf PlayStation oder Xbox nutzen", lead: "Konsolen können keine Dateien laden, also kommt der Filter in dein pathofexile.com-Konto, und das Spiel holt ihn von dort. Du brauchst ein paar Minuten einen Computer oder ein Handy. Auf Konsole spielt der Filter nur die im Spiel eingebauten Sounds: Eigene Sounds sind Dateien auf einem PC, und eine Konsole hat keinen Platz dafür.",
         steps: [
           ["1. Filter kopieren", "Öffne deinen Filter im [Editor](/editor) (oder klick bei einem beliebigen Filter auf **Customize it**), dann **Export** › **For Xbox or PlayStation** › **Copy the filter text**."],
           ["2. Auf pathofexile.com einfügen", "Melde dich auf [pathofexile.com](https://www.pathofexile.com) mit dem Konto an, das mit deiner Konsole verknüpft ist (einmal unter **Manage Account** › **Secondary Login** verknüpfen). Öffne in deinem Profil den Tab **Item Filters**, leg einen Filter für Path of Exile 2 an, füge ein und speichere."],
@@ -303,7 +303,7 @@ export const GUIDE: Record<Lang, GuideText> = {
         actions: ["Скачать приложение для Linux"],
       },
       console: {
-        label: "PlayStation и Xbox", title: "На PlayStation или Xbox", lead: "Консоли не умеют загружать файлы, поэтому фильтр добавляется в аккаунт на pathofexile.com, и игра берёт его оттуда. Понадобится компьютер или телефон на пару минут.",
+        label: "PlayStation и Xbox", title: "На PlayStation или Xbox", lead: "Консоли не умеют загружать файлы, поэтому фильтр добавляется в аккаунт на pathofexile.com, и игра берёт его оттуда. Понадобится компьютер или телефон на пару минут. На консоли фильтр использует только встроенные звуки игры: свои звуки это файлы на ПК, а на консоли их некуда положить.",
         steps: [
           ["1. Скопируйте фильтр", "Откройте фильтр в [редакторе](/editor) (или нажмите **Customize it** у любого фильтра), затем **Export** › **For Xbox or PlayStation** › **Copy the filter text**."],
           ["2. Вставьте его на pathofexile.com", "Войдите на [pathofexile.com](https://www.pathofexile.com) с аккаунтом, привязанным к консоли (привяжите один раз в **Manage Account** › **Secondary Login**). Откройте вкладку **Item Filters** в профиле, создайте фильтр для Path of Exile 2, вставьте текст и сохраните."],
@@ -365,7 +365,7 @@ export const GUIDE: Record<Lang, GuideText> = {
         actions: ["Linux용 데스크톱 앱 받기"],
       },
       console: {
-        label: "플레이스테이션과 Xbox", title: "플레이스테이션이나 Xbox에서 쓰기", lead: "콘솔은 파일을 불러올 수 없어서, 필터를 pathofexile.com 계정에 올리면 게임이 거기서 가져와요. 몇 분간 컴퓨터나 휴대폰이 필요해요.",
+        label: "플레이스테이션과 Xbox", title: "플레이스테이션이나 Xbox에서 쓰기", lead: "콘솔은 파일을 불러올 수 없어서, 필터를 pathofexile.com 계정에 올리면 게임이 거기서 가져와요. 몇 분간 컴퓨터나 휴대폰이 필요해요. 콘솔에서는 게임에 내장된 사운드만 나와요. 커스텀 사운드는 PC에 두는 파일이라 콘솔에는 둘 곳이 없어요.",
         steps: [
           ["1. 필터 복사하기", "[편집기](/editor)에서 필터를 열고(또는 아무 필터에서 **Customize it**을 누르고) **Export** › **For Xbox or PlayStation** › **Copy the filter text**를 누르세요."],
           ["2. pathofexile.com에 붙여 넣기", "콘솔과 연결된 계정으로 [pathofexile.com](https://www.pathofexile.com)에 로그인하세요(**Manage Account** › **Secondary Login**에서 한 번만 연결). 프로필의 **Item Filters** 탭을 열고, 패스 오브 엑자일 2용 필터를 만들어 붙여 넣고 저장하세요."],
