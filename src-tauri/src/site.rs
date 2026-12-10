@@ -642,6 +642,15 @@ mod tests {
         // The loose copies and whatever no filter uses go; a player's own file in the folder stays.
         assert_eq!(remove_unused_sounds(&dir), ["p2f-forge-a-2.mp3", "p2f-forge-a.mp3", "p2f-forge-jackpot.mp3", "p2f-old-thing.mp3", "poe2filters-sounds/p2f-gone-one.mp3"]);
         assert!(dir.join(SOUND_DIR).join("p2f-forge-a.mp3").exists() && dir.join(SOUND_DIR).join("my-own.mp3").exists());
+        // A filter from an older version (or the installed app beside a test build) still reads
+        // its sounds from next to it: those stay while a newer file uses the folder.
+        let old = "#   Put the p2f-herald-*.mp3 files next to this filter\nShow\n    CustomAlertSoundOptional \"p2f-herald-great.mp3\" 240\n";
+        fs::write(dir.join("Other Auto.filter"), old).unwrap();
+        fs::write(dir.join("p2f-herald-great.mp3"), b"ID3").unwrap();
+        assert!(remove_unused_sounds(&dir).is_empty());
+        assert!(dir.join("p2f-herald-great.mp3").exists());
+        fs::remove_file(dir.join("Other Auto.filter")).unwrap();
+        assert_eq!(remove_unused_sounds(&dir), ["p2f-herald-great.mp3"]);
         // No filter left: the site's sounds go, and the folder too once nothing else is in it.
         fs::remove_file(dir.join("Emberforge Auto.filter")).unwrap();
         assert_eq!(remove_unused_sounds(&dir).len(), 3);
