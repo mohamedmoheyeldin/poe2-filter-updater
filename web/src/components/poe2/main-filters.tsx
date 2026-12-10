@@ -122,7 +122,7 @@ export function MainOptions({ m, choice, onChange, onClose }: { m: Main; choice:
     } catch { flash("The download didn't work. Try again in a moment."); } finally { setBusy(false); }
   };
   // The link carries the whole choice. With Auto, "&auto=1" tells the desktop app to keep its strictness matched.
-  const editorLink = async () => `${location.origin}/editor#f=${await shareCode(name, mainRecipe({ ...choice, level: AUTO_LEVELS.maps }))}${auto ? "&auto=1" : ""}`;
+  const editorLink = async () => `${location.origin}/editor#f=${await shareCode(name, mainRecipe({ ...choice, level: AUTO_LEVELS.maps }))}${auto ? `&auto=1${!ns && !choice.library && !choice.pack ? `&look=${encodeURIComponent(choice.look)}&cls=${encodeURIComponent(choice.cls ?? "")}` : ""}` : ""}`;
   const customize = async () => { location.href = await editorLink(); };
   const copy = async () => {
     const url = await editorLink();
@@ -155,8 +155,8 @@ export function MainOptions({ m, choice, onChange, onClose }: { m: Main; choice:
               options={styles.filter((s) => s !== "NORMAL").map((s) => ({ value: s, label: styleName(s) }))} /></label>
         ) : <>
           <label className="flex flex-col gap-1 text-start"><span className="sp-label-inline">Your class</span>
-            <Picker label="Your class" value={choice.cls ?? ""} placeholder="Any class" onChange={(v) => onChange({ cls: v })}
-              options={[...Object.keys(CLASS_WEAPONS).map((c) => ({ value: c, label: c, hint: CLASS_WEAPONS[c].slice(0, 3).join(", ") })), ...CLASSES_SOON.map((c) => ({ value: c, label: c, hint: SOON_TEXT, disabled: true }))]} /></label>
+            <Picker label="Your class" value={choice.cls ?? ""} placeholder={auto ? "LootSync (Auto): from the game" : "Any class"} onChange={(v) => onChange({ cls: v })}
+              options={[...(auto ? [{ value: "all", label: "Any class", hint: "No class rules" }] : []), ...Object.keys(CLASS_WEAPONS).map((c) => ({ value: c, label: c, hint: CLASS_WEAPONS[c].slice(0, 3).join(", ") })), ...CLASSES_SOON.map((c) => ({ value: c, label: c, hint: SOON_TEXT, disabled: true }))]} /></label>
           <label className="flex flex-col gap-1 text-start"><span className="sp-label-inline">Sounds</span>
             <Picker label="Sounds" value={choice.library ?? ""} placeholder={`This look's own${t ? ` (${libraryById(defaultLibrary(t))?.name ?? ""})` : ""}`} onChange={(v) => onChange({ lib: v })}
               options={[{ value: "none", label: "The game's alerts only" }, ...SOUND_LIBRARY.map((p) => ({ value: p.id, label: p.name, hint: p.text }))]} /></label>
@@ -171,7 +171,7 @@ export function MainOptions({ m, choice, onChange, onClose }: { m: Main; choice:
       {auto && (
         <p className="mx-auto max-w-3xl text-center text-sm text-secondary">
           <b>Auto strictness is <a className="underline hover:text-primary" href="/lootsync">LootSync</a></b>, in the free desktop app: it loads {levelName(AUTO_LEVELS.campaign)} in the campaign and {levelName(AUTO_LEVELS.maps)} from maps on (both can be changed in the app), and you press the reload button in the game's options once each time.{" "}
-          {ns ? "In the app, pick NeverSink's filter under Settings, LootSync." : "Copy the link and paste it in the app."} Without the app, Download gives you the {levelName(level)} file, or pick a strictness above.
+          {ns ? "In the app, pick NeverSink's filter under Settings, LootSync." : "Copy the link and paste it in the app."}{!ns && !choice.cls ? " Your class is read from the game too, the first time your character levels up; pick Any class to leave class rules out." : ""} Without the app, Download gives you the {levelName(level)} file, or pick a strictness above.
         </p>
       )}
       <div className="flex flex-wrap items-center justify-center gap-2">

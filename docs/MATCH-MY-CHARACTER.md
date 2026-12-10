@@ -88,3 +88,11 @@ Players see this feature as "LootSync" everywhere: the page /lootsync (translate
 the home page, /filters, /desktop and the guide's FAQ), the app's Settings panel and the card on the app's Filters page.
 "Match my character" remains only in code names (matcher.rs, match_* commands). When a Switch file changes, the app's
 window also shows the reload message (Status.reload_at) for players whose notifications are off.
+
+## Level-up line confirmed (2026-12-09, real install)
+
+A new Sorceress reaching level 2 wrote: `[INFO Client 31484] : <name> (Sorceress) is now level 2`. Same format as PoE1, so
+the parser was right. Nothing names the character or class at login or on entering an area: a character is unknown until its
+first level-up in the part of the log the app reads (the last 1 MB at start). "[SCENE] Set Source" also fires for menus
+("Act 1", "(unknown)"), so areas come from "Generating level" lines only. Links copied with LootSync from a plain site look
+carry `&look=<id>&cls=<class>`: empty class means "from the game", `all` means every class.

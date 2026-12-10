@@ -212,8 +212,10 @@ pub fn parse(line: &str) -> Option<Event> {
     }
     if let Some(rest) = msg.strip_prefix("[SCENE] Set Source [") {
         let name = rest.strip_suffix(']')?;
-        if name.is_empty() || name.starts_with('(') {
-            return None; // "(null)", "(unknown)": between areas
+        // "(null)", "(unknown)": between areas or a panel is open. "Act 1": the world map.
+        let act = name.strip_prefix("Act ").is_some_and(|n| n.chars().all(|c| c.is_ascii_digit()));
+        if name.is_empty() || name.starts_with('(') || act {
+            return None;
         }
         return Some(Event::AreaName(name.to_string()));
     }
@@ -638,6 +640,17 @@ mod tests {
         assert_eq!(parse(scene), Some(Event::AreaName("Bloodreaver Manor Hideout".into())));
         assert_eq!(parse("2026/12/05 14:29:04 23320500 7fbd1225 [INFO Client 25088] [SCENE] Set Source [(null)]"), None);
         assert_eq!(parse("2026/12/05 14:28:57 23313531 2627f9e2 [WARN Client 25088] [TEXTURE] Insufficient VRAM"), None);
+    }
+
+    /// The exact lines a real install wrote (2026-12-09): a new Sorceress reaching level 2.
+    #[test]
+    fn reads_a_real_poe2_level_up() {
+        let up = "2026/12/09 19:54:31 42847406 3ef23348 [INFO Client 31484] : demotgdfgdgdgdg (Sorceress) is now level 2";
+        assert_eq!(parse(up), Some(Event::LevelUp { name: "demotgdfgdgdgdg".into(), class: "Sorceress".into(), level: 2 }));
+        assert_eq!(parse("2026/12/09 19:50:46 42622484 7fbd1225 [INFO Client 31484] [SCENE] Set Source [Act 1]"), None);
+        assert_eq!(parse("2026/12/09 19:50:45 42621031 7fbd1225 [INFO Client 31484] [SCENE] Set Source [(unknown)]"), None);
+        let area = r#"2026/12/09 19:50:21 42596734 2caa22f9 [DEBUG Client 31484] Generating level 1 area "G1_1" with seed 1460160589"#;
+        assert_eq!(parse(area), Some(Event::Area { level: 1, id: "G1_1".into() }));
     }
 
     #[test]

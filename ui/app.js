@@ -1038,7 +1038,11 @@ function setupSite() {
         // matched, so this turns LootSync on for it (and says so).
         if (!match) match = await invoke("match_view");
         const mode = match.settings.mode === "off" ? "switch" : match.settings.mode;
-        await saveMatch({ mode, look: `code:${c.code}` });
+        // A plain site look travels by its id, so the class can come from the game ("" = from the
+        // game, "all" = every class); anything customized travels as the whole recipe.
+        const look = /[#&?]look=([a-z0-9-]{1,60})(?:&|$)/.exec(text);
+        const cls = /[#&?]cls=([A-Za-z]{0,20})(?:&|$)/.exec(text);
+        await saveMatch(look ? { mode, look: look[1], class: cls ? cls[1] : "" } : { mode, look: `code:${c.code}` });
         siteMsg("own-status", `“${c.name}” now follows your character: its strictness changes as you level. This turned on LootSync, which reads the game's log file to see your level. Change it or turn it off in Settings.`, "ok");
         return;
       }
