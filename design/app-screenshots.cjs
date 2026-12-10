@@ -17,9 +17,9 @@ const view = {
   version: "0.6.0", release: "Beta V4", repo: "NeverSinkDev/NeverSink-Filter-for-PoE2",
   catalog: { styles, levels: names.map((n,i)=>({level:i,name:n})) },
   folders: [{ path: "C:\\Users\\Exile\\Documents\\My Games\\Path of Exile 2", exists: true }],
-  settings: { styles: ["(STYLE) DARKMODE"], levels: [1,3], folder: null, schedule: "daily", notify: true, keep_edits: true, keep_running: true,
+  settings: { styles: [], levels: [1,3], folder: null, schedule: "daily", notify: true, keep_edits: true, keep_running: true,
     site: [{ id: "flt_1", name: "Emberforge Strict", by: "poe2filters.com" }, { id: "code:1", name: "My Witch Leveling", by: "You", code: "x" }] },
-  state: { installed: ["NeverSink's filter 2 - 1-REGULAR (darkmode).filter","NeverSink's filter 2 - 3-STRICT (darkmode).filter"],
+  state: { installed: [],
     site: { flt_1: { file: "Emberforge Strict.filter", name: "Emberforge Strict", rev: "", sha: "" } },
     last_check: now-600, last_result: "3 filters up to date", last_ok: true, commit: "a1b2c3d4e5",
     changes: [{ title: "VERSION 0.10.4a", lines: ["New uniques from the latest patch are tiered.", "Fixed: some quest items were hidden on Strict.", "Exalted Orbs now play the louder drop sound."] }] },
@@ -43,9 +43,7 @@ const site = { items: [
           seen: { character: "Exile", shown_class: "Invoker", class: "Monk", level: 66, area_level: 66, area_id: "MapCrypt", area_name: "Crypt", names: ["Exile"] } } },
       install_plan: { filters: [
         { file: "Emberforge Strict", site_name: "Emberforge Strict", installed: true },
-        { file: "My Witch Leveling", site_name: "My Witch Leveling", installed: false },
-        { file: "NeverSink's filter 2 - 1-REGULAR (darkmode)", site_name: null, installed: true },
-        { file: "NeverSink's filter 2 - 3-STRICT (darkmode)", site_name: null, installed: true }], remove: [] } };
+        { file: "My Witch Leveling", site_name: "My Witch Leveling", installed: false }], remove: [] } };
     window.__TAURI__ = { core: { invoke: async (c, a) => { if (c === "site_browse") return { items: site.items.filter((f) => f.source === a.source), more: a.source === "poe2filters" }; if (c in res) return res[c]; throw new Error("x"); } }, event: { listen: async () => () => {} }, window: { getCurrentWindow: () => ({ minimize(){}, toggleMaximize(){}, close(){}, startDragging(){}, onResized: async()=>()=>{}, isMaximized: async()=>false }) } };
   }, [view, site]);
   p.on('pageerror', e => console.log('ERR', e.message));

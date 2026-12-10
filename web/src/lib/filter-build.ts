@@ -5,7 +5,7 @@
  */
 import type { Recipe } from "@filter/recipe";
 import type { PriceSheet } from "@filter/prices";
-import { NEVERSINK_LOOK, TEMPLATES, templateById } from "@filter/template";
+import { TEMPLATES, templateById } from "@filter/template";
 import { publicFetch } from "@/lib/site-info";
 
 const bases = new Map<string, Promise<string>>();
@@ -25,8 +25,7 @@ export function loadBase(level: number, style: string): Promise<string> {
 /** The recipe a filter is drawn with: its own look, or the look picked on the page ("" keeps its own). */
 export function withLook(recipe: Recipe, source: string | undefined, look: string): Recipe {
   if (look) return { ...recipe, look: { ...(recipe.look ?? {}), id: look } };
-  // NeverSink's own filters have no look in their recipe: they keep NeverSink's.
-  if (!recipe.look && source === "neversink") return { ...recipe, look: { id: NEVERSINK_LOOK } };
+  void source;
   return recipe;
 }
 
@@ -53,10 +52,10 @@ function todaysPrices(): Promise<PriceSheet | null> {
   return pricesOnce;
 }
 
-export const lookName = (id: string | undefined) => (id === NEVERSINK_LOOK ? "NeverSink's look" : templateById(id)?.name ?? "");
-export const hasLook = (id: string) => id === NEVERSINK_LOOK || TEMPLATES.some((t) => t.id === id);
+export const lookName = (id: string | undefined) => templateById(id)?.name ?? "";
+export const hasLook = (id: string) => TEMPLATES.some((t) => t.id === id);
 
-/** How many changes a recipe makes on top of NeverSink's filter (the editor's count). */
+/** How many changes a recipe makes on top of the site's own filter (the editor's count). */
 export function changeCount(r: Partial<Recipe> & Record<string, unknown>): number {
   const obj = (x: unknown) => (x && typeof x === "object" ? Object.keys(x as object).length : 0);
   const tiers = Object.values((r.tiers ?? {}) as Record<string, object>).reduce((n, t) => n + obj(t), 0);

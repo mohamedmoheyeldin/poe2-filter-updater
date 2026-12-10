@@ -250,7 +250,7 @@ async function queueTierChecks(env: Env): Promise<void> {
 const FOLLOWS_PRICES =
   "source = 'poe2filters' AND status = 'live' AND recipe_json IS NOT NULL" +
   " AND COALESCE(json_extract(recipe_json, '$.look.id'), '') <> 'neversink'" +
-  " AND COALESCE(json_extract(recipe_json, '$.economy'), 'live') <> 'neversink'";
+  " AND COALESCE(json_extract(recipe_json, '$.economy'), 'live') NOT IN ('fixed', 'neversink')";
 
 /**
  * The queue's price step for one strictness: which tier each priced item lands in today, compared

@@ -19,7 +19,8 @@ export interface Env {
   DATA_ORIGIN?: string;
   GGG_CLIENT_ID: string;
   GGG_CONTACT: string;
-  NEVERSINK_REPO: string;
+  /** Tests only: stands in for a new version of the site's own rules (shared/catalog.ts). */
+  OWN_BASE_REV?: string;
   GGG_MIN_GAP_MS: string;
   ACCOUNT_FILTER_CAP_DEFAULT: string;
   TOKEN_KEY_CURRENT: string;

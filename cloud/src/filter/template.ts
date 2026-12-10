@@ -24,7 +24,8 @@ import { applyStyle, type RGBA, type Sound, type Style } from "./style";
 import { libraryById, libraryFile, slotFor, SOUND_SLOTS, type SoundSlot } from "./sound-library";
 import { ENDGAME_LEVEL } from "../shared/lists";
 
-export const NEVERSINK_LOOK = "neversink";
+/** A look id older recipes and links may still carry (a filter that is no longer offered): read as the default look. */
+export const RETIRED_LOOK = "neversink";
 export const DEFAULT_TEMPLATE = "ember";
 
 export type Group =
@@ -1255,11 +1256,11 @@ for (const t of TEMPLATES) {
   if (SIZES[t.id]) t.sizes = SIZES[t.id];
 }
 
-export const templateById = (id: string | undefined) => TEMPLATES.find((t) => t.id === (id || DEFAULT_TEMPLATE));
+export const templateById = (id: string | undefined) => TEMPLATES.find((t) => t.id === (id && id !== RETIRED_LOOK ? id : DEFAULT_TEMPLATE));
 
 /** Options on top of a look (recipe.look). */
 export interface LookOptions {
-  /** Template id, or "neversink" for NeverSink's original look. Default: the signature look. */
+  /** Template id. Default: the signature look. */
   id?: string;
   /** quiet: sounds only on S. loud: sounds on S, A and B at full volume. */
   sounds?: "quiet" | "normal" | "loud";
@@ -1301,8 +1302,10 @@ export function parseLibPick(v: string | undefined): { pack: string; slot: Sound
   return m && libraryById(m[1]) && (SOUND_SLOTS as readonly string[]).includes(m[2]) ? { pack: m[1], slot: m[2] as SoundSlot } : null;
 }
 
-export const lookId = (o: LookOptions | undefined) => (o?.id === NEVERSINK_LOOK ? NEVERSINK_LOOK : templateById(o?.id)?.id ?? DEFAULT_TEMPLATE);
-export const isOriginalLook = (o: LookOptions | undefined) => lookId(o) !== NEVERSINK_LOOK;
+// Every filter is one of the site's own looks. A recipe saved with a look that no longer exists
+// (older ones could name another author's filter) is drawn in the signature look.
+export const lookId = (o: LookOptions | undefined) => templateById(o?.id)?.id ?? DEFAULT_TEMPLATE;
+export const isOriginalLook = (_o: LookOptions | undefined) => true;
 
 // ---------------------------------------------------------------------------------------------
 // Groups and ranks, read from NeverSink's tags.
@@ -1392,7 +1395,7 @@ const readable = (c: RGBA, t?: TemplateLook): RGBA => {
 
 /** What a rule of this kind and rank plays with these options, for previews (null: silent). */
 export function soundFor(opts: LookOptions | undefined, group: Group, rank: Rank): Sound | null {
-  const t = templateById(opts?.id === NEVERSINK_LOOK ? undefined : opts?.id)!;
+  const t = templateById(lookId(opts))!;
   return lookFor(t, group, rank, opts ?? {}).sound ?? null;
 }
 
@@ -1687,10 +1690,9 @@ function growCopies(nodes: Node[]): Node[] {
   return out;
 }
 
-/** Applies a look to every rule. NeverSink's look ("neversink") leaves the rules as they are. */
+/** Applies a look to every rule. */
 export function applyTemplate(nodes: Node[], opts: LookOptions | undefined): void {
-  if (!isOriginalLook(opts)) return;
-  const t = templateById(opts?.id)!;
+  const t = templateById(lookId(opts))!;
   if (t.form?.grow) {
     const grown = growCopies(nodes);
     nodes.splice(0, nodes.length, ...grown);

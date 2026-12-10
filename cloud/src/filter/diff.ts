@@ -6,7 +6,7 @@
 import { blockText, listOf, parse, type Block } from "./parse";
 import { applyRecipe, itemTiers, tierLists, HIDDEN, USER_HIDDEN_TIER, type Recipe } from "./recipe";
 import { detectLook } from "./layout";
-import { NEVERSINK_LOOK } from "./template";
+import { DEFAULT_TEMPLATE } from "./template";
 import { readStyle, type Style } from "./style";
 import { STRICTNESS, STRICTNESS_NAMES } from "../shared/lists";
 
@@ -32,9 +32,9 @@ export function detectBase(text: string): { level: number; style: string } | nul
 const KEYS: (keyof Style)[] = ["text", "border", "bg", "size", "sound", "effect", "icon", "hide"];
 
 export function diffToRecipe(baseText: string, text: string, base: Recipe["base"]): { recipe: Recipe; notes: string[] } {
-  // A filter made here names its look: compare with NeverSink's rules drawn with that look, so the
-  // look itself doesn't count as a change. Anything else is compared with NeverSink's own look.
-  const look = detectLook(text) ?? { id: NEVERSINK_LOOK };
+  // A filter made here names its look: compare with the site's rules drawn with that look, so the
+  // look itself doesn't count as a change. Anything else is compared with the signature look.
+  const look = detectLook(text) ?? { id: DEFAULT_TEMPLATE };
   const b = parse(applyRecipe(baseText, { v: 1, base, look }).text);
   const t = parse(text);
   const recipe: Recipe = { v: 1, base, look };

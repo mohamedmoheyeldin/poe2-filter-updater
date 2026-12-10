@@ -6,7 +6,7 @@ import { sectionOf } from "../filter/layout";
 import { freshSheet, isPriceSheet, type PriceSheet } from "../filter/prices";
 import { publicFetch } from "../shared/public-fetch";
 import { mainName } from "../filter/mains";
-import { DEFAULT_TEMPLATE, isOriginalLook } from "../filter/template";
+import { DEFAULT_TEMPLATE } from "../filter/template";
 
 export interface CatalogFilter {
   key: string;
@@ -120,16 +120,10 @@ export async function api<T>(path: string, opts: { method?: string; body?: unkno
   return data;
 }
 
-const baseCache = new Map<string, string>();
+/** The base is the site's own rules, generated while the recipe is applied: nothing to download. */
 export async function loadBase(level: number, style: string): Promise<void> {
   const key = `${level}|${style}`;
-  let text = baseCache.get(key);
-  if (text === undefined) {
-    const res = await publicFetch(`/api/editor/base?level=${level}&style=${encodeURIComponent(style)}`, (p) => fetchRetry(p, { credentials: "same-origin" }));
-    if (!res.ok) throw new Error(((await res.json().catch(() => ({}))) as { error?: { message: string } }).error?.message ?? "Couldn't load the base filter");
-    text = await res.text();
-    baseCache.set(key, text);
-  }
+  const text = "# poe2filters.com";
   S.baseText = text;
   S.baseKey = key;
   lookedKey = "";
@@ -411,9 +405,7 @@ export async function decodeRecipe(code: string): Promise<{ name: string; recipe
 }
 
 export function baseLabel(r: Recipe): string {
-  if (isOriginalLook(r.look)) return autoName(r);
-  const f = S.catalog?.filters.find((x) => x.level === r.base.level && x.style === r.base.style);
-  return f ? f.default_name : `NeverSink ${r.base.level} (${r.base.style})`;
+  return autoName(r);
 }
 
 export function changeCount(r: Recipe): number {

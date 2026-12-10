@@ -17,7 +17,7 @@ import { href, t } from "@/i18n";
 import { HOME } from "@/i18n/home";
 import { UI } from "@/i18n/ui";
 import { STRICTNESS, STRICTNESS_NAMES } from "@shared/lists";
-import { DEFAULT_TEMPLATE, FAMILIES, NEVERSINK_LOOK, TEMPLATES } from "@filter/template";
+import { DEFAULT_TEMPLATE, FAMILIES, TEMPLATES } from "@filter/template";
 import { AutoSwitch } from "@/components/poe2/auto-switch";
 import { AUTO_SWITCH } from "@/i18n/auto-switch";
 import { AUTO_LEVELS } from "@filter/mains";
@@ -172,7 +172,6 @@ export default function Home() {
                   {TEMPLATES.filter((t) => t.family === f.id).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
                 </optgroup>
               ))}
-              <optgroup label={T.nsGroup}><option value={NEVERSINK_LOOK}>{T.nsLook}</option></optgroup>
             </select>
           </label>
           <StageChoice value={stage} onChange={setStage} />

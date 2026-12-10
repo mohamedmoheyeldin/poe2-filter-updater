@@ -8,7 +8,7 @@
  * - otherwise                         -> create
  * - a create that would pass the account's filter cap -> "cap" error instead of a call
  */
-import type { CatalogEntry } from "../github/catalog";
+import type { CatalogEntry } from "../shared/catalog";
 import type { AccountFilter } from "../ggg/filters";
 
 export interface SelectionRow {
