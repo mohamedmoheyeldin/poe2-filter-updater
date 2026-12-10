@@ -69,3 +69,38 @@ Dated. **Open** items need Mohamed's answer; nothing irreversible is decided wit
    - Downloads are counted in `download_days` (one row per person per day, hashed IP) rather than one aggregated count per filter per day.
 6. **Queues:** the Worker already uses Cloudflare Queues (release download in parts, sync jobs, rebases). Plan section 3 says no queues unless needed: they're needed because a release has more files than one invocation may fetch. Keep?
 7. **Editor:** the plan's section 9 asks for CodeMirror 6 with the preview beside it; the current editor follows poe2filter.com's tabbed layout (your earlier direction). Add a CodeMirror "raw" mode inside it (planned "raw mode"), or replace the editor?
+
+## Project health pass (2026-12-10)
+
+- **Dependabot, not Renovate.** Dependabot was already set up, needs no extra app or account on
+  the repository, covers npm, Cargo and GitHub Actions, groups minor/patch updates, and its
+  security updates come from the same GitHub advisory data the repository already uses.
+  Renovate's extras (a dependency dashboard, finer schedules, lock-file maintenance) aren't worth
+  a second bot with write access for a project of this size. Revisit if the weekly pull requests
+  become noisy.
+- **Auto-merge is a small workflow, not GitHub's auto-merge setting.** GitHub's own auto-merge
+  merges at once on a branch without required checks, which `dev` didn't have. The workflow
+  (`dependabot-automerge.yml`) checks every check run itself and only merges Dependabot's
+  minor/patch groups into `dev`. Majors always wait.
+- **Actions are pinned to a commit**, with the version in a comment. A moved tag can't change what
+  runs; Dependabot moves the pin. Three actions that have not run in this repository yet
+  (upload-artifact in new places, download-artifact, SignPath's) keep their version tag until
+  their first run shows the commit.
+- **Pull requests don't do the optimized app build.** It took about two and a half minutes per
+  system and found nothing the tests didn't. It still runs on `main`, on "Run workflow", and in
+  the Release workflow before anything ships.
+- **Lighthouse budgets start from today's scores** (performance minus 8 points of noise
+  allowance) and only go up. Lowering one needs a line here saying why.
+- **The preview's loot labels are outside the accessibility checks** (colors and the 24px target
+  size): they copy how the game draws labels.
+- **The updater is tested with a local feed and throwaway keys** (`scripts/updater-selftest.sh`),
+  on Linux, automatically. Never with a public release. Windows and macOS get a short hand check
+  with a draft release before a version ships (`RELEASE.md`).
+- **Release downloads** (Eldin, 2026-12-10): the site, README and release notes offer `.exe`,
+  `.dmg`, `.AppImage` and `.deb`. The `.rpm` is no longer built: an `.rpm` install could never
+  update itself, it only showed a notice. The `.msi` is still built and attached as an
+  update-only file, because apps installed from it update with it; it can go once a Windows test
+  shows the `.exe` installer takes over an `.msi` install cleanly.
+- **Log samples**: real Client.txt parts are committed only after `scripts/anonymize-client-log.mjs`
+  and a read-through. Modeled samples are marked `modeled-` and are replaced when a real line
+  for the same case is captured.
