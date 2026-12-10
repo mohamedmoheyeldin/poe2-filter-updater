@@ -1,8 +1,8 @@
 # Website v2: filter editor (branch `dev`, formerly `website-v2`)
 
 Goal: a free filter editor on poe2filters.com that looks and works at least as well as
-poe2filter.com and FilterBlade, built on NeverSink's filters, with every feature kept up to date
-automatically when NeverSink releases.
+poe2filter.com and FilterBlade, built on the base filter, with every feature kept up to date
+automatically when the rules change.
 
 Sources used:
 - **poe2filter.com:** the owner's screenshots of every tab and dialog, and the site's own help
@@ -35,19 +35,19 @@ Status: ✅ done · 🟡 partial · ⬜ to do · ❓ needs a decision from the o
 
 | Feature | Status |
 |---|---|
-| "Select where you are in the game": Campaign (level 1), Interludes (55), Progressing Maps (70), Early Endgame (80), Late Endgame (90+), Very Late Endgame (95+). Tiles with art: ours are drawn, not game screenshots. Each maps to a NeverSink strictness | ✅ |
-| Game mode & economy: League / Hardcore / SSF checkboxes. NeverSink ships no HC/SSF variants; SSF lowers the strictness one step | 🟡 (SSF done; no Hardcore option, NeverSink has no HC version) |
+| "Select where you are in the game": Campaign (level 1), Interludes (55), Progressing Maps (70), Early Endgame (80), Late Endgame (90+), Very Late Endgame (95+). Tiles with art: ours are drawn, not game screenshots. Each maps to a the base filter strictness | ✅ |
+| Game mode & economy: League / Hardcore / SSF checkboxes. the base filter ships no HC/SSF variants; SSF lowers the strictness one step | 🟡 (SSF done; no Hardcore option, the base filter has no HC version) |
 | Text under the tiles describing what the preset does | ✅ |
 | Customize Styles: live label strip on a ground (top currency, uniques, gear, gold), "Change top-tier label styles", "Transparent gold" | ✅ |
 | Tiered label styles: Label colors (Default / Accent, neutral / Accent, tiered), Label sizes (Default / Larger / Increasing), Starting tier slider, Default size slider | ✅ |
 | Select your class: Warrior, Mercenary, Ranger, Huntress, Monk, Witch, Sorceress, Druid. During the campaign it hides normal and magic weapons the class can't use (our own drawn emblems, not portraits) | ✅ |
-| NeverSink style (Normal, Dark Mode, Vaal, …) | ✅ (moves to Presets) |
+| the base filter style (Normal, Dark Mode, Vaal, …) | ✅ (moves to Presets) |
 
 ## 3. Rules tab
 
 | Feature | Status |
 |---|---|
-| Every NeverSink section with show/hide per rule, grouped like the filter | ✅ (with section chips and per-rule look editing) |
+| Every the base filter section with show/hide per rule, grouped like the filter | ✅ (with section chips and per-rule look editing) |
 | Per-rule tutorial and explainer | 🟡 (one explainer for the tab) |
 | Ctrl-click a rule title to jump to it in Filter Output | ✅ |
 
@@ -56,14 +56,14 @@ Status: ✅ done · 🟡 partial · ⬜ to do · ❓ needs a decision from the o
 | Feature | Status |
 |---|---|
 | Sub-tabs: Currency, Uniques, Chance Bases, Gear Bases, Jewelry Bases, Items, Mods | ✅ (Currency, Uniques, Chance Bases, Gear Bases, Jewelry Bases, Items; Mods ⬜) |
-| Columns S (purple) · A (red) · B (orange) · C (yellow) · D (white) · E (visible) · F (hidden), colored header bars (ranked from NeverSink's own importance tags) | ✅ (no price thresholds yet, see §9) |
+| Columns S (purple) · A (red) · B (orange) · C (yellow) · D (white) · E (visible) · F (hidden), colored header bars (ranked from the base's own importance tags) | ✅ (no price thresholds yet, see §9) |
 | Items grouped by category inside each column (Currency, Ancient Runes, Delirium, Omens, …) | ✅ |
 | Drag and drop between tiers; ↺ to undo one item; "Reset changed tiers" / "Reset all changed tiers" | ✅ (also tap-to-move on phones) |
 | Search ("Find an item") | ✅ |
 | Explainer per sub-tab | ✅ |
 | Category filter ("Currency types: Common"), Uniques "Always group by base type", Gear "Item class", "Simulate area level" | 🟡 (Category filter done) |
 | Economy selector (League / HC / Standard) and price thresholds per tier ❓ | ⬜ needs price data (§9) |
-| Mods tier list (Perfect / Good / Neutral / Bad) | ⬜ only where NeverSink tags mods |
+| Mods tier list (Perfect / Good / Neutral / Bad) | ⬜ only where the base filter tags mods |
 
 ## 5. Custom Rules tab
 
@@ -112,16 +112,16 @@ Status: ✅ done · 🟡 partial · ⬜ to do · ❓ needs a decision from the o
 | Select game folder → Save to file directly into `Documents/My Games/Path of Exile 2` (Chrome/Edge folder access), remembered | ✅ (Chrome/Edge; Download elsewhere) |
 | Copy to clipboard | ✅ |
 | Log in to sync (our GGG OAuth; demo until GGG approves): keeps the filter on the PoE account, also for consoles | ✅ |
-| Auto-update after NeverSink releases (FilterBlade: Patreon only) | ✅ free for everyone |
+| Auto-update after the rules change (FilterBlade: Patreon only) | ✅ free for everyone |
 | Share link; import from link, clipboard or file | ✅ |
-| Import a `.filter` file built on NeverSink: we work out your tier moves and look changes | ✅ |
+| Import a `.filter` file built on the base filter: we work out your tier moves and look changes | ✅ |
 | Price data (in-game exchange / trade values every few hours) for tier thresholds and tooltips | ❓ needs a third-party price source (e.g. poe2scout or poe.ninja): owner decides |
 
 ## 10. Other
 
 | Feature | Status |
 |---|---|
-| Changelog tab: NeverSink release notes, plus which items moved tiers in the new release | ✅ ("What moved" compares the two newest stored releases) |
+| Changelog tab: rule updates notes, plus which items moved tiers in the new release | ✅ ("What moved" compares the two newest stored releases) |
 | Version history: restorable copies saved on download, save to file, publish, or by hand | ✅ (in this browser, 30 per filter) |
 | First visit: three questions (stage, class, look), then the Preview | ✅ |
 | Admin panel (`/admin`): sources (pause, check now, history, add a URL source), reports queue, numbers | ✅ (testers named in `ADMIN_TESTERS`) |

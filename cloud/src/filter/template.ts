@@ -1,17 +1,17 @@
 /**
  * poe2filters.com's own looks ("templates"). Every filter made on the site (editor filters, the
  * filters the site lists itself, community filters) is drawn with one of these unless the player
- * picks "NeverSink's original look".
+ * picks "the base's original look".
  *
  * What comes from where, honestly:
- *   - Which items exist, the rules that find them and the tier each item is in: NeverSink's filter
- *     (MIT license), re-read on every NeverSink release. Tiering data stays NeverSink's.
+ *   - Which items exist, the rules that find them and the tier each item is in: the base filter
+ *     (MIT license), re-read on every new version of the rules. Tiering data stays the base's.
  *   - How everything looks and sounds: ours. Every color, label size, beam, minimap icon and alert
  *     sound is replaced from the tables below, the rule tags are rewritten into our own vocabulary,
  *     and the file gets our own header, section layout, contents and credits (see finishFile).
  *
  * How a rule is restyled: each rule gets a *group* (currency, uniques, maps...) and a *rank*
- * (S best .. E least, F hidden) from NeverSink's tags, and the template decides the look for that
+ * (S best .. E least, F hidden) from the rule tags, and the template decides the look for that
  * pair. Properties are only replaced where the rule already sets them (so rules that add a border
  * on top of an earlier match, with Continue, keep working); beams, icons and sounds are added to
  * S and A ranks and trimmed from the lowest ranks by the template's own rules.
@@ -1335,9 +1335,9 @@ export const lookId = (o: LookOptions | undefined) => templateById(o?.id)?.id ??
 export const isOriginalLook = (_o: LookOptions | undefined) => true;
 
 // ---------------------------------------------------------------------------------------------
-// Groups and ranks, read from NeverSink's tags.
+// Groups and ranks, read from the rule tags.
 
-/** NeverSink's style tag ("!currency_a") and importance tags ("%D7"), if the rule still has them. */
+/** the rule style tag ("!currency_a") and importance tags ("%D7"), if the rule still has them. */
 const styleTag = (rest: string) => /!([a-z]+)_([a-z0-9]+)/.exec(rest);
 
 export function groupOf(b: Block): Group {
@@ -1364,7 +1364,7 @@ export function groupOf(b: Block): Group {
 }
 
 /**
- * How important a rule is: S (best) .. E, F for hidden. NeverSink's letter tiers keep their letter;
+ * How important a rule is: S (best) .. E, F for hidden. the base letter tiers keep their letter;
  * "!apex_stier" is S; otherwise his highlight level ("%D7", "%H8") gives the rank.
  */
 export function rankOf(b: Block): Rank {
@@ -1378,7 +1378,7 @@ export function rankOf(b: Block): Rank {
     const n = Number(m[1]);
     return n >= 8 ? "A" : n === 7 ? "B" : n === 6 ? "C" : n === 5 ? "D" : "E";
   }
-  // No tag: judge from the look NeverSink gave it.
+  // No tag: judge from the look the rule has.
   const has = (kw: string) => findLine(b, kw) >= 0;
   const effect = b.lines[findLine(b, "PlayEffect")] ?? "";
   if (has("PlayEffect") && !/Temp/.test(effect) && has("PlayAlertSound")) return "A";
@@ -1679,7 +1679,7 @@ function restyle(b: Block, t: TemplateLook, opts: LookOptions, looks: Map<string
     }
   }
   applyStyle(b, change);
-  // Our own tags in place of NeverSink's style and highlight tags. $type/$tier stay: they are how
+  // Our own tags in place of the base's style and highlight tags. $type/$tier stay: they are how
   // the editor, imports and other tools find a rule again.
   const comment = b.rest.replace(HOUSE_HEADER, () => ` # $type->${b.type ?? ""} $tier->${b.tier ?? ""}`).replace(/\s*%[HD]\d\b/g, "").replace(/\s*![a-z]+_[a-z0-9]+\b/g, "").replace(/\s*\+(rank|group):\S+/g, "");
   b.rest = `${comment.trimEnd()} +rank:${rank} +group:${group}`;

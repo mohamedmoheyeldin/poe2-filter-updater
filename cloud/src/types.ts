@@ -94,19 +94,19 @@ export const realDeps = (): Deps => ({
 
 export type SyncReason = "release" | "selection" | "sync_now" | "retry" | "settings";
 
-/** Continue downloading a NeverSink release (split up to stay under the subrequest limit). */
+/** Continue downloading a version of the rules (split up to stay under the subrequest limit). */
 export interface ReleasePartMessage {
   kind: "release_part";
   sha: string;
 }
 
-/** Look up when NeverSink last changed each filter file (for the "Updated" tags). */
+/** Look up when each filter file last changed (for the "Updated" tags). */
 export interface FileDatesMessage {
   kind: "file_dates";
 }
 
 /**
- * Re-apply one community filter's recipe to a new NeverSink release. The queue does it in two
+ * Re-apply one community filter's recipe to a new version of the rules. The queue does it in two
  * steps, so each stays well inside the Workers CPU limit: "build" applies the recipe and stages
  * the text in R2, "finish" fingerprints and publishes it. No step means "build".
  */

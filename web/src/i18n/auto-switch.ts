@@ -5,7 +5,7 @@
  *
  * Keep it honest: the game loads a changed filter only after its reload button (tested 2026-12-09),
  * so the app switches for you and you click reload once. Never "fully automatic", and never "the
- * only tool": Exile Advisor also picks NeverSink's strictness by level.
+ * only tool": Exile Advisor also picks the base's strictness by level.
  */
 import type { Lang } from ".";
 

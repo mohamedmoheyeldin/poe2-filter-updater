@@ -69,7 +69,7 @@ export function FiltersPreview({ picked, onPick, skin, onSkin }: { picked: Filte
     if (picked) detail(picked.id).then(setPickedRecipe).catch(() => setState("error"));
   }, [picked?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // What's drawn: the picked filter, else the editor's filter, else NeverSink's Regular in the site's default look.
+  // What's drawn: the picked filter, else the editor's filter, else the base's Regular in the site's default look.
   const shown = useMemo((): { recipe: Recipe; source?: string; name: string } | null => {
     if (picked) return pickedRecipe?.recipe ? { recipe: pickedRecipe.recipe, source: picked.source, name: picked.name } : null;
     if (doc) return { recipe: doc.recipe, name: doc.name };

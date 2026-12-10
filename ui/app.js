@@ -1060,8 +1060,7 @@ function renderMatch() {
   options($("match-class"), own
     ? [["", "As the filter was made"], ["auto", auto], ["all", "Any class"], ...classes.map((c) => [c, c])]
     : [["", auto], ["all", "Any class"], ...classes.map((c) => [c, c])], !own && ms.class === "auto" ? "" : ms.class);
-  $("match-class-hint").textContent = ns ? ""
-    : (ms.class === "" && !own) || ms.class === "auto"
+  $("match-class-hint").textContent = (ms.class === "" && !own) || ms.class === "auto"
       ? "Class on LootSync (Auto): the filter follows the class you play. A new character is picked up after its first level-up; until then the filter is for any class."
       : ms.class === "all" ? "No class rules: the same filter for every class."
         : ms.class ? `Always built for a ${ms.class}, whoever you play.` : "The filter keeps the class rules it was made with.";
@@ -1079,7 +1078,7 @@ function renderMatch() {
   options($("match-character"), chars, ms.character);
 
   const lookName = look.selectedOptions[0] ? look.selectedOptions[0].textContent : "";
-  const file = match.auto_file ? `"${match.auto_file}"` : !ns && !own && lookName ? `"${lookName} Auto"` : "the filter whose name ends in Auto";
+  const file = match.auto_file ? `"${match.auto_file}"` : !own && lookName ? `"${lookName} Auto"` : "the filter whose name ends in Auto";
   const keeps = own ? (ms.class ? " It keeps the filter's own rules and changes its strictness and class rules." : " It keeps the filter's own rules and only changes its strictness.") : "";
   $("match-howto").textContent = ms.mode === "switch"
     ? `Pick ${file} once in Options > Game > Item Filter. The app keeps that file matched to your character.${keeps} ${match.reload_hint}`

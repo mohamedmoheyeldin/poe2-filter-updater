@@ -1,7 +1,7 @@
 -- Trusted filter sources, managed in the admin panel (spec "Filter sources and admin panel").
 CREATE TABLE sources (
   id              TEXT PRIMARY KEY,              -- src_xxxxxxxx
-  name            TEXT NOT NULL,                 -- "NeverSink's PoE2 filters"
+  name            TEXT NOT NULL,                 -- "the base's PoE2 filters"
   author          TEXT NOT NULL,
   type            TEXT NOT NULL,                 -- github | url | ladder
   location        TEXT NOT NULL,                 -- "owner/repo" (+ path) or a URL

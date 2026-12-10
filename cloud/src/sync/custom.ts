@@ -1,7 +1,7 @@
 /**
- * Custom filters made in the editor. Each is a recipe on top of a NeverSink filter; it's synced
- * like a NeverSink filter under the selection key "custom:<id>". Its content marker is
- * "<NeverSink blob>:<recipe hash>", so it's uploaded again when either NeverSink or the
+ * Custom filters made in the editor. Each is a recipe on top of a base filter; it's synced
+ * like a base filter under the selection key "custom:<id>". Its content marker is
+ * "<base version>:<recipe hash>", so it's uploaded again when either the rules or the
  * player's changes move on.
  */
 import { entryFor, type Catalog, type CatalogEntry } from "../shared/catalog";

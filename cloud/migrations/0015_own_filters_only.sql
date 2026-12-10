@@ -4,7 +4,7 @@
 -- (The stored copies of the files themselves are deleted by the daily job.)
 UPDATE filters SET status = 'removed' WHERE source = 'neversink';
 DELETE FROM filter_versions WHERE filter_id IN (SELECT id FROM filters WHERE source = 'neversink');
-UPDATE filters SET name = 'Removed filter', description = 'No longer offered.', build_tags = ',,' WHERE source = 'neversink';
+UPDATE filters SET name = 'Removed filter ' || id, description = 'No longer offered.', build_tags = ',,' WHERE source = 'neversink';
 UPDATE users SET account_name = 'Removed' WHERE account_uuid = 'src_neversink';
 DELETE FROM source_imports WHERE source_id = 'neversink';
 DELETE FROM sources WHERE id = 'neversink';

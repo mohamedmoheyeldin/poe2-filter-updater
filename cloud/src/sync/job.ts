@@ -112,7 +112,7 @@ export async function runSyncJob(env: Env, deps: Deps, msg: SyncMessage, attempt
     if (a.kind === "skip") continue;
     if (a.kind === "gone") {
       errors++;
-      await setSel("last_error = ?", "This filter is no longer in NeverSink's repository. Pick another one.");
+      await setSel("last_error = ?", "This filter is no longer offered. Pick another one.");
       continue;
     }
     if (a.kind === "cap") {
@@ -138,8 +138,8 @@ export async function runSyncJob(env: Env, deps: Deps, msg: SyncMessage, attempt
           text,
           version,
           description: custom
-            ? `Custom filter based on NeverSink's (${entry.strictness}, ${entry.style}). Made and kept up to date with ${env.APP_NAME}.`
-            : `NeverSink's filter for PoE2 (${entry.strictness}, ${entry.style}). Kept up to date by ${env.APP_NAME}.`,
+            ? `Custom filter (${entry.strictness}). Made and kept up to date with ${env.APP_NAME}.`
+            : `${env.APP_NAME} filter for PoE2 (${entry.strictness}). Kept up to date by ${env.APP_NAME}.`,
         });
         created++;
       } else {

@@ -13,7 +13,7 @@ import { isOriginalLook, soundPackById, templateById } from "./template";
 import { PRICE_KINDS, pricesLabel, type PriceSheet } from "./prices";
 
 
-/** NeverSink's section names for each rule type ("currency->omen" -> "Omens"). */
+/** the base's section names for each rule type ("currency->omen" -> "Omens"). */
 export function typeTitles(nodes: Node[]): Map<string, string> {
   const m = new Map<string, string>();
   let section = "";

@@ -1,6 +1,6 @@
 /**
- * A custom filter is a *recipe*: a NeverSink base filter plus the player's changes. The recipe
- * is re-applied to every new NeverSink release, so custom filters keep getting NeverSink's
+ * A custom filter is a *recipe*: the site's base rules plus the player's changes. The recipe
+ * is re-applied to every new version of the rules, so custom filters keep getting the base's
  * economy and game updates without the player redoing anything.
  */
 import type { FilterMeta } from "./header";
@@ -29,7 +29,7 @@ export interface CustomRule {
 
 export interface Recipe {
   v: 1;
-  /** NeverSink base: strictness level (0-6) and style ("NORMAL", "DARKMODE", ...). */
+  /** the base: strictness level (0-6) and style ("NORMAL", "DARKMODE", ...). */
   base: { level: number; style: string };
   /** Tier list moves: type -> item -> tier name (or HIDDEN). */
   tiers?: Record<string, Record<string, string>>;
@@ -209,7 +209,7 @@ function blockItems(b: Block): string[] {
 }
 
 export interface ApplyReport {
-  /** Changes that no longer fit the newest NeverSink filter (e.g. a tier was removed). */
+  /** Changes that no longer fit the newest rules (e.g. a tier was removed). */
   skipped: string[];
 }
 
@@ -304,9 +304,9 @@ const clean = (s: string) => s.replace(/[\r\n#]/g, " ").trim();
 /**
  * Keeps "Class == ..." conditions to item classes the base filter itself names. The game refuses
  * a filter that names an item class it doesn't know, so classes that are only coming in a later
- * game version (swords, daggers and traps before PoE2 1.0) are left out until NeverSink's filter
+ * game version (swords, daggers and traps before PoE2 1.0) are left out until the base filter
  * uses them. A rule left with no class at all is left out for now (not reported as a problem: it
- * comes back by itself when NeverSink's filter names the class).
+ * comes back by itself when the base filter names the class).
  */
 export function fitClasses(rules: CustomRule[] | undefined, base: string): CustomRule[] {
   const out: CustomRule[] = [];
@@ -370,7 +370,7 @@ function shiftFonts(nodes: Node[], shift: number): void {
 const freeText = (t: string | undefined, title: string): Node[] =>
   t && t.trim() ? parse(`# [PoE2 Filters] ${title}\n${t.replace(/\r\n?/g, "\n").trim()}\n`) : [];
 
-/** NeverSink filter text + recipe -> the custom filter text. */
+/** Base text + recipe -> the custom filter text. */
 /** True when the filter has opted in to trade prices: live tier sorting or price rules. */
 export function usesPrices(r: Pick<Recipe, "economy" | "priceRules">): boolean {
   return usesLivePrices(r) || !!(r.priceRules && Object.keys(r.priceRules).length);

@@ -1,6 +1,6 @@
 /**
- * Import: a .filter file built on NeverSink (from FilterBlade, poe2filter.com, or edited by
- * hand) -> a recipe, by comparing it with the NeverSink file it came from. Tier moves and look
+ * Import: a .filter file built on another filter (from FilterBlade, poe2filter.com, or edited by
+ * hand) -> a recipe, by comparing it with the site's rules at its strictness. Tier moves and look
  * changes become editable again; rules we can't place go to the free-text top.
  */
 import { blockText, listOf, parse, type Block } from "./parse";
@@ -10,7 +10,7 @@ import { DEFAULT_TEMPLATE } from "./template";
 import { readStyle, type Style } from "./style";
 import { STRICTNESS, STRICTNESS_NAMES } from "../shared/lists";
 
-/** NeverSink writes "# TYPE: 3-STRICT" and "# STYLE: DARKMODE" in the header. */
+/** The header has "# TYPE: 3-STRICT" and "# STYLE: DARKMODE" in the header. */
 export function detectBase(text: string): { level: number; style: string } | null {
   const head = text.slice(0, 4000);
   // Ours: "#  base ........... 3-STRICT DEFAULT" (filters drawn with a poe2filters.com look).
@@ -84,11 +84,11 @@ export function diffToRecipe(baseText: string, text: string, base: Recipe["base"
     for (const item of before.keys()) if (!after.has(item)) ((recipe.tiers ??= {})[type] ??= {})[item] = HIDDEN;
   }
 
-  // Rules that aren't NeverSink's (no tags, or unknown tags) -> free text at the top.
+  // Rules that aren't in the base (no tags, or unknown tags) -> free text at the top.
   const extra = t.filter((n): n is Block => n.kind === "block" && (!n.type || !n.tier || !baseFirst.has(`${n.type}|${n.tier}`)) && n.tier !== USER_HIDDEN_TIER);
   if (extra.length) {
     recipe.top = extra.map(blockText).join("\n\n");
-    notes.push(`${extra.length} rule(s) that aren't NeverSink's were kept as free-text rules at the top.`);
+    notes.push(`${extra.length} rule(s) that aren't in the base were kept as free-text rules at the top.`);
   }
   return { recipe, notes };
 }

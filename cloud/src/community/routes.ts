@@ -117,7 +117,7 @@ export async function browse(req: Request, url: URL, env: Env, deps: Deps): Prom
     const countArgs = [...args];
     const sortKey = p.get("sort") ?? "top";
     let sort = SORTS[sortKey] ?? SORTS.top;
-    // The default order leads with the site's own filters, then players', then NeverSink's.
+    // The default order leads with the site's own filters, then players', then the base's.
     // Among equals (new filters have no ratings yet), filters for every class come before class ones.
     // With nothing picked at all, a short list of picks for new players leads (listed.ts featuredIds).
     const plain = [...p.keys()].every((k) => k === "kind" || k === "sort" || k === "page");

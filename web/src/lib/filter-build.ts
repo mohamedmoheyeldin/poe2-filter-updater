@@ -1,5 +1,5 @@
 /**
- * Builds a filter's .filter text in the browser, the same way the editor does: NeverSink's base for
+ * Builds a filter's .filter text in the browser, the same way the editor does: the base's base for
  * the recipe's strictness and style, then the recipe (with an optional look in place of its own).
  * Used by /filters to preview any filter in any look, and to download it in that look.
  */
@@ -9,7 +9,7 @@ import { TEMPLATES, templateById } from "@filter/template";
 import { publicFetch } from "@/lib/site-info";
 
 const bases = new Map<string, Promise<string>>();
-/** NeverSink's filter at this strictness and style (cached per page). */
+/** the base filter at this strictness and style (cached per page). */
 export function loadBase(level: number, style: string): Promise<string> {
   const k = `${level}|${style}`;
   let p = bases.get(k);

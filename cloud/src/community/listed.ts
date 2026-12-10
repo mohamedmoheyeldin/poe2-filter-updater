@@ -12,7 +12,7 @@ import type { CustomRule, Recipe } from "../filter/recipe";
 import type { RGBA } from "../filter/style";
 import { latestCatalog } from "../shared/catalog";
 import { CLASSES, CLASS_DEFENSES, CLASS_NAMES, CLASS_WEAPONS, DEFENSE_NAMES, ENDGAME_LEVEL, gameVersionAt, slugPart, STRICTNESS, STRICTNESS_NAMES } from "../shared/lists";
-import { GENERATED_LOOKS, TEMPLATES, type LookOptions } from "../filter/template";
+import { GENERATED_LOOKS, RETIRED_LOOK, TEMPLATES, type LookOptions } from "../filter/template";
 import type { PublishFields } from "../shared/manifest";
 import { nowSec, type Deps, type Env } from "../types";
 import { log } from "../util/log";
@@ -375,7 +375,7 @@ export async function syncListed(env: Env, deps: Deps, force = false): Promise<n
 
   // Only the site's own filters are listed. Rows of another author's filters from older versions
   // are retired (kept as rows, so filters once forked from them keep working).
-  stmts.push(env.DB.prepare("UPDATE filters SET status = 'removed' WHERE source = 'neversink' AND status != 'removed'"));
+  stmts.push(env.DB.prepare("UPDATE filters SET status = 'removed' WHERE source = '" + RETIRED_LOOK + "' AND status != 'removed'"));
 
   // The site's own filters: added as 'pending' and built by the usual rebase. When a recipe here
   // changes, the filter is rebuilt (base_version cleared); ones taken out of the list are retired.

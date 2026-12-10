@@ -10,14 +10,11 @@ const { chromium } = require('playwright');
 const OUT = '/tmp/app-shots';
 const DEST = path.join(__dirname, '..', 'cloud', 'public', 'img', 'app');
 fs.mkdirSync(OUT, { recursive: true });
-const styles = ["", "(STYLE) DARKMODE", "(STYLE) AURA", "(STYLE) COBALT", "(STYLE) CUSTOMSOUNDS", "(STYLE) MYTHIC", "(STYLE) VAAL", "(STYLE) ZEN"].map(k => ({ key: k, name: k }));
-const names = ["SOFT","REGULAR","SEMI-STRICT","STRICT","VERY-STRICT","UBER-STRICT","UBER-PLUS-STRICT"];
 const now = Math.floor(Date.now()/1000);
 const view = {
-  version: "0.6.0", release: "Beta V4", repo: "NeverSinkDev/NeverSink-Filter-for-PoE2",
-  catalog: { styles, levels: names.map((n,i)=>({level:i,name:n})) },
+  version: "0.7.0", release: "Beta V5",
   folders: [{ path: "C:\\Users\\Exile\\Documents\\My Games\\Path of Exile 2", exists: true }],
-  settings: { styles: [], levels: [1,3], folder: null, schedule: "daily", notify: true, keep_edits: true, keep_running: true,
+  settings: { folder: null, schedule: "daily", notify: true, keep_edits: true, keep_running: true,
     site: [{ id: "flt_1", name: "Emberforge Strict", by: "poe2filters.com" }, { id: "code:1", name: "My Witch Leveling", by: "You", code: "x" }] },
   state: { installed: [],
     site: { flt_1: { file: "Emberforge Strict.filter", name: "Emberforge Strict", rev: "", sha: "" } },
@@ -33,7 +30,7 @@ const site = { items: [
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1000, height: 720 }, deviceScaleFactor: 2 });
   await p.addInitScript(([view, site]) => {
-    const res = { load_view: view, refresh: view, filter_changes: { styles: {}, levels: {} }, publisher_view: { displayName: "Ziggy", tag: "4f2a" }, cloud_view: null, site_browse: site, check_app_update: null, set_keep_running: view,
+    const res = { load_view: view, publisher_view: { displayName: "Ziggy", tag: "4f2a" }, cloud_view: null, site_browse: site, check_app_update: null, set_keep_running: view,
       match_looks: { looks: [{ id: "ember", name: "Emberforge", description: "Warm charcoal labels with ember and gold accents. The poe2filters.com signature look.", swatch: ["#1a0f0a", "#ff962c", "#f6ce60", "#ec603a"] }, { id: "frost", name: "Frostbound", description: "Cold steel blues with ice-white text; warm amber only for the best drops.", swatch: ["#0a141e", "#8cdeff", "#ecf6ff", "#ffaa5a"] }, { id: "neon", name: "Neon Rift", description: "Violet and teal on deep indigo, bright and easy to read.", swatch: ["#0e0a20", "#ba84ff", "#46e6c8", "#ff925c"] }], classes: ["Warrior", "Mercenary", "Ranger", "Huntress", "Monk", "Witch", "Sorceress", "Druid"] },
       match_view: { settings: { mode: "switch", look: "frost", style: "", campaign_level: 1, maps_level: 3, maps_from: 65, class: "", character: "", log_file: null },
         log: "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Path of Exile 2\\logs\\Client.txt", auto_file: "Frostbound Auto",

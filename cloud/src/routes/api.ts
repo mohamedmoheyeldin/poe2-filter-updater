@@ -352,8 +352,8 @@ async function editorBase(url: URL, env: Env): Promise<Response> {
 
 /**
  * GET /api/recipe-filter?f=<share code>: the finished .filter for an editor share link or code
- * (the same build as the editor: the player's changes on top of NeverSink's newest file).
- * The desktop app installs and keeps it updated; x-filter-rev changes when NeverSink's file does.
+ * (the same build as the editor: the player's changes on top of the newest rules).
+ * The desktop app installs and keeps it updated; x-filter-rev changes when the rules does.
  */
 async function recipeFilter(url: URL, env: Env): Promise<Response> {
   const code = (url.searchParams.get("f") ?? "").trim();

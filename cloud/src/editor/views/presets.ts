@@ -1,5 +1,5 @@
 /**
- * Presets: where you are in the game (-> NeverSink strictness), the filter's look (ours, or NeverSink's styles), label style
+ * Presets: where you are in the game (-> strictness), the filter's look (ours, or the base's styles), label style
  * presets (tiered colors and sizes), and class (hides weapons you can't use while leveling).
  */
 import type { Recipe } from "../../filter/recipe";

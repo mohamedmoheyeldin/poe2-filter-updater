@@ -10,7 +10,7 @@ import { libraryById } from "./sound-library";
 import { soundPackById, templateById, type LookOptions } from "./template";
 
 export interface MainChoice {
-  /** A look id, or "neversink" for NeverSink's own filter. */
+  /** A look id. */
   look: string;
   /** Strictness, 0 (Soft) to 6 (Uber Plus Strict). */
   level: number;

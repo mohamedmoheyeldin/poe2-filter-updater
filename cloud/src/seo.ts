@@ -363,7 +363,7 @@ export function robots(env: Env, reqOrigin: string): Response {
 /** sitemap.xml: the public pages, every live filter and every creator with a live filter. */
 export async function sitemap(env: Env, reqOrigin: string): Promise<Response> {
   const urls: { loc: string; lastmod?: string; priority: number }[] = Object.entries(STATIC_PAGES).map(([p, m]) => ({ loc: p, priority: m.priority }));
-  // Not every filter page: NeverSink's copies stay out of search (filterMetaFrom), and of the site's
+  // Not every filter page: the base's copies stay out of search (filterMetaFrom), and of the site's
   // own looks only one strictness each is listed (the others are near-copies, linked from it).
   const skip = sitemapSkips();
   const filters = await env.DB.prepare(

@@ -59,7 +59,6 @@ export default function Filters() {
   // Older links: ?look=<id> opens that main filter.
   useEffect(() => {
     if (q.main) return;
-    if (q.source === "neversink") update({ source: "" });
     else if (q.look && MAINS.some((m) => m.id === q.look)) update({ main: q.look, look: "" });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [find, setFind] = useState(q.find ?? "");

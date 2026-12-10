@@ -4,11 +4,11 @@
  * live in the filter's recipe (recipe_json), read with SQLite's json_extract.
  */
 import { LEGACY_FIXED } from "../filter/recipe";
-import { FAMILIES, libraryOf, SOUND_PACKS, TEMPLATES } from "../filter/template";
+import { FAMILIES, libraryOf, RETIRED_LOOK, SOUND_PACKS, TEMPLATES } from "../filter/template";
 
 /** The filter's look: a template id, or NULL (a hand-written filter). */
 export const LOOK_SQL = `(CASE WHEN f.recipe_json IS NULL THEN NULL
-  ELSE COALESCE(NULLIF(json_extract(f.recipe_json, '$.look.id'), 'neversink'), 'ember') END)`;
+  ELSE COALESCE(NULLIF(json_extract(f.recipe_json, '$.look.id'), '${RETIRED_LOOK}'), 'ember') END)`;
 
 const QUIET_PACKS = ["soft", "stream", "bigonly"];
 const LOUD_PACKS = ["everything"];
