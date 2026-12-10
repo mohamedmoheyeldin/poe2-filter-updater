@@ -57,12 +57,13 @@
 
   <main>
     <section data-page="filters" class="sec" id="adaptive-panel">
-      <h2>Adaptive Filtering <span class="tag beta">Beta</span></h2>
+      <h2><span class="step" id="step-1">1</span> Adaptive Filtering <span class="tag beta">Beta</span></h2>
       <p class="lead">One filter that adapts as you play. Level Awareness follows how far you are, Class Awareness follows what you play. For PC players, in this app. Off unless you turn it on.</p>
       <div class="panel brand">
         <p class="hint warn" id="ad-migrated" hidden>LootSync is now Adaptive Filtering. Your filter and choices were kept. Look them over and press Apply once: until then your filter file stays exactly as it is.</p>
         <div id="ad-onoff" class="schedule ad-onoff" role="radiogroup" aria-label="Adaptive Filtering"></div>
         <div id="ad-body" hidden>
+          <h3 class="ad-step"><span class="step">2</span> Settings</h3>
           <div class="ad-filter">
             <span>Filter</span>
             <b id="ad-look-name">&hellip;</b>
@@ -115,17 +116,66 @@
           </div>
 
           <ul class="ad-warnings" id="ad-warnings" aria-live="polite"></ul>
+          <p class="hint" id="ad-howto"></p>
 
+
+        </div>
+      </div>
+    </section>
+    <section data-page="filters" class="sec" id="site-section">
+      <h2><span class="step" id="step-3" hidden>3</span> <span id="site-title">Filters</span></h2>
+      <p class="lead" id="site-sync-lead" hidden>Choose the filter Adaptive Filtering keeps for you. Press Use on the one you like: its strictness and class rules are handled by the settings above. Then press Apply at the bottom.</p>
+      <div class="panel brand">
+        <div class="site-bar">
+          <input id="site-q" class="text" type="search" placeholder="Search by name, build or item" aria-label="Search the site's filters" spellcheck="false">
+        </div>
+        <div class="site-picks" role="group" aria-label="Quick picks" id="site-picks">
+          <button type="button" class="pick-btn" data-pick="exclusive" title="Starfall, Herald's Code, Rising Tide and Resonance: looks you'll only find here">Exclusive looks</button>
+          <button type="button" class="pick-btn" data-pick="new" title="Shows plenty, for your first campaign">New to the game</button>
+          <button type="button" class="pick-btn" data-pick="campaign" title="Leveling filters">Campaign</button>
+          <button type="button" class="pick-btn" data-pick="maps" title="Mapping filters at IV Torch">Maps</button>
+          <button type="button" class="pick-btn" data-pick="endgame" title="Late maps and farming">Endgame</button>
+          <button type="button" class="pick-btn" data-pick="bossing" title="Only the best drops, loud">Bossing</button>
+          <button type="button" class="pick-btn" data-pick="sounds" title="Filters built around poe2filters.com sound packs">With sound packs</button>
+          <button type="button" class="pick-btn" data-pick="quiet" title="Fewer beams, softer sounds">Calm and quiet</button>
+          <button type="button" class="pick-btn" data-pick="accessible" title="Color-blind safe, high contrast, big labels">Easy to see</button>
+        </div>
+        <div id="site-grid" class="site-grid" aria-live="polite"></div>
+        <div id="site-status" class="status"></div>
+
+        <div class="divider"></div>
+        <h3>Your own filter</h3>
+        <p class="hint">Made one in the editor? Paste its share link (or code), or a link to any filter's page on poe2filters.com.</p>
+        <div class="row center">
+          <input id="own-input" class="text" type="text" autocomplete="off" spellcheck="false"
+            placeholder="https://poe2filters.com/editor#f=…" aria-label="Share link or code">
+          <button class="btn small" id="own-add" type="button">Add</button>
+        </div>
+        <div id="own-status" class="status"></div>
+
+        <div id="site-chosen-box" hidden>
+          <div class="divider"></div>
+          <h3>Added <small id="site-count" class="hint"></small></h3>
+          <ul id="site-chosen" class="chosen"></ul>
+        </div>
+      </div>
+    </section>
+    <section data-page="filters" class="apply-bar" id="ad-apply-bar" aria-label="Apply Adaptive Filtering">
+      <div class="apply-inner">
           <div class="ad-draft" id="ad-draft" hidden>
-            <p id="ad-draft-text"></p>
+            <p><span class="step">4</span> <b id="ad-draft-look"></b> <span id="ad-draft-text"></span></p>
             <div class="row center">
               <button class="btn primary" id="ad-apply" type="button">Apply</button>
               <button class="btn" id="ad-discard" type="button">Discard</button>
             </div>
           </div>
 
-          <p class="hint" id="ad-howto"></p>
-
+        <div id="ad-status" class="status" role="status"></div>
+      </div>
+    </section>
+    <section data-page="filters" class="sec" id="ad-more-section">
+      <div class="panel brand" id="ad-details" hidden>
+        <h3 class="ad-step">More about your Adaptive filter</h3>
           <details class="explain ad-box" id="ad-why">
             <summary>Why Hidden</summary>
             <p>Everything Adaptive Filtering changes in your filter right now, and why. Anything not listed here is your look's own choice.</p>
@@ -169,6 +219,7 @@
           <details class="explain ad-box" id="ad-chars">
             <summary>Characters</summary>
             <p>Characters the game's log named on this computer. This list never leaves your PC. A new character shows up after its first level-up.</p>
+            <p class="hint">Playing several characters? They share the one filter you chose. The app follows the character you are playing and refits the file to its class and level; you press Reload once after switching. Each character can have its own intensity and pinned strictness here.</p>
             <ul class="ad-chars-list" id="ad-chars-list"></ul>
           </details>
 
@@ -184,52 +235,12 @@
             </div>
             <p class="hint">Adaptive data: version <b id="ad-data"></b>. It holds what the app knows about classes, ascendancies and the game's stages, and updates by itself after a game patch. <button class="btn link" id="ad-data-reset" type="button">Use the data built into the app</button></p>
           </details>
-        </div>
+      </div>
         <div class="row center ad-links">
           <button class="btn link" id="ad-how" type="button">How Adaptive Filtering works</button>
           <button class="btn link" id="ad-report" type="button">Report a problem</button>
         </div>
         <p class="hint ad-beta">Adaptive Filtering is in Beta. I've tested it in every way I can and I'm doing my best to keep the website and every filter updated. If anything doesn't work as expected, please report it. Suggestions and changes are very welcome.</p>
-        <div id="ad-status" class="status" role="status"></div>
-      </div>
-    </section>
-    <section data-page="filters" class="sec" id="site-section">
-      <h2>Filters</h2>
-      <p class="lead" id="site-sync-lead" hidden>Choose the filter Adaptive Filtering keeps for you. Press Use on the one you like: its strictness and class rules are handled above.</p>
-      <div class="panel brand">
-        <div class="site-bar">
-          <input id="site-q" class="text" type="search" placeholder="Search by name, build or item" aria-label="Search the site's filters" spellcheck="false">
-        </div>
-        <div class="site-picks" role="group" aria-label="Quick picks" id="site-picks">
-          <button type="button" class="pick-btn" data-pick="exclusive" title="Starfall, Herald's Code, Rising Tide and Resonance: looks you'll only find here">Exclusive looks</button>
-          <button type="button" class="pick-btn" data-pick="new" title="Shows plenty, for your first campaign">New to the game</button>
-          <button type="button" class="pick-btn" data-pick="campaign" title="Leveling filters">Campaign</button>
-          <button type="button" class="pick-btn" data-pick="maps" title="Mapping filters at IV Torch">Maps</button>
-          <button type="button" class="pick-btn" data-pick="endgame" title="Late maps and farming">Endgame</button>
-          <button type="button" class="pick-btn" data-pick="bossing" title="Only the best drops, loud">Bossing</button>
-          <button type="button" class="pick-btn" data-pick="sounds" title="Filters built around poe2filters.com sound packs">With sound packs</button>
-          <button type="button" class="pick-btn" data-pick="quiet" title="Fewer beams, softer sounds">Calm and quiet</button>
-          <button type="button" class="pick-btn" data-pick="accessible" title="Color-blind safe, high contrast, big labels">Easy to see</button>
-        </div>
-        <div id="site-grid" class="site-grid" aria-live="polite"></div>
-        <div id="site-status" class="status"></div>
-
-        <div class="divider"></div>
-        <h3>Your own filter</h3>
-        <p class="hint">Made one in the editor? Paste its share link (or code), or a link to any filter's page on poe2filters.com.</p>
-        <div class="row center">
-          <input id="own-input" class="text" type="text" autocomplete="off" spellcheck="false"
-            placeholder="https://poe2filters.com/editor#f=…" aria-label="Share link or code">
-          <button class="btn small" id="own-add" type="button">Add</button>
-        </div>
-        <div id="own-status" class="status"></div>
-
-        <div id="site-chosen-box" hidden>
-          <div class="divider"></div>
-          <h3>Added <small id="site-count" class="hint"></small></h3>
-          <ul id="site-chosen" class="chosen"></ul>
-        </div>
-      </div>
     </section>
 
     <section data-page="settings" class="sec">
@@ -311,7 +322,7 @@
           <summary id="plan-remove-title"></summary>
           <ul id="plan-remove" class="log"></ul>
         </details>
-        <p id="install-adaptive" class="hint" hidden>Adaptive Filtering is on, so there is nothing to install here: it writes its one filter file itself when you press Apply at the top of this page.</p>
+        <p id="install-adaptive" class="hint" hidden>Adaptive Filtering is on, so there is nothing to install here: it writes its one filter file itself when you press Apply.</p>
         <button class="btn primary" id="install" type="button">Install Filters</button>
         <div id="status" class="status" role="status"></div>
         <ul id="log" class="log"></ul>

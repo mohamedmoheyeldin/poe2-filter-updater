@@ -17,6 +17,7 @@ How this file is written (scripts/changelog.mjs reads it; `node scripts/changelo
 
 ### Changed
 
+- [App] The Filters page reads top to bottom: turn Adaptive Filtering on, set it up, choose the filter, then Apply. Apply stays in reach at the bottom of the window, so there is no scrolling back up. The window opens larger and the filter list shows two across.
 - [App] Downloads are simpler: one installer for Windows (.exe), one for Mac (.dmg), and an AppImage or a .deb for Linux. The .rpm package is gone; the AppImage works on Fedora and every other Linux.
 - [Website] Pages load faster, mostly on phones and on a second visit: fonts, pictures and page files are kept by the browser for longer, and pictures come in the size the screen needs.
 

@@ -519,3 +519,22 @@ dialog.modal .hint { margin: 8px 0; }
 .al-result:empty { display: none; }
 .al-result li.ok { color: var(--green); }
 .al-result li.bad { color: var(--red-text); }
+
+/* The Filters page reads top to bottom: 1 on/off, 2 settings, 3 the filter, 4 Apply. */
+.step { display: inline-flex; align-items: center; justify-content: center; width: 1.7em; height: 1.7em; margin-inline-end: .35em; border: 1px solid var(--p2-brand); border-radius: 50%; color: var(--p2-brand-text); font: 600 .62em var(--display); vertical-align: middle; }
+.ad-step { margin: 16px 0 10px; text-align: center; font: 500 15px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--p2-brand-text); }
+/* Apply stays in reach at the bottom of the window while there is something to apply. */
+.apply-bar { padding: 0; }
+.apply-bar.live { position: sticky; bottom: 0; z-index: 5; padding-bottom: 8px; }
+.apply-bar.off { display: none; }
+.apply-inner { margin: 0 auto; max-width: 900px; }
+.apply-bar .ad-draft { margin: 8px 0 0; padding: 10px 14px; background: #14110d; box-shadow: 0 -10px 24px rgba(0, 0, 0, .6); text-align: center; }
+.apply-bar .ad-draft p { margin: 0 0 8px; }
+.apply-bar .status:empty { display: none; }
+.apply-bar .status { margin: 6px 0 0; padding: 6px 10px; background: #14110d; border-radius: var(--radius-sm); text-align: center; }
+#ad-more-section { padding-top: 16px; }
+/* A wider window shows the filter list two across. */
+@media (min-width: 880px) {
+  #site-grid.site-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
+  #site-grid.site-grid > .look-group, #site-grid.site-grid > .look-more, #site-grid.site-grid > .status, #site-grid.site-grid > p { grid-column: 1 / -1; }
+}

@@ -820,6 +820,8 @@ function renderSyncList() {
 function renderSite() {
   const sync = syncOn();
   $("site-sync-lead").hidden = !sync;
+  $("step-3").hidden = !sync;
+  $("site-title").textContent = sync ? "Choose your filter" : "Filters";
   showInstallBox();
   $("site-picks").hidden = sync;
   if (sync) return renderSyncList();

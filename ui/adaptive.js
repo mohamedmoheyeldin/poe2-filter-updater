@@ -77,7 +77,7 @@ function adNow(change) {
 async function adApply() {
   const next = adCopy(draft || ad.settings);
   if (next.on && !next.look) {
-    adMsg("Choose a filter first: press Use on one in the list below.", "bad");
+    adMsg("Choose a filter first: press Use on one in the list above.", "bad");
     $("site-section").scrollIntoView({ behavior: "smooth", block: "start" });
     return false;
   }
@@ -104,7 +104,6 @@ async function adReset() {
 async function adaptiveUse(value, name) {
   adEdit((s) => { s.look = value; });
   adMsg(""); // "Choose a filter first" is answered now
-  toast(`${name || "This filter"} is chosen for Adaptive Filtering. Press Apply at the top of the page.`);
   renderSite();
   return true;
 }
@@ -238,6 +237,8 @@ function renderAdaptive() {
     onoff.append(tl);
   }
   $("ad-body").hidden = !s.on;
+  $("ad-details").hidden = !s.on;
+  if (!s.on) { $("ad-draft").hidden = true; $("ad-apply-bar").classList.remove("live"); $("ad-howto").textContent = ""; }
   // The list below is this panel's filter picker while it is on.
   const sig = `${s.on}|${s.look}|${(adaptiveLooks || []).length}`;
   if (sig !== renderAdaptive.sig) { renderAdaptive.sig = sig; renderSite(); }
@@ -302,6 +303,9 @@ function renderAdaptive() {
   const bar = $("ad-draft");
   const needsFirst = !ad.settings.on || !ad.settings.confirmed;
   bar.hidden = !draft && !needsFirst;
+  $("ad-apply-bar").classList.toggle("live", !bar.hidden);
+  const lookName = adLookName(s.look);
+  $("ad-draft-look").textContent = lookName ? `${lookName}.` : "No filter chosen yet: press Use on one above.";
   $("ad-draft-text").textContent = needsFirst
     ? "Preview only. Nothing is written until you press Apply and confirm how Adaptive Filtering works."
     : "Preview. Your filter file changes when you press Apply.";
@@ -510,6 +514,7 @@ async function setupAdaptive() {
   $("ad-apply").addEventListener("click", adApply);
   $("ad-discard").addEventListener("click", () => { draft = null; draftDecision = null; touchedIntensity = false; renderAdaptive(); renderSite(); });
   $("ad-look-change").addEventListener("click", () => $("site-section").scrollIntoView({ behavior: "smooth", block: "start" }));
+  // Apply sits at the bottom now; the settings it applies are above.
   $("ad-how").addEventListener("click", () => showHow(null));
   $("ad-why").addEventListener("toggle", adLookup);
   for (const id of ["ad-q-class", "ad-q-rarity", "ad-q-def"]) $(id).addEventListener("change", adLookup);
