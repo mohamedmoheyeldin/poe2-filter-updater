@@ -48,7 +48,7 @@ POE2 Filters (poe2filters.com) is a free, community-driven home for Path of Exil
 - **Free, always.** No paywalls, no paid tiers, no Patreon-locked features. The project is run by one individual, not a company, and does not collect money from users. Anyone can contribute.
 - **Community first.** Every filter credits its original author and any filter it was based on.
 - **Follow Grinding Gear Games' rules.** Use only official, approved APIs. Respect rate limits and their terms of use. Never automate anything in the game client itself.
-- **Trusted sources.** Pre-made filters come only from sources an admin has approved, such as NeverSink.
+- **Trusted sources.** Pre-made filters come only from sources an admin has approved, such as the base filter.
 - **Light on the servers.** Heavy work happens once, when a filter is saved, never on every page view or download.
 - **Polished and simple.** A new player should get a good filter in under a minute. An expert should be able to tune every rule.
 
@@ -68,7 +68,7 @@ An admin-only panel controls which outside filters appear as trusted pre-made te
 
 | Field | Example |
 | --- | --- |
-| Name and author | NeverSink |
+| Name and author | the base filter |
 | Type | GitHub repo, direct download URL, PoE item filter ladder entry |
 | Location | Repo and folder path, or URL |
 | Variants to import | Strictness levels, Economy or Stable versions, styles |
@@ -115,7 +115,7 @@ index/changes/{hour}.json             (small changes feed the app polls)
   "buildTags": ["bow", "lightning"],
   "strictness": "soft",
   "gameVersion": "0.5",
-  "basedOn": { "type": "template", "source": "NeverSink", "filterId": "tpl_neversink_soft", "version": "0.5.2" },
+  "basedOn": { "type": "template", "source": "the base filter", "filterId": "tpl_own_soft", "version": "0.5.2" },
   "version": "1.3.0",
   "changelog": "Louder sound for exalted orbs.",
   "diffSummary": [
@@ -125,7 +125,7 @@ index/changes/{hour}.json             (small changes feed the app polls)
   "contentHash": "sha256:...",
   "blockHashes": ["sha256:..."],
   "customSounds": [],
-  "license": "Credit NeverSink as the base",
+  "license": "Credit the base filter as the base",
   "createdAt": "2026-12-07T05:00:00Z",
   "updatedAt": "2026-12-07T05:00:00Z",
   "stats": { "downloads": 0, "ratingAvg": 0, "ratingCount": 0 }
@@ -174,7 +174,7 @@ Every filter passes the same checks once, when it is saved. Nothing is rescanned
 
 **Near-duplicates:** if a new filter differs from an existing community filter by only one or two blocks, show the user the similar filter first and suggest they rate or fork it. Allow publishing after they confirm the difference is intentional.
 
-**Tests on this pipeline:** a fixture set of real filters (NeverSink variants plus broken examples) runs locally, and each check has a time budget so a save stays well under a second of Worker CPU.
+**Tests on this pipeline:** a fixture set of real filters (the base filter variants plus broken examples) runs locally, and each check has a time budget so a save stays well under a second of Worker CPU.
 
 ## Previews: visuals and sounds
 
@@ -247,7 +247,7 @@ The existing desktop app (Windows, Linux and Mac) becomes the player's hub for k
 
 **Filters**
 
-- Pull from every source in one place: trusted templates (NeverSink and others) and community filters from poe2filters.com.
+- Pull from every source in one place: trusted templates (the base filter and others) and community filters from poe2filters.com.
 - Browse, search and preview community filters with the same preview component as the website.
 - Install chosen filters into the PoE2 filter folder and keep them updated automatically in the background.
 - Show each filter's diff summary and changelog so users see what changed before or after an update.
@@ -293,7 +293,7 @@ Competitor research is the first overnight task and continues alongside the buil
 
 | Site | Known strengths | Study in detail |
 | --- | --- | --- |
-| [FilterBlade](https://www.filterblade.xyz) | NeverSink-tuned customizer, sign in with PoE and sync to account | Item preview look, sound picker, strictness controls, style presets, how rules are grouped |
+| [FilterBlade](https://www.filterblade.xyz) | base-tuned customizer, sign in with PoE and sync to account | Item preview look, sound picker, strictness controls, style presets, how rules are grouped |
 | [PoE2filter.com](https://poe2filter.com) | Custom filter generator, uploads filters to the PoE account | Generator flow, how templates are chosen, preview and layout |
 | [Official item filter ladder](https://www.pathofexile.com/item-filter/ladder/follow) | Follow a filter and the game keeps it updated | Ranking, follower counts, how authors publish versions |
 
@@ -397,7 +397,7 @@ Click and try every control, not just the main screens. Work through this list o
 ### Downloads and files
 
 - Claude Code may download anything the research needs, such as exported filter files, sample filters, public sound previews or REA itself. Save every download under `C:\Users\Eldin\Downloads\poe2filters-research\`, in one subfolder per site.
-- Compare downloaded filter files from each site against each other and against NeverSink's base to learn how they structure and comment their output.
+- Compare downloaded filter files from each site against each other and against the base's base to learn how they structure and comment their output.
 - Downloaded files are for study only and never go into the repo or the product.
 
 ### Fully automated, blockers for the morning
