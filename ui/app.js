@@ -157,6 +157,7 @@ function setStatus(text, cls = "") {
 }
 
 function busy(on) {
+  document.body.classList.toggle("busy", on);
   for (const b of document.querySelectorAll("button:not(.nav-btn):not(.tb-btn)")) b.disabled = on;
 }
 

@@ -18,6 +18,7 @@ How this file is written (scripts/changelog.mjs reads it; `node scripts/changelo
 ### Fixed
 
 - [App] Reload Alert: "Test alert" did nothing on Windows. It now shows the corner alert, plays the sound and puts the dot on the tray icon.
+- [App] A button that can't be used yet, such as Install Filters with nothing picked, no longer shows the loading cursor as if the app were stuck.
 
 ### Changed
 
