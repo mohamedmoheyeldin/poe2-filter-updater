@@ -154,7 +154,7 @@ export const ADAPTIVE: Record<Lang, AdaptiveText> = {
     consoleTitle: "On PlayStation and Xbox",
     console: [
       "**Adaptive Filtering is not available on PlayStation or Xbox.** It needs the game's local log and filter folder, and consoles have neither. Every filter here still works on console: follow the console steps in the guide.",
-      "On console, changing strictness is manual: pick a filter, your class and a strictness on the Filters page. The filter still shows more in low-level areas and less in high-level ones by itself, because the game tells it the area level. When you want a stricter or looser one, copy the new version and paste it over the old one on pathofexile.com.",
+      "On console, changing strictness is manual: pick a filter, your class and a strictness on the Filters page. Nothing about strictness changes by itself there. When you want a stricter or looser one, copy the new version and paste it over the old one on pathofexile.com.",
     ],
     consoleNote: "I'm exploring different ways to do this within Grinding Gear Games' rules. If I find a way to make Adaptive Filtering work directly with your Path of Exile account, I'll be the first to bring it, as long as it meets GGG's rules.",
     demoTitle: "See it in action",
@@ -272,7 +272,7 @@ export const ADAPTIVE: Record<Lang, AdaptiveText> = {
     consoleTitle: "No PlayStation e no Xbox",
     console: [
       "**O Adaptive Filtering não está disponível no PlayStation nem no Xbox.** Ele precisa do log local e da pasta de filtros do jogo, e os consoles não têm nenhum dos dois. Todos os filtros daqui funcionam no console: siga os passos de console no guia.",
-      "No console, mudar o rigor é manual: escolha um filtro, sua classe e um rigor na página Filters. O filtro ainda mostra mais em áreas de nível baixo e menos nas de nível alto sozinho, porque o jogo informa o nível da área. Quando quiser um mais rigoroso ou mais leve, copie a nova versão e cole por cima da antiga no pathofexile.com.",
+      "No console, mudar o rigor é manual: escolha um filtro, sua classe e um rigor na página Filters. Lá, nada no rigor muda sozinho. Quando quiser um mais rigoroso ou mais leve, copie a nova versão e cole por cima da antiga no pathofexile.com.",
     ],
     consoleNote: "Estou explorando diferentes formas de fazer isso dentro das regras da Grinding Gear Games. Se eu encontrar um jeito de o Adaptive Filtering funcionar direto com a sua conta do Path of Exile, serei o primeiro a trazer, desde que respeite as regras da GGG.",
     demoTitle: "Veja em ação",
@@ -390,7 +390,7 @@ export const ADAPTIVE: Record<Lang, AdaptiveText> = {
     consoleTitle: "En PlayStation y Xbox",
     console: [
       "**Adaptive Filtering no está disponible en PlayStation ni en Xbox.** Necesita el registro local y la carpeta de filtros del juego, y las consolas no tienen ninguno de los dos. Todos los filtros de aquí funcionan en consola: sigue los pasos de consola de la guía.",
-      "En consola, cambiar el rigor es manual: elige un filtro, tu clase y un rigor en la página Filters. El filtro sigue mostrando más en zonas de nivel bajo y menos en las de nivel alto por sí solo, porque el juego le indica el nivel de zona. Cuando quieras uno más estricto o más suave, copia la nueva versión y pégala sobre la anterior en pathofexile.com.",
+      "En consola, cambiar el rigor es manual: elige un filtro, tu clase y un rigor en la página Filters. Allí, nada del rigor cambia por sí solo. Cuando quieras uno más estricto o más suave, copia la nueva versión y pégala sobre la anterior en pathofexile.com.",
     ],
     consoleNote: "Estoy explorando distintas formas de hacerlo dentro de las reglas de Grinding Gear Games. Si encuentro la manera de que Adaptive Filtering funcione directamente con tu cuenta de Path of Exile, seré el primero en traerla, siempre que cumpla las reglas de GGG.",
     demoTitle: "Míralo en acción",
@@ -508,7 +508,7 @@ export const ADAPTIVE: Record<Lang, AdaptiveText> = {
     consoleTitle: "Auf PlayStation und Xbox",
     console: [
       "**Adaptive Filtering gibt es nicht auf PlayStation oder Xbox.** Es braucht das lokale Log und den Filterordner des Spiels, und Konsolen haben beides nicht. Jeder Filter hier funktioniert trotzdem auf der Konsole: Folge den Konsolenschritten im Guide.",
-      "Auf der Konsole änderst du die Strenge von Hand: Wähle auf der Seite Filters einen Filter, deine Klasse und eine Strenge. Der Filter zeigt weiterhin von selbst mehr in Gebieten mit niedrigem Level und weniger in solchen mit hohem, weil das Spiel ihm das Gebietslevel mitteilt. Wenn du einen strengeren oder lockereren willst, kopiere die neue Version und füge sie auf pathofexile.com über die alte ein.",
+      "Auf der Konsole änderst du die Strenge von Hand: Wähle auf der Seite Filters einen Filter, deine Klasse und eine Strenge. Dort ändert sich an der Strenge nichts von selbst. Wenn du einen strengeren oder lockereren willst, kopiere die neue Version und füge sie auf pathofexile.com über die alte ein.",
     ],
     consoleNote: "Ich prüfe verschiedene Wege, das im Rahmen der Regeln von Grinding Gear Games zu ermöglichen. Wenn ich einen Weg finde, Adaptive Filtering direkt mit deinem Path-of-Exile-Konto arbeiten zu lassen, bin ich der Erste, der ihn bringt, solange er den Regeln von GGG entspricht.",
     demoTitle: "In Aktion sehen",
@@ -626,7 +626,7 @@ export const ADAPTIVE: Record<Lang, AdaptiveText> = {
     consoleTitle: "На PlayStation и Xbox",
     console: [
       "**Adaptive Filtering недоступен на PlayStation и Xbox.** Ему нужны локальный лог игры и папка фильтров, а на консолях нет ни того, ни другого. Все фильтры отсюда работают на консолях: следуйте шагам для консолей в руководстве.",
-      "На консоли строгость меняется вручную: выберите фильтр, свой класс и строгость на странице Filters. Фильтр по-прежнему сам показывает больше в областях низкого уровня и меньше в областях высокого, потому что игра сообщает ему уровень области. Когда захотите фильтр строже или мягче, скопируйте новую версию и вставьте её поверх старой на pathofexile.com.",
+      "На консоли строгость меняется вручную: выберите фильтр, свой класс и строгость на странице Filters. Там строгость сама не меняется. Когда захотите фильтр строже или мягче, скопируйте новую версию и вставьте её поверх старой на pathofexile.com.",
     ],
     consoleNote: "Я изучаю разные способы сделать это в рамках правил Grinding Gear Games. Если я найду способ, чтобы Adaptive Filtering работал напрямую с вашим аккаунтом Path of Exile, я первым его добавлю, при условии что он соответствует правилам GGG.",
     demoTitle: "Посмотрите в действии",
@@ -744,7 +744,7 @@ export const ADAPTIVE: Record<Lang, AdaptiveText> = {
     consoleTitle: "PlayStation과 Xbox에서는",
     console: [
       "**Adaptive Filtering은 PlayStation과 Xbox에서 사용할 수 없습니다.** 게임의 로컬 로그와 필터 폴더가 필요한데, 콘솔에는 둘 다 없습니다. 이곳의 모든 필터는 콘솔에서도 작동합니다: 가이드의 콘솔 단계를 따르세요.",
-      "콘솔에서는 엄격도를 직접 바꿔야 합니다: Filters 페이지에서 필터, 직업, 엄격도를 고르세요. 게임이 지역 레벨을 알려 주기 때문에 필터는 여전히 낮은 레벨 지역에서는 더 많이, 높은 레벨 지역에서는 더 적게 스스로 보여 줍니다. 더 엄격하거나 느슨한 필터를 원하면 새 버전을 복사해 pathofexile.com에서 기존 것 위에 붙여 넣으세요.",
+      "콘솔에서는 엄격도를 직접 바꿔야 합니다: Filters 페이지에서 필터, 직업, 엄격도를 고르세요. 콘솔에서는 엄격도가 스스로 바뀌지 않습니다. 더 엄격하거나 느슨한 필터를 원하면 새 버전을 복사해 pathofexile.com에서 기존 것 위에 붙여 넣으세요.",
     ],
     consoleNote: "Grinding Gear Games의 규칙 안에서 이를 가능하게 할 여러 방법을 살펴보고 있습니다. Adaptive Filtering이 패스 오브 엑자일 계정과 직접 작동하는 방법을 찾는다면, GGG의 규칙을 지키는 한 가장 먼저 제공하겠습니다.",
     demoTitle: "실제 작동 모습",

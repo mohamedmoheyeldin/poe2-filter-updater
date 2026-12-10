@@ -7,7 +7,7 @@ import { STRICTNESS, type Strictness } from "./lists";
 
 export const FAQ: [string, string][] = [
   ["Where do I put a loot filter file?", "On Windows, put the .filter file in Documents\\My Games\\Path of Exile 2. On Linux with Steam (Proton) it's inside the game's compatdata folder under the same My Games path. Then in the game open Options, Game, Item Filter, pick it from the list and press the reload button next to it. Or type /itemfilter followed by the file name (without .filter) in chat."],
-  ["Which strictness should I pick?", "Use II Brazier or III Lantern for the campaign. In maps, use IV Torch until you own about 5 Divine Orbs worth of items, then V Candle. Go stricter when the screen feels busy, and looser when you're short of currency. The chooser on this page picks one for you."],
+  ["Which strictness should I pick?", "Go by where you are in the game: Brazier for the campaign, Lantern for early maps, Torch for maps, and Candle, Ember or Spark for late maps and farming. Bonfire shows the most. Go one stricter when the screen feels busy, and one looser when you feel you're missing drops. The chooser on this page suggests one for you."],
   ["Can the filter change strictness by itself?", "Yes, with Adaptive Filtering in the free desktop app. Pick any filter once, and the app changes it to a stricter version when you go from the campaign into maps. You press the reload button in the game's options when it tells you. See the Adaptive Filtering page for how it works. It works on PC only: it isn't available on PlayStation or Xbox, where you change strictness by hand."],
   ["How do I see items the filter hides?", "Hold Alt on PC (or press L3 on a controller) to show every hidden item for as long as you hold it. Nothing is ever deleted: hidden items are still on the ground."],
   ["Do filters work on PlayStation and Xbox?", "Consoles can't load files. A console player puts a filter on their pathofexile.com account from a PC or phone, and it appears in the game's filter list. The console guide shows every step."],
@@ -24,7 +24,7 @@ export const FAQ: [string, string][] = [
 const FAQ_TR: Record<Exclude<Lang, "en">, [string, string][]> = {
   pt: [
     ["Onde coloco o arquivo do filtro de loot?", "No Windows, coloque o arquivo .filter em Documentos\\My Games\\Path of Exile 2. No Linux com Steam (Proton), fica dentro da pasta compatdata do jogo, no mesmo caminho My Games. Depois, no jogo, abra Opções, Jogo, Filtro de itens, escolha o filtro na lista e aperte o botão de recarregar ao lado. Ou digite /itemfilter seguido do nome do arquivo (sem .filter) no chat."],
-    ["Qual rigor devo escolher?", "Use II Brazier ou III Lantern na campanha. Nos mapas, use IV Torch até ter uns 5 Divine Orbs em itens, depois V Candle. Fique mais rigoroso quando a tela estiver poluída e menos quando faltar currency. O seletor nesta página escolhe um para você."],
+    ["Qual rigor devo escolher?", "Escolha pelo ponto do jogo em que você está: Brazier na campanha, Lantern nos primeiros mapas, Torch nos mapas, e Candle, Ember ou Spark nos mapas avançados e no farm. Bonfire é o que mais mostra. Suba um nível quando a tela estiver poluída e desça um quando sentir que está perdendo drops. O seletor nesta página sugere um para você."],
     ["O filtro pode mudar de rigor sozinho?", "Sim, com o Adaptive Filtering do app gratuito para PC. Escolha qualquer filtro uma vez e o app troca para uma versão mais rigorosa quando você sai da campanha e entra nos mapas. Você aperta o botão de recarregar nas opções do jogo quando ele avisar. Veja a página Adaptive Filtering para saber como funciona. Só funciona no PC: não está disponível no PlayStation nem no Xbox, onde você muda o rigor manualmente."],
     ["Como vejo os itens que o filtro esconde?", "Segure Alt no PC (ou aperte L3 no controle) para mostrar todos os itens escondidos enquanto segurar. Nada é apagado: os itens escondidos continuam no chão."],
     ["Os filtros funcionam no PlayStation e no Xbox?", "Consoles não carregam arquivos. Quem joga no console coloca o filtro na conta do pathofexile.com pelo PC ou celular, e ele aparece na lista de filtros do jogo. O guia de console mostra cada passo."],
@@ -38,7 +38,7 @@ const FAQ_TR: Record<Exclude<Lang, "en">, [string, string][]> = {
   ],
   es: [
     ["¿Dónde pongo el archivo del filtro de loot?", "En Windows, pon el archivo .filter en Documentos\\My Games\\Path of Exile 2. En Linux con Steam (Proton) está dentro de la carpeta compatdata del juego, bajo la misma ruta My Games. Luego, en el juego, abre Opciones, Juego, Filtro de objetos, elige el filtro de la lista y pulsa el botón de recargar que está al lado. O escribe /itemfilter seguido del nombre del archivo (sin .filter) en el chat."],
-    ["¿Qué nivel de rigor elijo?", "Usa II Brazier o III Lantern en la campaña. En los mapas, usa IV Torch hasta tener unos 5 Divine Orbs en objetos, y después V Candle. Sube el rigor cuando la pantalla esté saturada y bájalo cuando te falte currency. El selector de esta página elige uno por ti."],
+    ["¿Qué nivel de rigor elijo?", "Guíate por dónde estás en el juego: Brazier en la campaña, Lantern en los primeros mapas, Torch en los mapas, y Candle, Ember o Spark en los mapas avanzados y el farmeo. Bonfire es el que más muestra. Sube un nivel cuando la pantalla esté saturada y baja uno cuando sientas que te pierdes botín. El selector de esta página te sugiere uno."],
     ["¿Puede el filtro cambiar de rigor por sí solo?", "Sí, con Adaptive Filtering en la app gratuita de escritorio. Elige cualquier filtro una vez y la app lo cambia a una versión más estricta cuando pasas de la campaña a los mapas. Pulsas el botón de recargar en las opciones del juego cuando te avisa. Consulta la página Adaptive Filtering para ver cómo funciona. Solo funciona en PC: no está disponible en PlayStation ni en Xbox, donde cambias el rigor a mano."],
     ["¿Cómo veo los objetos que el filtro oculta?", "Mantén Alt en PC (o pulsa L3 en el mando) para mostrar todos los objetos ocultos mientras lo mantengas. No se borra nada: los objetos ocultos siguen en el suelo."],
     ["¿Los filtros funcionan en PlayStation y Xbox?", "Las consolas no pueden cargar archivos. Quien juega en consola pone el filtro en su cuenta de pathofexile.com desde un PC o un móvil, y aparece en la lista de filtros del juego. La guía de consola muestra cada paso."],
@@ -52,7 +52,7 @@ const FAQ_TR: Record<Exclude<Lang, "en">, [string, string][]> = {
   ],
   de: [
     ["Wohin kommt die Lootfilter-Datei?", "Unter Windows legst du die .filter-Datei in Dokumente\\My Games\\Path of Exile 2. Unter Linux mit Steam (Proton) liegt sie im compatdata-Ordner des Spiels unter demselben My-Games-Pfad. Öffne dann im Spiel Optionen, Spiel, Gegenstandsfilter, wähle den Filter aus der Liste und klicke auf den Neu-laden-Knopf daneben. Oder tippe /itemfilter und den Dateinamen (ohne .filter) in den Chat."],
-    ["Welche Strenge soll ich wählen?", "Nimm II Brazier oder III Lantern für die Kampagne. In Maps nimm IV Torch, bis du Gegenstände im Wert von etwa 5 Divine Orbs hast, danach V Candle. Geh strenger, wenn der Bildschirm zu voll wird, und lockerer, wenn dir Currency fehlt. Die Auswahl auf dieser Seite schlägt dir eine vor."],
+    ["Welche Strenge soll ich wählen?", "Richte dich danach, wo du im Spiel stehst: Brazier für die Kampagne, Lantern für frühe Maps, Torch für Maps, und Candle, Ember oder Spark für späte Maps und Farming. Bonfire zeigt am meisten. Geh eine Stufe strenger, wenn der Bildschirm zu voll wird, und eine lockerer, wenn du das Gefühl hast, Drops zu verpassen. Die Auswahl auf dieser Seite schlägt dir eine vor."],
     ["Kann der Filter seine Strenge von selbst ändern?", "Ja, mit Adaptive Filtering in der kostenlosen Desktop-App. Wähle einmal einen beliebigen Filter, und die App stellt ihn auf eine strengere Version um, sobald du von der Kampagne in die Maps wechselst. Du klickst in den Spieloptionen auf Neu laden, wenn sie es dir sagt. Wie es funktioniert, steht auf der Seite Adaptive Filtering. Das geht nur am PC: Auf PlayStation und Xbox gibt es das nicht, dort änderst du die Strenge von Hand."],
     ["Wie sehe ich, was der Filter versteckt?", "Halte am PC Alt gedrückt (oder drücke L3 am Controller), dann siehst du alle versteckten Gegenstände, solange du hältst. Nichts wird gelöscht: Versteckte Gegenstände liegen weiter am Boden."],
     ["Funktionieren Filter auf PlayStation und Xbox?", "Konsolen können keine Dateien laden. Wer auf Konsole spielt, legt den Filter vom PC oder Handy aus in seinem pathofexile.com-Konto ab, und er erscheint in der Filterliste im Spiel. Die Konsolen-Anleitung zeigt jeden Schritt."],
@@ -66,7 +66,7 @@ const FAQ_TR: Record<Exclude<Lang, "en">, [string, string][]> = {
   ],
   ru: [
     ["Куда положить файл фильтра лута?", "В Windows положите файл .filter в Документы\\My Games\\Path of Exile 2. В Linux со Steam (Proton) он лежит в папке compatdata игры, по тому же пути My Games. Затем в игре откройте Настройки, Игра, Фильтр предметов, выберите фильтр в списке и нажмите кнопку перезагрузки рядом с ним. Или напишите в чат /itemfilter и имя файла (без .filter)."],
-    ["Какую строгость выбрать?", "В кампании берите II Brazier или III Lantern. На картах берите IV Torch, пока у вас нет предметов примерно на 5 Divine Orb, потом V Candle. Делайте строже, когда на экране слишком много всего, и мягче, когда не хватает валюты. Подборщик на этой странице выберет за вас."],
+    ["Какую строгость выбрать?", "Ориентируйтесь на то, где вы в игре: Brazier для кампании, Lantern для ранних карт, Torch для карт, а Candle, Ember или Spark для поздних карт и фарма. Bonfire показывает больше всего. Делайте на шаг строже, когда на экране слишком много всего, и на шаг мягче, когда кажется, что вы пропускаете добычу. Подборщик на этой странице предложит вариант."],
     ["Может ли фильтр сам менять строгость?", "Да, с функцией Adaptive Filtering в бесплатном приложении. Выберите любой фильтр один раз, и приложение переключит его на более строгую версию, когда вы перейдёте из кампании в карты. Вы нажимаете кнопку перезагрузки в настройках игры, когда оно сообщит. Как это работает, описано на странице Adaptive Filtering. Это работает только на ПК: на PlayStation и Xbox функция недоступна, там строгость меняется вручную."],
     ["Как увидеть предметы, которые фильтр скрывает?", "Удерживайте Alt на ПК (или нажмите L3 на геймпаде), и все скрытые предметы будут видны, пока вы держите кнопку. Ничего не удаляется: скрытые предметы остаются на земле."],
     ["Работают ли фильтры на PlayStation и Xbox?", "Консоли не умеют загружать файлы. Игрок на консоли добавляет фильтр в свой аккаунт на pathofexile.com с ПК или телефона, и он появляется в списке фильтров в игре. В руководстве для консолей показан каждый шаг."],
@@ -80,7 +80,7 @@ const FAQ_TR: Record<Exclude<Lang, "en">, [string, string][]> = {
   ],
   ko: [
     ["아이템 필터 파일은 어디에 넣나요?", "Windows에서는 .filter 파일을 문서\\My Games\\Path of Exile 2 폴더에 넣으세요. Linux의 Steam(Proton)에서는 게임의 compatdata 폴더 안, 같은 My Games 경로에 있습니다. 그다음 게임에서 옵션, 게임, 아이템 필터를 열고 목록에서 필터를 고른 뒤 옆의 새로고침 버튼을 누르세요. 또는 채팅에 /itemfilter와 파일 이름(.filter 제외)을 입력하세요."],
-    ["엄격도는 무엇을 골라야 하나요?", "캠페인에서는 II Brazier나 III Lantern을 쓰세요. 지도에서는 아이템 가치가 Divine Orb 5개쯤 될 때까지 IV Torch, 그 뒤로는 V Candle을 쓰세요. 화면이 너무 복잡하면 더 엄격하게, 화폐가 부족하면 더 느슨하게 바꾸세요. 이 페이지의 선택 도구가 대신 골라 줍니다."],
+    ["엄격도는 무엇을 골라야 하나요?", "게임에서 어디쯤인지에 맞춰 고르세요: 캠페인은 Brazier, 초반 지도는 Lantern, 지도는 Torch, 후반 지도와 파밍은 Candle, Ember, Spark입니다. Bonfire가 가장 많이 보여 줍니다. 화면이 너무 복잡하면 한 단계 더 엄격하게, 놓치는 아이템이 있는 것 같으면 한 단계 느슨하게 바꾸세요. 이 페이지의 선택 도구가 하나를 추천해 줍니다."],
     ["필터가 스스로 엄격도를 바꿀 수 있나요?", "네, 무료 데스크톱 앱의 Adaptive Filtering로 가능합니다. 필터를 한 번만 고르면 캠페인에서 지도로 넘어갈 때 앱이 더 엄격한 버전으로 바꿔 줍니다. 앱이 알려 주면 게임 옵션에서 새로고침 버튼을 누르세요. 작동 방식은 Adaptive Filtering 페이지에서 볼 수 있습니다. PC에서만 작동합니다. PlayStation과 Xbox에서는 사용할 수 없으며, 엄격도를 직접 바꿔야 합니다."],
     ["필터가 숨긴 아이템은 어떻게 보나요?", "PC에서는 Alt를 누르고 있으면(컨트롤러는 L3) 누르는 동안 숨겨진 아이템이 모두 보입니다. 아무것도 지워지지 않습니다. 숨겨진 아이템은 바닥에 그대로 있습니다."],
     ["플레이스테이션과 Xbox에서도 필터가 되나요?", "콘솔은 파일을 불러올 수 없습니다. 콘솔 플레이어는 PC나 휴대폰으로 pathofexile.com 계정에 필터를 올리면 게임의 필터 목록에 나타납니다. 콘솔 가이드에서 모든 단계를 볼 수 있습니다."],
@@ -99,13 +99,9 @@ export const faqFor = (lang: Lang): [string, string][] => (lang === "en" ? FAQ :
 
 export type Stage = "campaign" | "early-maps" | "endgame";
 
-/** The strictness to start with, from where you are and roughly how many Divine Orbs you own. */
-export function suggestStrictness(stage: Stage, divines: number): Strictness {
-  if (stage === "campaign") return divines >= 5 ? "semi-strict" : "regular";
-  if (stage === "early-maps") return divines >= 5 ? "strict" : "semi-strict";
-  if (divines >= 100) return "uber-strict";
-  if (divines >= 5) return "very-strict";
-  return "strict";
+/** The strictness to start with, from where you are in the game. (Never from how much currency a player owns.) */
+export function suggestStrictness(stage: Stage): Strictness {
+  return stage === "campaign" ? "regular" : stage === "early-maps" ? "semi-strict" : "strict";
 }
 
 /** One step looser and one step stricter, for "too busy" or "missing currency". */

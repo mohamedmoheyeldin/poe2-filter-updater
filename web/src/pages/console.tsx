@@ -136,7 +136,7 @@ export default function Console() {
       <Section id="adaptive" title="Adaptive Filtering on console" lead="Adaptive Filtering is not available on PlayStation or Xbox. It needs the game's log file and filter folder on the computer the game runs on, and consoles have neither.">
         <div className="grid gap-4 md:grid-cols-2">
           <Panel title="What works today: changing strictness by hand">
-            <p className="text-md text-secondary">Every filter here has a static version that works on PlayStation and Xbox. Pick your class and a strictness by hand on {a("/filters", "Filters")} or in the {a("/editor", "editor")}, and the filter uses the area level the game reports to show more while you level and less later. Its strictness doesn't change by itself: when you want a stricter or looser one, copy the new version and paste it over the old one on pathofexile.com.</p>
+            <p className="text-md text-secondary">Every filter here has a static version that works on PlayStation and Xbox. Pick your class and a strictness by hand on {a("/filters", "Filters")} or in the {a("/editor", "editor")}. Nothing about strictness changes by itself on console: when you want a stricter or looser one, copy the new version and paste it over the old one on pathofexile.com.</p>
           </Panel>
           <Panel title="What's next" tone="brand">
             <p className="text-md text-secondary">I'm exploring different ways to do this within Grinding Gear Games' rules. If I find a way to make Adaptive Filtering work directly with your Path of Exile account, I'll be the first to bring it, as long as it meets GGG's rules.</p>
