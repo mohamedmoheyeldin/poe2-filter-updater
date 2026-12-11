@@ -1,4 +1,4 @@
-Put these files in `docs/` inside the poe2-filter-updater repo first: CLOUD_SYNC_SPEC.md, CLOUDFLARE_SETUP.md, GGG_COMMUNICATION.md, YOUR_STEPS.md. Then open Claude Code in the repo and paste everything below the line.
+Put these files in `docs/` inside the poe2-filter folder first: CLOUD_SYNC_SPEC.md, CLOUDFLARE_SETUP.md, GGG_COMMUNICATION.md, YOUR_STEPS.md. Then open Claude Code in the repo and paste everything below the line.
 
 ---
 

@@ -20,18 +20,20 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    # dev: only the website tests and the scan run (see "What changed?"), so SonarQube Cloud
+    # shows dev's overall state between releases. Everything else was checked in the pull request.
+    branches: [main, dev]
     tags: ['cloud-v*']
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# A newer push to the same pull request stops the older run. Runs on main and on tags (which
-# deploy) are never stopped halfway.
+# A newer push to the same pull request (or to dev) stops the older run. Runs on main and on
+# tags (which deploy) are never stopped halfway.
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/dev' }}
 
 jobs:
   # ── Stage 1 ─────────────────────────────────────────────────────────────────────────────────
@@ -47,8 +49,10 @@ jobs:
       app: ${{ steps.check.outputs.app }}
       website: ${{ steps.check.outputs.website }}
       quality: ${{ steps.check.outputs.quality }}
-      # The website tests also run on every push to main, so main's coverage is always measured.
+      # The website tests also run on every push to main and dev, so their coverage is always measured.
       web_tests: ${{ steps.check.outputs.website == 'true' || github.event_name == 'push' }}
+      # The same for the app tests, so main's Rust coverage is always measured too.
+      app_tests: ${{ steps.check.outputs.app == 'true' || github.event_name == 'push' }}
     steps:
       - id: check
         env:
@@ -56,6 +60,7 @@ jobs:
           REPO: ${{ github.repository }}
           EVENT: ${{ github.event_name }}
           REF_TYPE: ${{ github.ref_type }}
+          REF: ${{ github.ref }}
           PR: ${{ github.event.pull_request.number }}
           BEFORE: ${{ github.event.before }}
           SHA: ${{ github.sha }}
@@ -65,6 +70,11 @@ jobs:
             echo "::notice::Checking everything ($1)."
             exit 0
           }
+          if [ "$EVENT" = "push" ] && [ "$REF" = "refs/heads/dev" ]; then
+            for part in app website quality; do echo "$part=false" >> "$GITHUB_OUTPUT"; done
+            echo "::notice::A push to dev: only the website tests (for coverage) and the SonarQube Cloud scan run."
+            exit 0
+          fi
           case "$EVENT" in
             pull_request)
               files=$(gh api "repos/$REPO/pulls/$PR/files?per_page=100" --paginate --jq '.[] | .filename, (.previous_filename // empty)') ;;
@@ -215,10 +225,12 @@ jobs:
           if-no-files-found: ignore
 
   # The desktop app on the three systems it ships for. GitHub adds the system to the name.
+  # On Linux the tests run once with cargo-llvm-cov, which measures the Rust test coverage for the
+  # SonarQube Cloud scan (the proprietary Adaptive Filtering engine in src-tauri/adaptive/ is left out).
   app:
     name: App tests on
     needs: [changes, quick]
-    if: needs.changes.outputs.app == 'true'
+    if: needs.changes.outputs.app_tests == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -235,6 +247,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          components: ${{ runner.os == 'Linux' && 'llvm-tools-preview' || '' }}
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           workspaces: src-tauri
@@ -242,8 +256,31 @@ jobs:
           # (saving took about 40 seconds per system and no other pull request could use it).
           save-if: ${{ github.event_name != 'pull_request' }}
       - name: Tests
+        if: runner.os != 'Linux'
         working-directory: src-tauri
         run: cargo test --locked
+      - name: Coverage tool
+        if: runner.os == 'Linux'
+        uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2.91.0
+        with:
+          tool: cargo-llvm-cov
+      - name: Tests (with coverage)
+        if: runner.os == 'Linux'
+        working-directory: src-tauri
+        run: |
+          mkdir -p coverage
+          cargo llvm-cov --locked --lcov --output-path coverage/lcov.info --ignore-filename-regex '(^|/)(adaptive|tests)/'
+          # The report names files by their full path on the runner; the scan reads from the repo root.
+          sed -i "s|^SF:$GITHUB_WORKSPACE/|SF:|" coverage/lcov.info
+          grep -c '^SF:src-tauri/' coverage/lcov.info
+      - name: Keep the coverage report
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: coverage-app
+          path: src-tauri/coverage/lcov.info
+          retention-days: 1
+          if-no-files-found: ignore
       # The slow, fully optimized build (about two and a half minutes per system) runs on main and
       # on "Run workflow". Pull requests skip it: the tests above compile the same code, and the
       # Release workflow builds it again before anything ships.
@@ -319,7 +356,7 @@ jobs:
   e2e:
     name: End-to-end tests (UI and API)
     needs: [quick, web, worker]
-    if: ${{ !cancelled() && needs.quick.result == 'success' && needs.web.result != 'failure' && needs.worker.result != 'failure' }} # GitHub's own spelling: us-english-ok
+    if: ${{ !cancelled() && github.ref != 'refs/heads/dev' && needs.quick.result == 'success' && needs.web.result != 'failure' && needs.worker.result != 'failure' }} # GitHub's own spelling: us-english-ok
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -381,7 +418,7 @@ jobs:
   # is skipped, not failed. Automatic Analysis must stay off on sonarcloud.io.
   sonar:
     name: SonarQube Cloud scan
-    needs: [quick, web, worker]
+    needs: [quick, web, worker, app]
     if: ${{ !cancelled() && needs.quick.result == 'success' && github.ref_type != 'tag' }} # GitHub's own spelling: us-english-ok
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -417,6 +454,14 @@ jobs:
         with:
           name: coverage-web
           path: web/coverage
+      # Already named from the repo root (src-tauri/...).
+      - name: Coverage from the app tests
+        if: steps.token.outputs.present == 'true' && needs.app.result != 'skipped'
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: coverage-app
+          path: src-tauri/coverage
       # The reports name files from inside cloud/ and web/; the scan reads from the repo root.
       - name: Point the coverage reports at the repo root
         if: steps.token.outputs.present == 'true'
@@ -457,7 +502,7 @@ jobs:
       - env:
           CHANGES: ${{ needs.changes.result }}
           QUICK: ${{ needs.quick.result }}
-          WANTED: ${{ needs.changes.outputs.app }}
+          WANTED: ${{ needs.changes.outputs.app_tests }}
           APP: ${{ needs.app.result }}
         run: |
           echo "what changed: $CHANGES, quick checks: $QUICK, app changed: $WANTED, app tests: $APP"
@@ -521,12 +566,32 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: lts/*
-      - name: Test totals from the earlier stages
+      # One step per file set: a pattern that matches a single artifact unpacks it without its
+      # folder, and the report then can't tell whose totals it is reading.
+      - name: Web page test totals
         continue-on-error: true
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          path: report-input
-          pattern: '{coverage,totals}-*'
+          name: coverage-web
+          path: report-input/coverage-web
+      - name: Website test totals
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: coverage-cloud
+          path: report-input/coverage-cloud
+      - name: Accessibility and keyboard totals
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: totals-a11y
+          path: report-input/totals-a11y
+      - name: End-to-end test totals
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: totals-e2e
+          path: report-input/totals-e2e
       - name: Write the report
         env:
           GH_TOKEN: ${{ github.token }}
@@ -546,7 +611,7 @@ jobs:
   deploy:
     name: Deploy the website
     needs: [changes, cloud_gate, site_gate, e2e]
-    if: ${{ !cancelled() && github.event_name == 'push' && needs.changes.outputs.website == 'true' && needs.cloud_gate.result == 'success' && needs.site_gate.result == 'success' && needs.e2e.result == 'success' }} # GitHub's own spelling: us-english-ok
+    if: ${{ !cancelled() && github.event_name == 'push' && github.ref != 'refs/heads/dev' && needs.changes.outputs.website == 'true' && needs.cloud_gate.result == 'success' && needs.site_gate.result == 'success' && needs.e2e.result == 'success' }} # GitHub's own spelling: us-english-ok
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: production
