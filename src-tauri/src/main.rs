@@ -199,18 +199,14 @@ fn setup_install_links(app: &tauri::AppHandle, background: bool) {
     }
     let handle = app.clone();
     app.deep_link().on_open_url(move |event| {
-        let urls: Vec<String> = event.urls().iter().map(|u| u.to_string()).collect();
-        if deeplink::receive(&urls) {
+        if deeplink::receive(event.urls()) {
             show_window(&handle);
             let _ = handle.emit("install-link", ());
         }
     });
     // Started by the link itself (the app wasn't running): the window reads it once it is ready.
-    if let Ok(Some(urls)) = app.deep_link().get_current() {
-        let urls: Vec<String> = urls.iter().map(|u| u.to_string()).collect();
-        if deeplink::receive(&urls) && background {
-            show_window(app);
-        }
+    if deeplink::receive(app.deep_link().get_current().ok().flatten().unwrap_or_default()) && background {
+        show_window(app);
     }
 }
 

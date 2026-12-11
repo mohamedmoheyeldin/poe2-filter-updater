@@ -8,7 +8,7 @@ import { openSelector } from "./selector";
 import { maybeOnboard } from "./onboarding";
 import { installForgedSelects } from "../shared/forged-select";
 import { installErrorReporting, reportError } from "../shared/client-errors";
-import { appInstallLink, canInstallWithApp, openInApp } from "../shared/app-link";
+import { canInstallWithApp, installWithApp, shareAppLink } from "../shared/app-link";
 
 import { api, blankRecipe, change, changeCount, commit, currentLocal, decodeRecipe, encodeRecipe, newId, onChange, redo, S, snapshot, undo, type Catalog, type Me } from "./state";
 import { renderChangelog } from "./views/changelog";
@@ -221,16 +221,9 @@ async function linkParts() {
 }
 
 /** Opens the desktop app with this filter (poe2filters://install), where the player confirms. */
-async function installWithApp(): Promise<void> {
+async function installInApp(): Promise<void> {
   const p = await linkParts();
-  const url = appInstallLink(p.sync ? { code: p.code, auto: true, cls: p.cls, level: p.level } : { code: p.code });
-  if (!url) {
-    toast("This filter has too many changes for a link. Use Share link and paste it in the app instead.", true);
-    return;
-  }
-  toast("Opening the desktop app… If your browser asks, choose Open.");
-  openInApp(url, (r) => {
-    if (r === "opened") { toast("Check the desktop app: it asks before it installs anything."); return; }
+  installWithApp(shareAppLink(p.code, p.sync, p.cls, p.level), toast, () => {
     const m = modal("Didn't the app open?", h("div", {},
       h("p", { text: "Install with the app needs the free PoE2 Filter desktop app for Windows, Mac or Linux. Get it, open it once, then press Install with the app again." }),
       h("p", { class: "muted small", text: "Already have it? Your browser may have blocked the link: look for a prompt near the address bar." })),
@@ -331,7 +324,7 @@ async function bottomBar(): Promise<void> {
             icon(folder ? "download" : "folder"), h("span", { text: folder ? "Save to game folder" : "Select game folder" }))
         : h("button", { class: "primary", title: "Download the .filter file, then put it in Documents › My Games › Path of Exile 2", onclick: () => saveFile() }, icon("download"), h("span", { text: "Download .filter" })),
       S.poeSync ? h("button", { text: S.me ? "Sync to account" : "Log in to sync", onclick: syncDialog }) : null,
-      canInstallWithApp() ? h("button", { title: "Opens the free desktop app with this filter. It asks before it installs anything, then keeps it up to date.", onclick: () => void installWithApp() }, icon("monitor"), h("span", { text: "Install with the app" })) : null,
+      canInstallWithApp() ? h("button", { title: "Opens the free desktop app with this filter. It asks before it installs anything, then keeps it up to date.", onclick: () => void installInApp() }, icon("monitor"), h("span", { text: "Install with the app" })) : null,
       h("button", { title: "A link that opens a copy of your filter, for friends", onclick: () => shareLink() }, icon("share"), h("span", { text: "Share link" }))),
     h("div", { class: "grp" },
       h("button", { class: "icon-btn", title: "Back to top", "aria-label": "Back to top", onclick: () => window.scrollTo({ top: 0, behavior: "smooth" }) }, icon("up", 18)),

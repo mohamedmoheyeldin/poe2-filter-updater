@@ -19,7 +19,7 @@ import { Picker } from "@/components/poe2/search-panel";
 import { buildFilter, fileName, saveFile, shareCode } from "@/lib/filter-build";
 import { cx } from "@/utils/cx";
 import { InstallWithApp } from "@/components/poe2/install-with-app";
-import { appInstallLink, canInstallWithApp } from "@shared/app-link";
+import { canInstallWithApp, shareAppLink } from "@shared/app-link";
 
 export interface Main { id: string; name: string; tagline: string; family: string; familyName: string; tags: string[] }
 
@@ -115,10 +115,8 @@ export function MainOptions({ m, choice, onChange, onClose }: { m: Main; choice:
   const editorLink = async () => `${location.origin}/editor#f=${await shareCode(name, mainRecipe({ ...choice, level: auto ? AUTO_LEVELS.maps : choice.level }))}${sync ? syncPart() : ""}`;
   const customize = async () => { location.href = await editorLink(); };
   // The same choice as the link, for the desktop app (poe2filters://install, see @shared/app-link).
-  const appLink = async () => appInstallLink({
-    code: await shareCode(name, mainRecipe({ ...choice, level: auto ? AUTO_LEVELS.maps : choice.level })),
-    ...(sync ? { auto: true, cls: clsAuto ? "" : choice.cls && CLASS_WEAPONS[choice.cls] ? choice.cls : "all", level: auto ? undefined : choice.level } : {}),
-  });
+  const appLink = async () => shareAppLink(await shareCode(name, mainRecipe({ ...choice, level: auto ? AUTO_LEVELS.maps : choice.level })),
+    sync, clsAuto ? "" : choice.cls && CLASS_WEAPONS[choice.cls] ? choice.cls : "all", auto ? undefined : choice.level);
   const withApp = canInstallWithApp();
   const copy = async () => {
     const url = await editorLink();

@@ -138,10 +138,11 @@ pub struct Pending {
 static PENDING: Mutex<Option<Pending>> = Mutex::new(None);
 
 /// Keep the last of `urls` that is ours for the window. Returns true when there was one.
-pub fn receive<S: AsRef<str>>(urls: &[S]) -> bool {
-    let Some(url) = urls.iter().map(|u| u.as_ref()).filter(|u| u.len() > SCHEME.len() && u[..SCHEME.len()].eq_ignore_ascii_case(SCHEME)).last() else {
+pub fn receive<U: std::fmt::Display>(urls: impl IntoIterator<Item = U>) -> bool {
+    let Some(url) = urls.into_iter().map(|u| u.to_string()).filter(|u| u.len() > SCHEME.len() && u.is_char_boundary(SCHEME.len()) && u[..SCHEME.len()].eq_ignore_ascii_case(SCHEME)).last() else {
         return false;
     };
+    let url = url.as_str();
     let next = match parse(url) {
         Ok(link) => Pending { link: Some(link), error: None },
         Err(e) => Pending { link: None, error: Some(e) },
@@ -227,12 +228,13 @@ mod tests {
 
     #[test]
     fn the_window_gets_the_newest_link_once() {
-        assert!(!receive(&["--background", "https://example.com"]));
-        assert!(receive(&["poe2filters://install?filter=one", "poe2filters://install?filter=two"]));
+        assert!(!receive(["--background", "https://example.com", "é"]));
+        assert!(!receive(Vec::<String>::new()));
+        assert!(receive(["poe2filters://install?filter=one", "poe2filters://install?filter=two"]));
         let p = take().unwrap();
         assert_eq!(p.link.unwrap().filter.as_deref(), Some("two"));
         assert!(take().is_none());
-        assert!(receive(&["poe2filters://nope"]));
+        assert!(receive(["poe2filters://nope"]));
         assert!(take().unwrap().error.is_some());
     }
 }
