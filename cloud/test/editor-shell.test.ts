@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fillShell, navHtml, cardHtml, iconHtml, wireNav, type Mode } from "../src/editor/shell-html";
+import { drawNav, fillShell, navHtml, cardHtml, iconHtml, wireNav, type Mode } from "../src/editor/shell-html";
 import page from "../public/editor.html?raw";
 
 describe("editor page shell", () => {
@@ -25,6 +25,11 @@ describe("editor page shell", () => {
     expect(found).toBe(1);
     // A page without the Find button still gets its mode switch.
     expect(() => wireNav({ querySelectorAll: () => [], querySelector: () => null }, { mode: () => {}, find: () => {} })).not.toThrow();
+  });
+  it("draws the bar in the asked mode before hooking it up", () => {
+    const nav = { innerHTML: "", querySelectorAll: () => [], querySelector: () => null };
+    drawNav(nav, "advanced", { mode: () => {}, find: () => {} });
+    expect(nav.innerHTML).toBe(navHtml("advanced"));
   });
   it("draws unknown icons as the help icon and escapes the filter name", () => {
     expect(iconHtml("nope")).toBe(iconHtml("help"));

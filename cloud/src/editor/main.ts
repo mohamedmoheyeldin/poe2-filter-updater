@@ -29,7 +29,7 @@ import { accountFilters, importDialog, loadAccountFilters } from "./views/start"
 import { recipeProblem } from "../filter/recipe";
 import { openTier, renderTiers } from "./views/tiers";
 import { publicFetch, siteJson } from "../shared/public-fetch";
-import { LEFT, RIGHT, SIMPLE, navHtml, wireNav, type Mode } from "./shell-html";
+import { LEFT, RIGHT, SIMPLE, drawNav, type Mode } from "./shell-html";
 
 /** "Could not load..." -> "Could not load": the sentence around it adds its own full stop. */
 function withoutEndDots(s: string): string {
@@ -329,16 +329,8 @@ function toggleDock(): void {
 function shellNav(): void {
   // Same markup as the page already has (written into editor.html when the site is built); drawn
   // again here so the handlers are fresh and a page served without it still gets the bar.
-  const nav = $("#ed-nav");
-  nav.innerHTML = navHtml(mode);
-  wireNav(nav, {
-    mode: (m) => {
-      setMode(m);
-      if (m === "simple" && !SIMPLE.has(route().tab)) location.hash = "#presets";
-      else render(); // the Setup steps differ between the modes
-    },
-    find: () => booted && openFind(),
-  });
+  const pickMode = (m: Mode) => { setMode(m); if (m === "simple" && !SIMPLE.has(route().tab)) location.hash = "#presets"; else render(); }; // the Setup steps differ between the modes
+  drawNav($("#ed-nav"), mode, { mode: pickMode, find: () => booted && openFind() });
   applyMode();
 }
 

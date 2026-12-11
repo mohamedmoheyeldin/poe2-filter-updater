@@ -71,6 +71,12 @@ export function wireNav(nav: NavRoot, on: { mode(m: Mode): void; find(): void })
   nav.querySelector(".nav-find")?.addEventListener("click", () => on.find());
 }
 
+/** Draws the tab bar into `nav` (the #ed-nav element) with `mode`'s tabs showing, and hooks it up. */
+export function drawNav(nav: NavRoot & { innerHTML: string }, mode: Mode, on: { mode(m: Mode): void; find(): void }): void {
+  nav.innerHTML = navHtml(mode);
+  wireNav(nav, on);
+}
+
 /** Writes the nav and card into the editor page between its <!--shell:...--> markers. */
 export function fillShell(page: string): string {
   const put = (html: string, key: string, inner: string) => {
