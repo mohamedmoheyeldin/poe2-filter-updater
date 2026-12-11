@@ -2,7 +2,7 @@ POE2 Filters — Master Plan and Handoff for Claude Code
 
 > **Note (December 10, 2026):** publishing, publisher profiles, ratings, reports and top lists were retired. Mentions of them below are history. See [RETIRED-PUBLISHING.md](RETIRED-PUBLISHING.md).
 
-Project: POE2 Filters (website: poe2filters.com) plus the local desktop app in C:\Projects\poe2-filter-updater. Owner: Mohamed. Document version: 2026-12-07 (v3). v2 added the current-state snapshot (section 0.5), made the preview overhaul the top priority (section 7), and recorded the open decisions. v3 moves everything tied to pathofexile.com (account sync, GGG sign-in, character import, official validation) to the future (section 0.6): nothing in the product asks users to do anything with their PoE account now.
+Project: POE2 Filters (website: poe2filters.com) plus the local desktop app in C:\Projects\poe2-filter. Owner: Mohamed. Document version: 2026-12-07 (v3). v2 added the current-state snapshot (section 0.5), made the preview overhaul the top priority (section 7), and recorded the open decisions. v3 moves everything tied to pathofexile.com (account sync, GGG sign-in, character import, official validation) to the future (section 0.6): nothing in the product asks users to do anything with their PoE account now.
 
 0. Read this first (instructions for Claude Code)
 Do not stop or undo current work. Finish or checkpoint whatever task is in progress first. This plan is layered on top of the existing code. It does not replace it.

@@ -19,9 +19,25 @@ How this file is written (scripts/changelog.mjs reads it; `node scripts/changelo
 
 - [Website] [App] Install with the app: a new button on every filter's page, in each filter's options on the Filters page and in the editor's bottom bar opens the desktop app with that filter. The app shows the filter's name, asks before it installs anything, then puts it in your game folder and keeps it up to date. Links set up for Adaptive Filtering open straight into its setup. Only shown on Windows, Mac and Linux computers. Needs the newest app; without it, the button points to the download.
 
+## Beta V10 - 2026-12-11
+<!-- build: 0.12.0 -->
+
+Small reliability fixes in the app, a place on GitHub to ask questions and share filters, and clearer words about the Windows installer.
+
+### Added
+
+- [Website] There's now a place to ask questions, suggest ideas and show off your own filters: [Discussions on GitHub](https://github.com/mohamedmoheyeldin/poe2-filters/discussions), linked from the About page.
+
 ### Changed
 
+- [Website] On a very busy day, when parts of poe2filters.com have to pause, a short note at the top of the page says so. Filter downloads, filter pages and the desktop app keep working.
+- [App] When poe2filters.com is very busy, the app says so plainly, keeps your filters as they are and tries again on its next check.
 - [Website] The Desktop app page and the code signing policy now say plainly that the Windows installer isn't code signed yet, and how to get past the Windows warning.
+
+### Fixed
+
+- [App] Turning Keep running in the background on or off, and Remove everything, no longer make the window wait while files are written.
+- [App] The Adaptive Filtering list of items to show again keeps a steady order, whatever language your computer uses.
 
 ## Beta V9 - 2026-12-11
 <!-- build: 0.11.0 -->
