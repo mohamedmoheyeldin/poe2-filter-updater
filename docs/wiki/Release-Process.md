@@ -18,7 +18,7 @@ flowchart LR
 
 ## Release names
 
-Players only ever see a **release name**, such as **Beta V8**. Build numbers stay inside the repository and the installer file names, and never appear in the app's screens or on the website.
+Players only ever see a **release name**, such as **Beta V9**. Build numbers stay inside the repository and the installer file names, and never appear in the app's screens or on the website.
 
 The app and the website each have their own release name, and a script in CI checks that the names and the build files agree.
 

@@ -63,6 +63,10 @@ No. Adaptive Filtering needs the game's local log, which consoles don't have. Se
 - With **Keep running in the background** off, the app does nothing while it's closed.
 - With **Keep my edits** on, a file you changed by hand is left alone on purpose.
 
+## The app isn't running after I restart my computer
+
+Check that **Keep running in the background** and **Start when my computer starts** are both on in Settings. The app puts its start entry back every time it opens, so opening it once repairs a missing entry.
+
 ## Still stuck?
 
 [Report a bug](https://poe2filters.com/report) with your system, the app's release name (shown under **About & updates**) and what you expected to happen. The app's **Report a problem** link fills most of that in for you.
