@@ -92,5 +92,6 @@ describe("the desktop app page", () => {
     expect(ld.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(ld.releaseNotes).toBe("https://poe2filters.com/desktop/whats-new");
     expect(ld).not.toHaveProperty("aggregateRating"); // no made-up ratings
+    expect((ld.featureList as string[]).length).toBeGreaterThan(1);
   });
 });

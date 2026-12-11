@@ -222,8 +222,8 @@ function orgLd(env: Pick<Env, "PUBLIC_ORIGIN">) {
   };
 }
 
-/** ISO date ("2026-12-10") of the newest release that shipped an app build. */
-const latestAppDate = (): string | undefined => CHANGELOG.find((r) => r.build)?.date;
+/** The newest app release's date as YYYY-MM-DD (docs/CHANGELOG.md). */
+const NEWEST_APP_DATE = CHANGELOG.find((r) => r.build)?.date;
 
 /** /desktop: the app as a free download for Windows, Mac and Linux. Version is the release name players see. */
 function desktopLd(env: Pick<Env, "PUBLIC_ORIGIN">, lang: Lang = "en") {
@@ -238,9 +238,14 @@ function desktopLd(env: Pick<Env, "PUBLIC_ORIGIN">, lang: Lang = "en") {
     applicationSubCategory: "Path of Exile 2 loot filter manager",
     operatingSystem: "Windows 10, Windows 11, macOS, Linux",
     softwareVersion: APP_RELEASES[0]?.name,
-    // The newest app release's date and notes (docs/CHANGELOG.md); no ratings or reviews: there are none to show.
-    ...(latestAppDate() ? { dateModified: latestAppDate() } : {}),
+    // The newest release's date (CHANGELOG.md) and its notes, so search results can show how fresh it is.
+    ...(NEWEST_APP_DATE ? { dateModified: NEWEST_APP_DATE } : {}),
     releaseNotes: abs(env, "/desktop/whats-new"),
+    featureList: [
+      "Installs poe2filters.com loot filters in your Path of Exile 2 folder",
+      "Keeps them up to date by itself, in the background",
+      "Adaptive Filtering: strictness and class rules that follow your character",
+    ],
     downloadUrl: abs(env, "/desktop"),
     image: abs(env, "/img/app/app-top.webp"),
     screenshot: ["app-top", "app-site", "app-updates"].map((n) => abs(env, `/img/app/${n}.webp`)),
