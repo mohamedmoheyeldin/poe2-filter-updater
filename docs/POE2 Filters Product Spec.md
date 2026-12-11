@@ -8,7 +8,7 @@ Dec 7, 2026 · @Mohamed Moheyeldin
 
 Treat this spec as the full picture, not a checklist. Before building or changing any feature, review it against the whole project and improve it so every part fits together.
 
-1. **Read the whole spec first.** Then read the current code in `C:\Projects\poe2-filter-updater` and the website code. Map what already exists to the sections below.
+1. **Read the whole spec first.** Then read the current code in `C:\Projects\poe2-filter` and the website code. Map what already exists to the sections below.
 2. **Audit what is already built.** For every existing feature, write down how it could be better, simpler, faster or more consistent with the rest of this spec. Fix the gaps before adding new features.
 3. **Check every feature from three angles:**
    - **End user:** Is it obvious, quick and pleasant for a player who just wants a good filter?

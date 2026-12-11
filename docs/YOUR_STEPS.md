@@ -92,7 +92,7 @@ Claude Code does the coding. These are the things only you can do.
 2. **Create a Cloudflare account** (free) and add the domain to it.
 3. **Create a GitHub fine-grained token** (read-only, public repos) for the rule updates checks.
 4. On your PC: install Node.js LTS, then run `npx wrangler login` once.
-5. Put the 4 docs in `C:\Projects\poe2-filter-updater\docs\`, open Claude Code in that folder, and paste `CLAUDE_CODE_PROMPT.md`.
+5. Put the 4 docs in `C:\Projects\poe2-filter\docs\`, open Claude Code in that folder, and paste `CLAUDE_CODE_PROMPT.md`.
 6. Approve Claude Code's plan, and let it build phases 1–7 against the mocks.
 
 ## When the website is live on staging

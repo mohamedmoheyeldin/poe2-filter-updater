@@ -205,6 +205,11 @@ function coverageCell(fresh) {
   return `${bar(fresh.new_coverage)} **${pct(fresh.new_coverage)}** of ${count(toCover)} new lines that tests can reach`;
 }
 
+function duplicationCell(fresh) {
+  if (!num(fresh.new_lines)) return 'no new code to measure';
+  return `**${pct(fresh.new_duplicated_lines_density)}** of ${count(fresh.new_lines)} new lines`;
+}
+
 function conditionLines(gate) {
   if (!gate?.conditions?.length) return [];
   return [
@@ -261,7 +266,7 @@ function sonarSection(sonar, state, pr) {
     '|---|---|',
     `| New issues | ${issuesCell(sonar)} |`,
     `| Coverage | ${coverageCell(f)} |`,
-    `| Duplication | **${pct(f.new_duplicated_lines_density)}** of ${count(f.new_lines)} new lines |`,
+    `| Duplication | ${duplicationCell(f)} |`,
     `| Security hotspots to review | **${count(f.new_security_hotspots)}** |`,
     '',
     ...conditionLines(sonar.gate),
@@ -310,7 +315,7 @@ function testSection(results) {
     ['Quick checks', results.quick?.result, null, null, 'spelling, changelog, release names, design tokens'],
     ['Web page tests', results.web?.result, vitestTotals('coverage-web'), lcovLines(inputDir, 'coverage-web', 'lcov.info'), 'no website changes'],
     ['Website tests (Worker)', results.worker?.result, vitestTotals('coverage-cloud'), lcovLines(inputDir, 'coverage-cloud', 'lcov.info'), 'no website changes'],
-    ['App tests (Windows, macOS, Linux)', results.app?.result, null, null, 'no app changes'],
+    ['App tests (Windows, macOS, Linux)', results.app?.result, null, lcovLines(inputDir, 'coverage-app', 'lcov.info'), 'no app changes'],
     ['Accessibility and keyboard', results.a11y?.result, playwrightTotals('totals-a11y'), null, 'no website changes'],
     ['End-to-end tests (UI and API)', results.e2e?.result, playwrightTotals('totals-e2e'), null, ''],
   ];
