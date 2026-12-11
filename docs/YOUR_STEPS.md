@@ -9,7 +9,7 @@ switches something on.
 |---|---|---|---|
 | 1 | Require the new checks on `main` and protect `dev` | GitHub > Settings > Rules | Nothing merges with a failing check; `dev` can't be deleted |
 | 2 | Turn on Dependabot alerts and security updates | GitHub > Settings > Advanced Security | Security fixes arrive as pull requests |
-| 3 | Finish SignPath (Windows signing) | signpath.io, then GitHub variables and secrets | Signed Windows installers, no SmartScreen warning |
+| 3 | Windows signing (on hold: SignPath declined, reapply later) | signpath.io, then GitHub variables and secrets | Signed Windows installers, no SmartScreen warning |
 | 4 | Add the Apple secrets | GitHub > Settings > Secrets | Signed and notarized Mac app, no "Open Anyway" |
 | 5 | Turn on Early Hints | Cloudflare > Speed > Optimization | Faster first paint (free) |
 | 6 | Test the `.msi` hand-over once | A Windows PC | Lets the `.msi` be dropped completely later |
@@ -41,7 +41,8 @@ This could not be checked from the build machine, so look even if you think it i
 
 ### 3. Windows code signing (SignPath)
 
-Waiting on SignPath Foundation's answer to the application. When they approve, follow
+SignPath Foundation declined the application on December 10, 2026 (not enough public visibility yet);
+it can be sent again later. Until then Windows builds stay unsigned. If a later application is approved, follow
 `SECRETS.md` sections 4 and 5: the repository variable `SIGNPATH_ORGANIZATION_ID` and the secret
 `SIGNPATH_API_TOKEN`. The release workflow is already prepared and stays unsigned until both exist.
 After the first signed release: remove the "Run anyway" hint from `/desktop`, the README and the
