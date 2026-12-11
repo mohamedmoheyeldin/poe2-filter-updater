@@ -267,7 +267,7 @@ function faqLd(lang: Lang = "en") {
 
 const esc = (s: string) => s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 /** JSON inside <script>: "<" can't close the tag. */
-const ldJson = (o: unknown) => JSON.stringify(o).replaceAll("<", "\\u003c");
+const ldJson = (o: unknown) => JSON.stringify(o).replaceAll("<", String.raw`\u003c`);
 
 /** The tags to add to <head>. */
 export function headTags(env: Pick<Env, "PUBLIC_ORIGIN">, meta: PageMeta, reqOrigin?: string): string {

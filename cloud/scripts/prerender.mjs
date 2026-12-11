@@ -83,7 +83,9 @@ function pagePreloads() {
   return (route) => {
     // "/de/desktop" -> desktop, "/f/<id>" -> filter, "/" -> home (the router in web/src/main.tsx).
     const base = route.replace(/^\/(?:pt|es|de|ru|ko)(?=\/|$)/, "") || "/";
-    const name = base === "/" ? "home" : base.startsWith("/f/") ? "filter" : base.slice(1).replaceAll("/", "-");
+    let name = base.slice(1).replaceAll("/", "-");
+    if (base === "/") name = "home";
+    else if (base.startsWith("/f/")) name = "filter";
     const key = `src/pages/${name}.tsx`;
     if (!manifest[key]) return "";
     const need = new Set();
