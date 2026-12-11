@@ -15,7 +15,6 @@ export interface StoredDoc {
   id: string;
   name: string;
   recipe: object;
-  [key: string]: unknown;
 }
 
 const isPlainObject = (v: unknown): v is Record<string, unknown> =>
