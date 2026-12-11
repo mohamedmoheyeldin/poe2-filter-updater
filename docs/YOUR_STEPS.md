@@ -18,13 +18,15 @@ switches something on.
 
 GitHub > repository > Settings > Rules > Rulesets.
 
-- [ ] Open the ruleset **Main Branch** > *Require status checks to pass* > add: `Site quality`,
-      `Dependency audit`, `Secret scan` (next to the existing `Cloud tests` and `App tests`).
+- [ ] Open the ruleset **Main Branch** > *Require status checks to pass* > add: `Site quality`
+      and `Quick checks` (next to the existing `Cloud tests` and `App tests`). Not `Secret scan`
+      or `Dependency audit`: the secret scan is part of `Quick checks`, and the audit only runs
+      when a dependency changes, so a pull request without one would wait forever.
       Add them only after this work is on `main`, or pull requests into `main` will wait forever
       for checks that don't exist there yet.
 - [ ] New ruleset **Dev Branch**: target branch `dev`, enforcement Active. Tick *Restrict
       deletions* and *Block force pushes*, and *Require status checks to pass* with `Cloud tests`,
-      `App tests`, `Site quality`, `Dependency audit`, `Secret scan`. Leave *Require a pull request*
+      `App tests`, `Site quality`, `Quick checks`. Leave *Require a pull request*
       off if you still want to push small things to `dev` directly.
 - [ ] Settings > General > Pull Requests: leave *Allow auto-merge* off. Dependabot's minor and
       patch updates are merged by `.github/workflows/dependabot-automerge.yml`, which checks every
