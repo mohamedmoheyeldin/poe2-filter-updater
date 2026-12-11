@@ -61,7 +61,6 @@ pathofexile.com sign-in (real and practice), account sync, the old dashboard flo
 
 ## Broken / known issues
 
-- The editor shifts its layout while it loads on phones (Lighthouse layout shift about 0.29). Needs a loading skeleton that matches the final layout.
 - `release.yml`: three actions are pinned by tag, not commit (upload-artifact, download-artifact, SignPath).
 - URL sources added in the admin panel are stored but can't be used as editor bases yet.
 - The editor's old preview CSS (`.lp-*` in `editor.css`) is now unused and can be removed.
