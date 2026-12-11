@@ -11,8 +11,8 @@ import { S } from "./state";
 import { showLine } from "./views/output";
 
 /** Wiki and database pages for an item (opened in a new tab). */
-export const wikiUrl = (item: string) => `https://www.poe2wiki.net/wiki/${encodeURIComponent(item.replace(/ /g, "_"))}`;
-export const poe2dbUrl = (item: string) => `https://poe2db.tw/us/${encodeURIComponent(item.replace(/ /g, "_"))}`;
+export const wikiUrl = (item: string) => `https://www.poe2wiki.net/wiki/${encodeURIComponent(item.replaceAll(" ", "_"))}`;
+export const poe2dbUrl = (item: string) => `https://poe2db.tw/us/${encodeURIComponent(item.replaceAll(" ", "_"))}`;
 
 export function itemLinks(item: string): HTMLElement {
   const a = (href: string, text: string, title: string) => h("a", { href, target: "_blank", rel: "noopener", text, title });
