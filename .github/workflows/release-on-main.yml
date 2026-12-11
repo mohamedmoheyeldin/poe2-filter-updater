@@ -107,7 +107,7 @@ jobs:
   sync:
     name: Merge main back into dev
     needs: [plan, release]
-    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    if: ${{ !cancelled() && needs.plan.result == 'success' }} # GitHub's own spelling: us-english-ok
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
