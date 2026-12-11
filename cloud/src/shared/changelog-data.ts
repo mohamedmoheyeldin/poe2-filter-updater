@@ -26,9 +26,20 @@ export const CHANGELOG: ChangelogRelease[] = [
     "id": "beta-v10",
     "date": "2026-12-11",
     "build": "0.12.0",
-    "summary": "Small reliability fixes in the app, found by a new code quality check, and clearer words about the Windows installer.",
+    "summary": "Small reliability fixes in the app, a place on GitHub to ask questions and share filters, and clearer words about the Windows installer.",
     "note": "",
     "groups": [
+      {
+        "name": "Added",
+        "items": [
+          {
+            "tags": [
+              "Website"
+            ],
+            "text": "There's now a place to ask questions, suggest ideas and show off your own filters: [Discussions on GitHub](https://github.com/mohamedmoheyeldin/poe2-filters/discussions), linked from the About page."
+          }
+        ]
+      },
       {
         "name": "Changed",
         "items": [
