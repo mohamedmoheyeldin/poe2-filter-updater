@@ -16,7 +16,13 @@ const NAV = ["/filters", "/adaptive", "/editor", "/guide", "/desktop", "/about"]
 const savedLang = (): Lang | null => { try { return localStorage.getItem(SAVED_LANG) as Lang | null; } catch { return null; } };
 const saveLang = (l: Lang) => { try { localStorage.setItem(SAVED_LANG, l); } catch { /* private mode */ } };
 /** The same page in another language, or that language's home page when this page isn't translated. */
-const switchTo = (l: Lang) => { saveLang(l); location.href = localPath(isTranslated(basePath) ? basePath : "/", l) + location.hash; };
+const switchTo = (l: Lang) => {
+  if (!(LANGS as readonly string[]).includes(l)) return;
+  saveLang(l);
+  const url = new URL(localPath(isTranslated(basePath) ? basePath : "/", l), location.origin);
+  url.hash = location.hash;
+  location.assign(url.href);
+};
 
 /** The language picker: a plain select (the site's own dropdown look), in the header and the footer. */
 export function LangPicker({ className }: { className?: string }) {

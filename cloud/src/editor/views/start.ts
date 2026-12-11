@@ -95,7 +95,7 @@ export function renderStart(root: HTMLElement): void {
               h("td", {}, h("button", { text: "Open", onclick: () => openDoc({ id: f.id, name: f.name, recipe: f.recipe, account: { synced: f.synced } }) })),
               h("td", {}, h("button", { class: "danger", text: "Delete", onclick: async () => {
                 if (!confirm(`Delete “${f.name}” from your account? A copy already on your Path of Exile account stays there.`)) return;
-                accountList = (await api<{ filters: AccountFilter[] }>(`/api/custom-filters/${f.id}`, { method: "DELETE" })).filters;
+                accountList = (await api<{ filters: AccountFilter[] }>(`/api/custom-filters/${encodeURIComponent(f.id)}`, { method: "DELETE" })).filters;
                 renderStart(root);
               } }))))))
       : null,

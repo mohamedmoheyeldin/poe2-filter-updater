@@ -285,8 +285,12 @@ export function redo(): void {
   void commit();
 }
 
+const UNSAFE_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
 /** Move an item in a tier list (back to its base tier = no change). */
 export function moveItem(type: string, item: string, tier: string): void {
+  // Never a key like "__proto__" from a crafted recipe or link.
+  if (UNSAFE_KEYS.has(type) || UNSAFE_KEYS.has(item)) return;
   change((r) => {
     const base = S.baseItemTiers.get(type)?.get(item);
     const target = tier === USER_HIDDEN_TIER ? HIDDEN : tier;
