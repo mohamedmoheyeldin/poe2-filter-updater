@@ -151,7 +151,8 @@ function saysNoUserFacingChange() {
   let said = process.env.NO_CHANGELOG === "1";
   try {
     const ev = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
-    const body = ev.pull_request?.body ?? "";
+    // PR_BODY is the description as it is now (the pipeline reads it); the event file has it as it was when the run started.
+    const body = process.env.PR_BODY || (ev.pull_request?.body ?? "");
     said ||= /\[x\]\s*no user-facing change/i.test(body);
   } catch { /* not in a pull request run */ }
   return said;
