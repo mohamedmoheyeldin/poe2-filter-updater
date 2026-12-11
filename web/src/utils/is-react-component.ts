@@ -10,21 +10,21 @@ type ReactComponent = React.FC<any> | React.ComponentClass<any, any>;
 /**
  * Checks if a given value is a function component.
  */
-const isFunctionComponent = (component: any): component is React.FC<any> => {
+export const isFunctionComponent = (component: any): component is React.FC<any> => {
     return typeof component === "function";
 };
 
 /**
  * Checks if a given value is a class component.
  */
-const isClassComponent = (component: any): component is React.ComponentClass<any, any> => {
+export const isClassComponent = (component: any): component is React.ComponentClass<any, any> => {
     return typeof component === "function" && component.prototype && (!!component.prototype.isReactComponent || !!component.prototype.render);
 };
 
 /**
  * Checks if a given value is a forward ref component.
  */
-const isForwardRefComponent = (component: any): component is React.ForwardRefExoticComponent<any> => {
+export const isForwardRefComponent = (component: any): component is React.ForwardRefExoticComponent<any> => {
     return typeof component === "object" && component !== null && component.$$typeof.toString() === "Symbol(react.forward_ref)";
 };
 

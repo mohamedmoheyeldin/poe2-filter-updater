@@ -9,7 +9,7 @@ import { publicFetch } from "@/lib/site-info";
 type Art = { host: string; items: Record<string, string> };
 let art: Promise<Art | null> | null = null;
 let ready: Art | null = null;
-const loadArt = () =>
+export const loadArt = () =>
   (art ??= publicFetch("/api/icons")
     .then((r) => (r.ok ? r.json() : null))
     .then((j: Art | null) => (ready = j && j.host === "https://web.poecdn.com" && j.items ? j : null))

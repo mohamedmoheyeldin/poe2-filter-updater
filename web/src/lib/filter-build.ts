@@ -10,7 +10,7 @@ import { publicFetch } from "@/lib/site-info";
 
 const bases = new Map<string, Promise<string>>();
 /** the base filter at this strictness and style (cached per page). */
-function loadBase(level: number, style: string): Promise<string> {
+export function loadBase(level: number, style: string): Promise<string> {
   const k = `${level}|${style}`;
   let p = bases.get(k);
   if (!p) {

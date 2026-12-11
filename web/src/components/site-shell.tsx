@@ -19,7 +19,7 @@ const saveLang = (l: Lang) => { try { localStorage.setItem(SAVED_LANG, l); } cat
 const switchTo = (l: Lang) => { saveLang(l); location.href = localPath(isTranslated(basePath) ? basePath : "/", l) + location.hash; };
 
 /** The language picker: a plain select (the site's own dropdown look), in the header and the footer. */
-function LangPicker({ className }: { className?: string }) {
+export function LangPicker({ className }: { className?: string }) {
   return (
     <label className={cx("flex items-center gap-1.5 text-sm text-tertiary", className)}>
       <span className="sr-only">{t(UI.language)}</span>
@@ -173,7 +173,7 @@ const EMBERS = [
   { x: "61%", d: "-4.8s", s: "3px", dx: "16px", y: "55%" }, { x: "74%", d: "-7.4s", s: "2px", dx: "-26px", y: "20%" },
   { x: "86%", d: "-2.6s", s: "3px", dx: "18px", y: "65%" }, { x: "94%", d: "-5.5s", s: "2px", dx: "-10px", y: "40%" },
 ];
-function Embers() {
+export function Embers() {
   return (
     <div className="p2-embers" aria-hidden>
       {EMBERS.map((e) => <span key={e.x} style={{ "--x": e.x, "--d": e.d, "--s": e.s, "--dx": e.dx, "--y": e.y } as React.CSSProperties} />)}

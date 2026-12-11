@@ -248,11 +248,12 @@ export type FlagTypes =
     | "ZM"
     | "ZW";
 
-type ExtractColorKeys<T> = T extends { styles: infer C } ? keyof C : never;
-type ExtractBadgeKeys<T> = keyof T;
+export type ExtractColorKeys<T> = T extends { styles: infer C } ? keyof C : never;
+export type ExtractBadgeKeys<T> = keyof T;
 export type BadgeTypeToColorMap<T> = {
     [K in ExtractBadgeKeys<T>]: ExtractColorKeys<T[K]>;
 };
+export type BadgeTypeColors<T> = ExtractColorKeys<T[keyof T]>;
 
 export const badgeTypes = {
     pillColor: "pill-color",

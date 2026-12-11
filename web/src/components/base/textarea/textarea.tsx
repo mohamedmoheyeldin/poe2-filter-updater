@@ -18,7 +18,7 @@ interface TextAreaBaseProps extends AriaTextAreaProps {
     size?: "sm" | "md";
 }
 
-const TextAreaBase = ({ className, size = "md", ...props }: TextAreaBaseProps) => {
+export const TextAreaBase = ({ className, size = "md", ...props }: TextAreaBaseProps) => {
     return (
         <AriaTextArea
             {...props}

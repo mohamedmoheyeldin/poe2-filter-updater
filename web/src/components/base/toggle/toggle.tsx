@@ -20,7 +20,7 @@ interface ToggleBaseProps {
     isDisabled?: boolean;
 }
 
-const ToggleBase = ({ className, isHovered, isDisabled, isFocusVisible, isSelected, slim, size = "sm" }: ToggleBaseProps) => {
+export const ToggleBase = ({ className, isHovered, isDisabled, isFocusVisible, isSelected, slim, size = "sm" }: ToggleBaseProps) => {
     const styles = {
         default: {
             sm: {

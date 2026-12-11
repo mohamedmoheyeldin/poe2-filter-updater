@@ -12,7 +12,7 @@ const load = () =>
     .then((r) => (r.ok ? (r.json() as Promise<FilterPageLink[]>) : []))
     .catch(() => []));
 
-function useFilterPages(): FilterPageLink[] {
+export function useFilterPages(): FilterPageLink[] {
   const [list, setList] = useState<FilterPageLink[]>([]);
   useEffect(() => {
     let gone = false;
@@ -25,7 +25,7 @@ function useFilterPages(): FilterPageLink[] {
 const ORDER = ["Classes", "Ascendancies", "More filters"];
 
 /** The groups in page order: looks first (as listed), then classes, ascendancies and the rest. */
-function groupPages(list: FilterPageLink[]): [string, FilterPageLink[]][] {
+export function groupPages(list: FilterPageLink[]): [string, FilterPageLink[]][] {
   const groups = new Map<string, FilterPageLink[]>();
   for (const f of list) groups.set(f.group, [...(groups.get(f.group) ?? []), f]);
   return [...groups].sort(([a], [b]) => (ORDER.indexOf(a) + 1 || 0) - (ORDER.indexOf(b) + 1 || 0));

@@ -22,7 +22,7 @@ export const EXAMPLE_STATUS = [
   "Late endgame · Lv 92 · Sorceress → Stormweaver · Level: Maximum (Spark) · Class: High",
 ];
 
-interface AdaptiveExample {
+export interface AdaptiveExample {
   /** "A fresh Witch in Act 1" */
   title: string;
   /** What happens, in a sentence or two. */

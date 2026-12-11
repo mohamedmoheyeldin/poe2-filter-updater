@@ -4,7 +4,7 @@ import { cx } from "@/utils/cx";
 import type { BadgeColors, BadgeTypeToColorMap, BadgeTypes, Sizes } from "./badge-types";
 import { badgeTypes } from "./badge-types";
 
-const filledColors: Record<BadgeColors, { root: string; addon: string; addonButton: string }> = {
+export const filledColors: Record<BadgeColors, { root: string; addon: string; addonButton: string }> = {
     gray: {
         root: "bg-utility-neutral-50 text-utility-neutral-700 ring-utility-neutral-200",
         addon: "text-utility-neutral-500",
@@ -108,7 +108,7 @@ const withBadgeTypes = {
     },
 };
 
-type BadgeColor<T extends BadgeTypes> = BadgeTypeToColorMap<typeof withPillTypes>[T];
+export type BadgeColor<T extends BadgeTypes> = BadgeTypeToColorMap<typeof withPillTypes>[T];
 
 interface BadgeProps<T extends BadgeTypes> {
     /** The shape and treatment of the badge: `pill-color` is fully rounded, `color` is a rounded rectangle, and `modern` is a white badge with a border and a subtle shadow. */

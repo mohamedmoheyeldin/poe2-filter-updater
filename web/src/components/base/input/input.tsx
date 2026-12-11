@@ -7,7 +7,7 @@ import { Label } from "@/components/base/input/label";
 import { Tooltip, TooltipTrigger } from "@/components/base/tooltip/tooltip";
 import { cx, sortCx } from "@/utils/cx";
 
-interface InputBaseProps extends Omit<AriaInputProps, "size"> {
+export interface InputBaseProps extends Omit<AriaInputProps, "size"> {
     /** Tooltip message on hover. */
     tooltip?: string;
     /** Whether the input is invalid. */
@@ -41,7 +41,7 @@ interface InputBaseProps extends Omit<AriaInputProps, "size"> {
     icon?: ComponentType<HTMLAttributes<HTMLOrSVGElement>>;
 }
 
-const InputBase = ({
+export const InputBase = ({
     ref,
     tooltip,
     shortcut,
@@ -206,9 +206,9 @@ type TextFieldContextProps = Partial<Pick<InputBaseProps, "size" | "wrapperClass
 
 const TextFieldContext = createContext<TextFieldContextProps>({});
 
-interface TextFieldProps extends AriaTextFieldProps, TextFieldContextProps {}
+export interface TextFieldProps extends AriaTextFieldProps, TextFieldContextProps {}
 
-const TextField = ({ className, size = "md", inputClassName, wrapperClassName, iconClassName, tooltipClassName, ...props }: TextFieldProps) => {
+export const TextField = ({ className, size = "md", inputClassName, wrapperClassName, iconClassName, tooltipClassName, ...props }: TextFieldProps) => {
     return (
         <TextFieldContext.Provider value={{ inputClassName, wrapperClassName, iconClassName, tooltipClassName, size }}>
             <AriaTextField

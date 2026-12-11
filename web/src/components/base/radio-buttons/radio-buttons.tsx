@@ -7,14 +7,14 @@ import {
 } from "react-aria-components";
 import { cx } from "@/utils/cx";
 
-interface RadioGroupContextType {
+export interface RadioGroupContextType {
     /** Size applied to every `RadioButton` inside the group through context, taking precedence over a `size` set on the individual radio. */
     size?: "sm" | "md";
 }
 
 const RadioGroupContext = createContext<RadioGroupContextType | null>(null);
 
-interface RadioButtonBaseProps {
+export interface RadioButtonBaseProps {
     /** Controls the diameter of the circle and of the dot rendered inside it. */
     size?: "sm" | "md";
     /** Additional classes merged onto the circle element. */
@@ -27,7 +27,7 @@ interface RadioButtonBaseProps {
     isDisabled?: boolean;
 }
 
-const RadioButtonBase = ({ className, isFocusVisible, isSelected, isDisabled, size = "sm" }: RadioButtonBaseProps) => {
+export const RadioButtonBase = ({ className, isFocusVisible, isSelected, isDisabled, size = "sm" }: RadioButtonBaseProps) => {
     return (
         <div
             className={cx(

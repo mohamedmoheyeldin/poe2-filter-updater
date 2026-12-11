@@ -68,7 +68,7 @@ export interface FilterCardData {
 }
 
 /** "today", "3 days ago", "2 months ago". */
-function agoWords(sec: number | undefined, now = Date.now()): string {
+export function agoWords(sec: number | undefined, now = Date.now()): string {
   if (!sec) return "";
   const d = Math.floor((now / 1000 - sec) / 86400);
   if (d <= 0) return "today";
@@ -79,7 +79,7 @@ function agoWords(sec: number | undefined, now = Date.now()): string {
 }
 
 /** What a filter is made of, in plain lines: its last update, look, sounds and build rules. */
-function aboutLines(f: FilterCardData): { title: string; text: string }[] {
+export function aboutLines(f: FilterCardData): { title: string; text: string }[] {
   const out: { title: string; text: string }[] = [];
   const when = f.updatedAt ? new Date(f.updatedAt * 1000).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) : "";
   const v = f.version && f.version !== "0.0.0" ? `version ${f.version}` : "";

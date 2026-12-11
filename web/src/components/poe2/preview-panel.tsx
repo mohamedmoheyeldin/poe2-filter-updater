@@ -11,7 +11,7 @@ import type { Drop } from "@/lib/preview";
 import { LootPreview } from "./loot-preview";
 
 /** Game stages the preview can drop loot for, with the area level used for each. */
-const STAGES: [string, string, number][] = [["campaign", t(UI.preview.campaign), 30], ["maps", t(UI.preview.earlyMaps), 68], ["endgame", t(UI.preview.endgame), 82]];
+export const STAGES: [string, string, number][] = [["campaign", t(UI.preview.campaign), 30], ["maps", t(UI.preview.earlyMaps), 68], ["endgame", t(UI.preview.endgame), 82]];
 export const stageArea = (stage: string) => STAGES.find((s) => s[0] === stage)?.[2] ?? 82;
 
 /** A row of small toggle buttons (one choice). */

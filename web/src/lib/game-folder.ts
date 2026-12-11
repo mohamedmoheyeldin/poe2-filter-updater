@@ -9,7 +9,7 @@ type DirHandle = FileSystemDirectoryHandle & {
   requestPermission?: (o: { mode: string }) => Promise<string>;
 };
 
-const GAME_FOLDER = "Path of Exile 2";
+export const GAME_FOLDER = "Path of Exile 2";
 export const folderSupported = () => typeof window !== "undefined" && "showDirectoryPicker" in window;
 
 function db(): Promise<IDBDatabase> {

@@ -18,7 +18,7 @@ export class ApiError extends Error {
   }
 }
 
-export { getFeatures } from "./site-info";
+export { getFeatures, type Features } from "./site-info";
 import { getFeatures, publicFetch } from "./site-info";
 import { noteAnswer } from "./busy";
 
