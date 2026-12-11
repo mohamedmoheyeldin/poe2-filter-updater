@@ -1,6 +1,6 @@
 /**
- * Checks for the editor's filters kept in the browser (localStorage). Whatever is written there,
- * or read back, goes through these first: only a plain object with a safe id, a short name and a
+ * Checks for the editor's filters kept in the browser (localStorage). Whatever is read back
+ * goes through these first: only a plain object with a safe id, a short name and a
  * recipe object is kept, and the library only keeps entries filed under their own id. Anything
  * else (a broken entry, odd keys such as "__proto__", a value of the wrong type) is dropped.
  */
@@ -27,7 +27,7 @@ export function storedDoc<T extends StoredDoc>(value: unknown): T | null {
   if (typeof id !== "string" || !SAFE_ID.test(id) || RESERVED.has(id)) return null;
   if (typeof name !== "string" || name.length > 200) return null;
   if (!isPlainObject(recipe)) return null;
-  return JSON.parse(JSON.stringify(value)) as T;
+  return structuredClone(value) as T;
 }
 
 /** The library as it may be stored: only entries that pass storedDoc and sit under their own id. */

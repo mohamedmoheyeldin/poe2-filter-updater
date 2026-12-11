@@ -322,11 +322,9 @@ const LS_FOLLOWED = "poe2f.editor.followed";
 
 export function saveLocal(): void {
   try {
-    const doc = storedDoc<Doc>(S.doc);
-    if (!doc) return;
-    localStorage.setItem(LS_CURRENT, JSON.stringify(doc));
+    localStorage.setItem(LS_CURRENT, JSON.stringify(S.doc));
     const lib = library();
-    lib[doc.id] = { ...doc, updated: Math.floor(Date.now() / 1000) };
+    lib[S.doc.id] = { ...S.doc, updated: Math.floor(Date.now() / 1000) };
     localStorage.setItem(LS_LIBRARY, JSON.stringify(lib));
   } catch {
     /* storage full or blocked: the editor still works */
