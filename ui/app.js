@@ -952,6 +952,18 @@ function setupSite() {
   };
   $("own-add").addEventListener("click", addOwn);
   $("own-input").addEventListener("keydown", (e) => { if (e.key === "Enter") void addOwn(); });
+  // "Install with the app" on poe2filters.com: the link lands in the box above and is checked like
+  // a pasted one. Nothing is written until the player presses Install.
+  const fromSite = async () => {
+    const text = await invoke("take_install_link").catch(() => null);
+    if (!text) return;
+    showPage("filters");
+    $("own-input").value = text;
+    $("own-input").scrollIntoView({ block: "center" });
+    await addOwn();
+  };
+  void window.__TAURI__.event.listen("install-link", () => void fromSite());
+  void fromSite();
   void loadSite(true);
 }
 void init();

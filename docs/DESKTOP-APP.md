@@ -32,6 +32,21 @@ switched off until Grinding Gear Games approves the application. Design: [docs/C
 Download it from [poe2filters.com/desktop](https://poe2filters.com/desktop) or the latest
 [release](https://github.com/mohamedmoheyeldin/poe2-filters/releases/latest).
 
+## "Install with the app" links
+
+The app registers the `poe2filters://` link scheme (`tauri-plugin-deep-link`, scheme in
+`tauri.conf.json`). The installers register it on Windows, macOS and Linux (.deb/.rpm); an
+AppImage registers itself when it starts. A filter page on the site opens
+`poe2filters://install?filter=<id>` (`web/src/lib/app-link.ts`); editor share codes use
+`?code=<code>`. The app (`deep_link_text` in `src-tauri/src/main.rs`) accepts only those two, with
+plain id/code characters, turns them into the same text as a pasted link, and the window puts it in
+the "Your own filter" box and checks it with the site. The player still presses Install: a web page
+can't write anything to the game folder on its own. A link that opens the app while it runs reaches
+the running copy through `tauri-plugin-single-instance` (feature `deep-link`).
+
+The site can't see whether the app answered. If the page keeps focus for 2.5 seconds it offers the
+Desktop app page instead.
+
 ## Where the filters go
 
 | System | Folder |

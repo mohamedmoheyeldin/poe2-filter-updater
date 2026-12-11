@@ -15,6 +15,11 @@ How this file is written (scripts/changelog.mjs reads it; `node scripts/changelo
 
 ## Unreleased
 
+### Added
+
+- [Website] Install with the app: a button on every filter's page opens the desktop app with that filter ready to install, instead of downloading the file and moving it by hand.
+- [App] The app opens when you press Install with the app on poe2filters.com, with that filter ready on the Filters page. Press Install to put it in your game folder.
+
 ### Changed
 
 - [Website] The Desktop app page and the code signing policy now say plainly that the Windows installer isn't code signed yet, and how to get past the Windows warning.

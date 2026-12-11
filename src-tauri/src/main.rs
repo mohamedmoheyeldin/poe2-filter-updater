@@ -53,10 +53,13 @@ fn main() {
         }));
     }
     let app = builder
+        // After single-instance (Tauri's rule), so a link opened while the app runs reaches this copy.
+        .plugin(tauri_plugin_deep_link::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_autostart::Builder::new().args(["--background"]).app_name(LOGIN_ENTRY).build())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .invoke_handler(tauri::generate_handler![
+            take_install_link,
             load_view,
             apply,
             set_keep_running,
@@ -150,6 +153,8 @@ fn main() {
             } else {
                 open_window(app.handle())?;
             }
+            // "Install with the app" links from poe2filters.com (poe2filters://install?...).
+            setup_deep_links(app.handle());
             // The filter checker lives in this process: it stops when the app quits.
             let handle = app.handle().clone();
             std::thread::spawn(move || run_checker(handle));
@@ -193,6 +198,59 @@ fn open_window(app: &tauri::AppHandle) -> tauri::Result<()> {
 }
 
 /// Bring the window back: from the tray, the Dock, or opening the app a second time.
+/// The site's "Install with the app" link, waiting for the window to pick it up (take_install_link).
+static PENDING_LINK: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(None);
+
+/// poe2filters://install?filter=<id> or poe2filters://install?code=<share code> as the link the
+/// "Add a filter from a link" box understands. Anything else is ignored. Nothing is installed from
+/// here: the window fills the box, checks the filter with the site and the player presses Install.
+fn deep_link_text(url: &str) -> Option<String> {
+    let rest = url.strip_prefix("poe2filters://install")?.trim_start_matches('/');
+    let query = rest.strip_prefix('?')?;
+    let ok = |v: &str, max: usize| !v.is_empty() && v.len() <= max && v.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_');
+    let site = cloud::origin().unwrap_or_else(|| "https://poe2filters.com".into());
+    for pair in query.split('&') {
+        match pair.split_once('=') {
+            Some(("filter", v)) if ok(v, 80) => return Some(format!("{site}/f/{v}")),
+            Some(("code", v)) if ok(v, 60_000) && v.len() >= 16 => return Some(format!("{site}/editor#f={v}")),
+            _ => {}
+        }
+    }
+    None
+}
+
+/// Opens the window with the link from the site, or keeps it for the window to ask for.
+fn handle_deep_links(app: &tauri::AppHandle, urls: &[String]) {
+    use tauri::Emitter;
+    let Some(text) = urls.iter().find_map(|u| deep_link_text(u)) else { return };
+    *PENDING_LINK.lock().unwrap_or_else(|e| e.into_inner()) = Some(text);
+    show_window(app);
+    let _ = app.emit("install-link", ());
+}
+
+fn setup_deep_links(app: &tauri::AppHandle) {
+    use tauri_plugin_deep_link::DeepLinkExt;
+    // The installers register poe2filters:// (Windows, .deb, .rpm, macOS). An AppImage isn't
+    // installed, so it registers itself; a test build never touches the real app's settings.
+    #[cfg(target_os = "linux")]
+    if std::env::var_os("APPIMAGE").is_some() && !filters::TEST_BUILD {
+        let _ = app.deep_link().register_all();
+    }
+    if let Ok(Some(urls)) = app.deep_link().get_current() {
+        handle_deep_links(app, &urls.iter().map(|u| u.to_string()).collect::<Vec<_>>());
+    }
+    let handle = app.clone();
+    app.deep_link().on_open_url(move |event| {
+        handle_deep_links(&handle, &event.urls().iter().map(|u| u.to_string()).collect::<Vec<_>>());
+    });
+}
+
+/// The window asks for the site's link when it opens and when told one arrived ("install-link").
+#[tauri::command]
+fn take_install_link() -> Option<String> {
+    PENDING_LINK.lock().unwrap_or_else(|e| e.into_inner()).take()
+}
+
 fn show_window(app: &tauri::AppHandle) {
     #[cfg(target_os = "macos")]
     let _ = app.set_activation_policy(tauri::ActivationPolicy::Regular);
@@ -953,7 +1011,22 @@ fn open_site_filter(id: String) -> Result<(), String> {
 
 #[cfg(test)]
 mod tests {
-    use super::newer;
+    use super::{deep_link_text, newer};
+
+    #[test]
+    fn site_install_links_become_the_add_box_text() {
+        let f = deep_link_text("poe2filters://install?filter=flt_p2f_emberforge").unwrap();
+        assert!(f.ends_with("/f/flt_p2f_emberforge"), "{f}");
+        let code = "AbCdEfGhIjKlMnOp_-12";
+        assert!(deep_link_text(&format!("poe2filters://install/?code={code}")).unwrap().ends_with(&format!("/editor#f={code}")));
+        // Anything else is ignored: other actions, other schemes, odd characters, short codes.
+        assert_eq!(deep_link_text("poe2filters://remove?filter=x"), None);
+        assert_eq!(deep_link_text("https://install?filter=x"), None);
+        assert_eq!(deep_link_text("poe2filters://install?filter=../../x"), None);
+        assert_eq!(deep_link_text("poe2filters://install?filter=a%20b"), None);
+        assert_eq!(deep_link_text("poe2filters://install?code=short"), None);
+        assert_eq!(deep_link_text("poe2filters://install"), None);
+    }
 
     #[test]
     fn version_compare() {

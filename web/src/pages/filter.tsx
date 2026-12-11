@@ -1,6 +1,6 @@
 /** /f/<id>: one of the site's filters: preview, what it changes, credit, versions, download, customize. */
 import { useEffect, useMemo, useState } from "react";
-import { Download01, FolderCheck, GitBranch01 } from "@untitledui/icons";
+import { Download01, FolderCheck, GitBranch01, Monitor01 } from "@untitledui/icons";
 import { filterFileName, folderSupported, saveToGameFolder } from "@/lib/game-folder";
 import { PURPOSES, STRICTNESS, STRICTNESS_LABELS, STRICTNESS_NAMES, type Strictness } from "@shared/lists";
 import type { DiffLine } from "@shared/manifest";
@@ -13,6 +13,7 @@ import { PageHeader, Panel, Section, SiteShell } from "@/components/site-shell";
 import { RelatedFilterLinks } from "@/components/poe2/filter-directory";
 import { api, apiText } from "@/lib/api";
 import { downloadFilter, filterText } from "@/lib/downloads";
+import { appInstallLink, appLinkSupported, openInApp } from "@/lib/app-link";
 import { previewFromText } from "@/lib/preview";
 import { isOriginalLook, templateById, type LookOptions } from "@filter/template";
 
@@ -68,7 +69,7 @@ export default function FilterPage() {
   const [stage, setStage] = useState("endgame");
   const area = stageArea(stage);
   const [rule, setRule] = useState<PreviewItem | null>(null);
-  const [saveMsg, setSaveMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [saveMsg, setSaveMsg] = useState<{ ok: boolean; text: string; app?: boolean } | null>(null);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -143,9 +144,23 @@ export default function FilterPage() {
                   }
                 }}>Save to game folder</Button>
               )}
+              {appLinkSupported() && appInstallLink({ filter: f.id }) && (
+                <Button size="lg" color="secondary" iconLeading={Monitor01} onClick={async () => {
+                  setSaveMsg(null);
+                  const opened = await openInApp(appInstallLink({ filter: f.id })!);
+                  setSaveMsg(opened
+                    ? { ok: true, text: "Opening the desktop app. Press Install there, and it keeps this filter up to date for you." }
+                    : { ok: false, text: "The desktop app didn't open.", app: true });
+                }}>Install with the app</Button>
+              )}
               <Button size="lg" color="secondary" iconLeading={GitBranch01} href={`/editor#fork=${f.id}`}>Customize in the editor</Button>
             </div>
-            {saveMsg && <p role="status" className={`w-full text-sm ${saveMsg.ok ? "text-success-primary" : "text-error-primary"}`}>{saveMsg.text}</p>}
+            {saveMsg && (
+              <p role="status" className={`w-full text-sm ${saveMsg.ok ? "text-success-primary" : "text-error-primary"}`}>
+                {saveMsg.text}
+                {saveMsg.app && <> Don't have it yet, or haven't updated it lately? <a className="underline hover:text-primary" href="/desktop">Get the desktop app</a>, then try again.</>}
+              </p>
+            )}
             <p className="w-full text-sm text-tertiary">Updated {new Date(f.updatedAt * 1000).toLocaleDateString()}</p>
             <p className="w-full text-sm text-tertiary">On PlayStation or Xbox? <a className="underline hover:text-secondary" href="/console">Use it on console</a></p>
           </>
