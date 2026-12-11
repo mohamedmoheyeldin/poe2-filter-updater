@@ -15,6 +15,10 @@ How this file is written (scripts/changelog.mjs reads it; `node scripts/changelo
 
 ## Unreleased
 
+### Fixed
+
+- [App] Checking for updates no longer fails for a while right after a new version comes out: a new version only appears once the files for every system are ready.
+
 ## Beta V11 - 2026-12-11
 <!-- build: 0.13.0 -->
 
