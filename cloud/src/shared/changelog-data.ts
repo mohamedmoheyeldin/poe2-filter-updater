@@ -22,6 +22,44 @@ export interface ChangelogHistory { title: string; items: string[] }
 /** Released versions, newest first. */
 export const CHANGELOG: ChangelogRelease[] = [
   {
+    "name": "Beta V10",
+    "id": "beta-v10",
+    "date": "2026-12-11",
+    "build": "0.12.0",
+    "summary": "Small reliability fixes in the app, found by a new code quality check, and clearer words about the Windows installer.",
+    "note": "",
+    "groups": [
+      {
+        "name": "Changed",
+        "items": [
+          {
+            "tags": [
+              "Website"
+            ],
+            "text": "The Desktop app page and the code signing policy now say plainly that the Windows installer isn't code signed yet, and how to get past the Windows warning."
+          }
+        ]
+      },
+      {
+        "name": "Fixed",
+        "items": [
+          {
+            "tags": [
+              "App"
+            ],
+            "text": "Turning Keep running in the background on or off, and Remove everything, no longer make the window wait while files are written."
+          },
+          {
+            "tags": [
+              "App"
+            ],
+            "text": "The Adaptive Filtering list of items to show again keeps a steady order, whatever language your computer uses."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "name": "Beta V9",
     "id": "beta-v9",
     "date": "2026-12-11",
