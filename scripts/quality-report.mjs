@@ -30,6 +30,8 @@ const inputDir = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? 'repo
 const num = (v) => (v === undefined || v === null || v === '' || Number.isNaN(Number(v)) ? null : Number(v));
 const pct = (v, digits = 1) => (num(v) === null ? 'n/a' : `${num(v).toFixed(digits)}%`);
 const count = (v) => (num(v) === null ? 'n/a' : num(v).toLocaleString('en-US'));
+/** Text from sonarcloud.io goes into Markdown, so only plain words and numbers get through. */
+const plain = (v) => String(v ?? '').replace(/[^\w .%-]/g, '').slice(0, 60);
 
 /** A ten-step bar that reads the same in light and dark mode: ████████░░ */
 function bar(percent) {
@@ -155,7 +157,7 @@ const CONDITION_NAMES = {
 };
 
 function conditionRow(c) {
-  const [name, kind] = CONDITION_NAMES[c.metricKey] ?? [c.metricKey.replace(/^new_/, '').replace(/_/g, ' '), 'count'];
+  const [name, kind] = CONDITION_NAMES[c.metricKey] ?? [plain(String(c.metricKey).replace(/^new_/, '').replace(/_/g, ' ')), 'count'];
   const show = (v) => (kind === 'rating' ? rating(v) : kind === 'percent' ? pct(v) : count(v));
   const need = c.errorThreshold === undefined ? '' : `${c.comparator === 'LT' ? 'at least' : 'at most'} ${show(c.errorThreshold).replace(/\*\*/g, '')}`;
   const mark = c.status === 'OK' ? '✅' : c.status === 'ERROR' ? '❌' : '⚪';
@@ -177,7 +179,7 @@ function sonarSection(sonar, state, pr) {
   }
   const g = sonar.gate;
   const gateOk = g?.status === 'OK';
-  const gateText = !g ? '⚪ n/a' : gateOk ? '✅ **Passed**' : g.status === 'ERROR' ? '❌ **Failed**' : `⚪ ${g.status}`;
+  const gateText = !g ? '⚪ n/a' : gateOk ? '✅ **Passed**' : g.status === 'ERROR' ? '❌ **Failed**' : `⚪ ${plain(g.status)}`;
   const f = sonar.fresh;
   lines.push(
     '| Quality gate | Security | Reliability | Maintainability |',
@@ -193,9 +195,9 @@ function sonarSection(sonar, state, pr) {
     ['🔵', 'low', sev.MINOR],
     ['⚪', 'info', sev.INFO],
   ]
-    .filter(([, , n]) => n)
-    .map(([dot, name, n]) => `${dot} ${n} ${name}`);
-  const total = sonar.issues?.total ?? num(f.new_violations);
+    .filter(([, , n]) => num(n))
+    .map(([dot, name, n]) => `${dot} ${count(n)} ${name}`);
+  const total = num(sonar.issues?.total) ?? num(f.new_violations);
   const toCover = num(f.new_lines_to_cover);
   lines.push(
     '| In the code this pull request changes | |',
