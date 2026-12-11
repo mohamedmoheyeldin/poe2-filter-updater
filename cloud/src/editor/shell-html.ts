@@ -33,19 +33,22 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 
 /** Same markup as icons.ts icon(). */
 export function iconHtml(name: string, size = 16): string {
-  return `<svg viewBox="0 0 20 20" width="${size}" height="${size}" class="ico"><path d="${ICON_PATHS[name] ?? ICON_PATHS.help}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
+  return `<svg viewBox="0 0 20 20" width="${size}" height="${size}" class="ico" aria-hidden="true"><path d="${ICON_PATHS[name] ?? ICON_PATHS.help}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
 }
 
 /** The tab bar (#ed-nav), with `mode`'s tabs showing. */
 export function navHtml(mode: Mode = "simple"): string {
   const modeBtn = (m: Mode, label: string, hint: string) =>
     `<button data-mode="${m}" title="${esc(hint)}" class="${m === mode ? "on" : ""}" aria-pressed="${m === mode}"><span>${label}</span></button>`;
-  const tab = (t: string, label: string, ic: string, title?: string) =>
-    `<a href="#${t}" data-tab="${t}"${title ? ` title="${esc(title)}"` : ""}${mode === "simple" && !SIMPLE.has(t) ? " hidden" : ""}>${iconHtml(ic)}<span>${label}</span></a>`;
+  const tab = (t: string, label: string, ic: string, title?: string) => {
+    const titled = title ? ' title="' + esc(title) + '"' : "";
+    const hidden = mode === "simple" && !SIMPLE.has(t) ? " hidden" : "";
+    return `<a href="#${t}" data-tab="${t}"${titled}${hidden}>${iconHtml(ic)}<span>${label}</span></a>`;
+  };
   return `<div class="mode-seg" role="group" aria-label="Editor mode">`
     + modeBtn("simple", "Simple", "Three steps: pick a look, set strictness and class, save")
     + modeBtn("advanced", "Advanced", "Every tool: rules, tier lists, custom rules, cosmetics and more")
-    + `</div><div class="nav-l">${LEFT.map(([t, label, ic, key]) => tab(t, label, ic, `${label} (${key.toUpperCase()})`)).join("")}</div>`
+    + '</div><div class="nav-l">' + LEFT.map(([t, label, ic, key]) => tab(t, label, ic, `${label} (${key.toUpperCase()})`)).join("") + "</div>"
     + `<div class="nav-r"><button type="button" class="nav-find" title="Find an item or rule in the whole filter (Ctrl+K)">${iconHtml("search")}<span>Find</span></button>`
     + RIGHT.map(([t, label, ic]) => tab(t, label, ic)).join("")
     + `<a href="/contact" title="Help">${iconHtml("help")}</a></div>`;
@@ -85,9 +88,10 @@ export function drawNav(nav: NavRoot & { innerHTML: string }, mode: Mode, on: Na
 /** Writes the nav and card into the editor page between its <!--shell:...--> markers. */
 export function fillShell(page: string): string {
   const put = (html: string, key: string, inner: string) => {
-    const re = new RegExp(`(<!--shell:${key}-->)[\\s\\S]*?(<!--/shell:${key}-->)`);
-    if (!re.test(html)) throw new Error(`editor.html has no <!--shell:${key}--> marker`);
-    return html.replace(re, (_, a: string, b: string) => a + inner + b);
+    const open = `<!--shell:${key}-->`, close = `<!--/shell:${key}-->`;
+    const start = html.indexOf(open), end = html.indexOf(close, start);
+    if (start < 0 || end < 0) throw new Error(`editor.html has no ${open} marker`);
+    return html.slice(0, start + open.length) + inner + html.slice(end);
   };
   return put(put(page, "nav", navHtml()), "card", cardHtml());
 }
