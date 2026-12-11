@@ -7,6 +7,7 @@ import { freshSheet, isPriceSheet, type PriceSheet } from "../filter/prices";
 import { publicFetch } from "../shared/public-fetch";
 import { mainName } from "../filter/mains";
 import { DEFAULT_TEMPLATE } from "../filter/template";
+import { storedDoc, storedLibrary } from "./stored-doc";
 
 export interface CatalogFilter {
   key: string;
@@ -321,9 +322,11 @@ const LS_FOLLOWED = "poe2f.editor.followed";
 
 export function saveLocal(): void {
   try {
-    localStorage.setItem(LS_CURRENT, JSON.stringify(S.doc));
+    const doc = storedDoc<Doc>(S.doc);
+    if (!doc) return;
+    localStorage.setItem(LS_CURRENT, JSON.stringify(doc));
     const lib = library();
-    lib[S.doc.id] = { ...S.doc, updated: Math.floor(Date.now() / 1000) };
+    lib[doc.id] = { ...doc, updated: Math.floor(Date.now() / 1000) };
     localStorage.setItem(LS_LIBRARY, JSON.stringify(lib));
   } catch {
     /* storage full or blocked: the editor still works */
@@ -332,7 +335,7 @@ export function saveLocal(): void {
 
 export function library(): Record<string, Doc & { updated: number }> {
   try {
-    return JSON.parse(localStorage.getItem(LS_LIBRARY) || "{}");
+    return storedLibrary<Doc & { updated: number }>(JSON.parse(localStorage.getItem(LS_LIBRARY) || "{}"));
   } catch {
     return {};
   }
@@ -344,7 +347,7 @@ export function removeLocal(id: string): void {
 }
 export function currentLocal(): Doc | null {
   try {
-    return JSON.parse(localStorage.getItem(LS_CURRENT) || "null");
+    return storedDoc<Doc>(JSON.parse(localStorage.getItem(LS_CURRENT) || "null"));
   } catch {
     return null;
   }
