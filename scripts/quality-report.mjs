@@ -83,18 +83,17 @@ async function sonarGet(path, params) {
 }
 
 /** The scan only uploads; the numbers exist once sonarcloud.io has finished its own task. */
-async function waitForAnalysis(taskId) {
+async function waitForAnalysis(taskId, triesLeft = 36) {
   if (!taskId) return 'unknown';
-  for (let i = 0; i < 36; i++) {
-    try {
-      const { task } = await sonarGet('/api/ce/task', { id: taskId });
-      if (['SUCCESS', 'FAILED', 'CANCELED'].includes(task?.status)) return task.status;
-    } catch (err) {
-      console.log(`Waiting for the analysis: ${err.message}`);
-    }
-    await new Promise((r) => setTimeout(r, 5000));
+  if (triesLeft <= 0) return 'timeout';
+  try {
+    const { task } = await sonarGet('/api/ce/task', { id: taskId });
+    if (['SUCCESS', 'FAILED', 'CANCELED'].includes(task?.status)) return task.status;
+  } catch (err) {
+    console.log(`Waiting for the analysis: ${err.message}`);
   }
-  return 'timeout';
+  await new Promise((r) => setTimeout(r, 5000));
+  return waitForAnalysis(taskId, triesLeft - 1);
 }
 
 /** { metric: value } from a measures answer, whichever of the three shapes the API used. */
@@ -156,39 +155,38 @@ const CONDITION_NAMES = {
   new_violations: ['New issues', 'count'],
 };
 
+const SHOW = { rating, percent: (v) => pct(v), count };
+const MARK = { OK: '✅', ERROR: '❌' };
+const GATE = { OK: '✅ **Passed**', ERROR: '❌ **Failed**' };
+const PROJECT_GATE = { OK: '✅ Passed', ERROR: '❌ Failed' };
+const WHY_NO_NUMBERS = {
+  'no-token': 'The scan needs a secret that this pull request may not read (pull requests from forks and from Dependabot), so it was skipped.',
+  skipped: 'The scan did not run for this commit.',
+  failed: 'The scan ran but sonarcloud.io could not finish the analysis. The log of the "SonarQube Cloud scan" job has the reason.',
+  timeout: 'sonarcloud.io was still working on the analysis when this report was written. The numbers are on its own page.',
+};
+
 function conditionRow(c) {
-  const [name, kind] = CONDITION_NAMES[c.metricKey] ?? [plain(String(c.metricKey).replace(/^new_/, '').replace(/_/g, ' ')), 'count'];
-  const show = (v) => (kind === 'rating' ? rating(v) : kind === 'percent' ? pct(v) : count(v));
-  const need = c.errorThreshold === undefined ? '' : `${c.comparator === 'LT' ? 'at least' : 'at most'} ${show(c.errorThreshold).replace(/\*\*/g, '')}`;
-  const mark = c.status === 'OK' ? '✅' : c.status === 'ERROR' ? '❌' : '⚪';
-  return `| ${mark} ${name} | ${c.actualValue === undefined ? 'no new code to measure' : show(c.actualValue)} | ${need} |`;
+  const [name, kind] = CONDITION_NAMES[c.metricKey] ?? [plain(String(c.metricKey).replace(/^new_/, '').replaceAll('_', ' ')), 'count'];
+  const show = SHOW[kind];
+  let need = '';
+  if (c.errorThreshold !== undefined) {
+    const side = c.comparator === 'LT' ? 'at least' : 'at most';
+    need = `${side} ${show(c.errorThreshold).replaceAll('**', '')}`;
+  }
+  const actual = c.actualValue === undefined ? 'no new code to measure' : show(c.actualValue);
+  return `| ${MARK[c.status] ?? '⚪'} ${name} | ${actual} | ${need} |`;
 }
 
-function sonarSection(sonar, state, pr) {
-  const link = `${SONAR}/summary/new_code?id=${PROJECT}&pullRequest=${pr}`;
-  const lines = ['### Code quality', ''];
-  if (state !== 'ready' || !sonar) {
-    const why = {
-      'no-token': 'The scan needs a secret that this pull request may not read (pull requests from forks and from Dependabot), so it was skipped.',
-      skipped: 'The scan did not run for this commit.',
-      failed: 'The scan ran but sonarcloud.io could not finish the analysis. The log of the "SonarQube Cloud scan" job has the reason.',
-      timeout: 'sonarcloud.io was still working on the analysis when this report was written. The numbers are on its own page.',
-    }[state] ?? 'The numbers could not be read from sonarcloud.io.';
-    lines.push(`> ⚪ ${why} [Open SonarQube Cloud](${link})`, '');
-    return { lines, failed: false };
-  }
-  const g = sonar.gate;
-  const gateOk = g?.status === 'OK';
-  const gateText = !g ? '⚪ n/a' : gateOk ? '✅ **Passed**' : g.status === 'ERROR' ? '❌ **Failed**' : `⚪ ${plain(g.status)}`;
-  const f = sonar.fresh;
-  lines.push(
-    '| Quality gate | Security | Reliability | Maintainability |',
-    '|:--:|:--:|:--:|:--:|',
-    `| ${gateText} | ${rating(f.new_security_rating)} | ${rating(f.new_reliability_rating)} | ${rating(f.new_maintainability_rating)} |`,
-    '',
-  );
+function gateCell(gate) {
+  if (!gate) return '⚪ n/a';
+  return GATE[gate.status] ?? `⚪ ${plain(gate.status)}`;
+}
+
+/** "**19** · 🟠 3 high · 🟡 13 medium" */
+function issuesCell(sonar) {
   const sev = sonar.issues?.severities ?? {};
-  const issueParts = [
+  const parts = [
     ['🔴', 'blocker', sev.BLOCKER],
     ['🟠', 'high', sev.CRITICAL],
     ['🟡', 'medium', sev.MAJOR],
@@ -197,46 +195,81 @@ function sonarSection(sonar, state, pr) {
   ]
     .filter(([, , n]) => num(n))
     .map(([dot, name, n]) => `${dot} ${count(n)} ${name}`);
-  const total = num(sonar.issues?.total) ?? num(f.new_violations);
-  const toCover = num(f.new_lines_to_cover);
+  const total = num(sonar.issues?.total) ?? num(sonar.fresh.new_violations);
+  return [`**${count(total)}**`, ...parts].join(' · ');
+}
+
+function coverageCell(fresh) {
+  const toCover = num(fresh.new_lines_to_cover);
+  if (!toCover) return 'no new lines that tests can reach';
+  return `${bar(fresh.new_coverage)} **${pct(fresh.new_coverage)}** of ${count(toCover)} new lines that tests can reach`;
+}
+
+function conditionLines(gate) {
+  if (!gate?.conditions?.length) return [];
+  return [
+    '<details><summary>What the quality gate asks for</summary>',
+    '',
+    '| Condition | This pull request | Needs |',
+    '|---|---|---|',
+    ...gate.conditions.map(conditionRow),
+    '',
+    '</details>',
+    '',
+  ];
+}
+
+function wholeProjectLines(w) {
+  if (!Object.keys(w).length) return [];
+  const coverage = num(w.coverage) === null ? 'n/a' : `${bar(w.coverage)} ${pct(w.coverage)}`;
+  const totals = [
+    `${count(w.ncloc)} lines of code`,
+    `${count(w.bugs)} bugs`,
+    `${count(w.vulnerabilities)} vulnerabilities`,
+    `${count(w.code_smells)} code smells`,
+    `${count(w.security_hotspots)} security hotspots`,
+  ].join(' · ');
+  return [
+    '<details><summary>The whole project (main)</summary>',
+    '',
+    '| Quality gate | Security | Reliability | Maintainability | Coverage | Duplication |',
+    '|:--:|:--:|:--:|:--:|:--:|:--:|',
+    `| ${PROJECT_GATE[w.alert_status] ?? '⚪ n/a'} | ${rating(w.security_rating)} | ${rating(w.reliability_rating)} | ${rating(w.sqale_rating)} | ${coverage} | ${pct(w.duplicated_lines_density)} |`,
+    '',
+    totals,
+    '',
+    '</details>',
+    '',
+  ];
+}
+
+function sonarSection(sonar, state, pr) {
+  const link = `${SONAR}/summary/new_code?id=${PROJECT}&pullRequest=${pr}`;
+  const lines = ['### Code quality', ''];
+  if (state !== 'ready' || !sonar) {
+    const why = WHY_NO_NUMBERS[state] ?? 'The numbers could not be read from sonarcloud.io.';
+    lines.push(`> ⚪ ${why} [Open SonarQube Cloud](${link})`, '');
+    return { lines, failed: false };
+  }
+  const f = sonar.fresh;
   lines.push(
+    '| Quality gate | Security | Reliability | Maintainability |',
+    '|:--:|:--:|:--:|:--:|',
+    `| ${gateCell(sonar.gate)} | ${rating(f.new_security_rating)} | ${rating(f.new_reliability_rating)} | ${rating(f.new_maintainability_rating)} |`,
+    '',
     '| In the code this pull request changes | |',
     '|---|---|',
-    `| New issues | **${count(total)}**${issueParts.length ? ` · ${issueParts.join(' · ')}` : ''} |`,
-    `| Coverage | ${toCover ? `${bar(f.new_coverage)} **${pct(f.new_coverage)}** of ${count(toCover)} new lines that tests can reach` : 'no new lines that tests can reach'} |`,
+    `| New issues | ${issuesCell(sonar)} |`,
+    `| Coverage | ${coverageCell(f)} |`,
     `| Duplication | **${pct(f.new_duplicated_lines_density)}** of ${count(f.new_lines)} new lines |`,
     `| Security hotspots to review | **${count(f.new_security_hotspots)}** |`,
     '',
+    ...conditionLines(sonar.gate),
+    ...wholeProjectLines(sonar.whole),
+    `[See every detail on SonarQube Cloud](${link})`,
+    '',
   );
-  if (g?.conditions?.length) {
-    lines.push(
-      '<details><summary>What the quality gate asks for</summary>',
-      '',
-      '| Condition | This pull request | Needs |',
-      '|---|---|---|',
-      ...g.conditions.map(conditionRow),
-      '',
-      '</details>',
-      '',
-    );
-  }
-  const w = sonar.whole;
-  if (Object.keys(w).length) {
-    lines.push(
-      '<details><summary>The whole project (main)</summary>',
-      '',
-      '| Quality gate | Security | Reliability | Maintainability | Coverage | Duplication |',
-      '|:--:|:--:|:--:|:--:|:--:|:--:|',
-      `| ${w.alert_status === 'OK' ? '✅ Passed' : w.alert_status === 'ERROR' ? '❌ Failed' : '⚪ n/a'} | ${rating(w.security_rating)} | ${rating(w.reliability_rating)} | ${rating(w.sqale_rating)} | ${bar(w.coverage)} ${pct(w.coverage)} | ${pct(w.duplicated_lines_density)} |`,
-      '',
-      `${count(w.ncloc)} lines of code · ${count(w.bugs)} bugs · ${count(w.vulnerabilities)} vulnerabilities · ${count(w.code_smells)} code smells · ${count(w.security_hotspots)} security hotspots`,
-      '',
-      '</details>',
-      '',
-    );
-  }
-  lines.push(`[See every detail on SonarQube Cloud](${link})`, '');
-  return { lines, failed: g?.status === 'ERROR' };
+  return { lines, failed: sonar.gate?.status === 'ERROR' };
 }
 
 // ── Tests ───────────────────────────────────────────────────────────────────────────────────
@@ -260,6 +293,18 @@ function playwrightTotals(dir) {
   return { passed: (s.expected ?? 0) + (s.flaky ?? 0), failed: s.unexpected ?? 0, skipped: s.skipped ?? 0, flaky: s.flaky ?? 0 };
 }
 
+function stageRow(name, result, totals, coverage, whySkipped) {
+  let text = RESULT[result] ?? '⚪ n/a';
+  if (result === 'skipped' && whySkipped && name !== 'Quick checks') text += ` <sub>(${whySkipped})</sub>`;
+  let passed = '';
+  if (totals) passed = count(totals.passed);
+  if (totals?.flaky) passed += ` <sub>(${count(totals.flaky)} on a second try)</sub>`;
+  const failed = totals ? count(totals.failed) : '';
+  const skipped = totals ? count(totals.skipped) : '';
+  const lines = coverage === null ? '' : [bar(coverage), pct(coverage)].join(' ');
+  return `| ${name} | ${text} | ${passed} | ${failed} | ${skipped} | ${lines} |`;
+}
+
 function testSection(results) {
   const stages = [
     ['Quick checks', results.quick?.result, null, null, 'spelling, changelog, release names, design tokens'],
@@ -270,18 +315,9 @@ function testSection(results) {
     ['End-to-end tests (UI and API)', results.e2e?.result, playwrightTotals('totals-e2e'), null, ''],
   ];
   const lines = ['### Tests', '', '| Stage | Result | Passed | Failed | Skipped | Line coverage |', '|---|---|--:|--:|--:|---|'];
-  let failed = false;
-  for (const [name, result, totals, coverage, whySkipped] of stages) {
-    if (result === 'failure') failed = true;
-    let text = RESULT[result] ?? '⚪ n/a';
-    if (result === 'skipped' && whySkipped && name !== 'Quick checks') text += ` <sub>(${whySkipped})</sub>`;
-    const flaky = totals?.flaky ? ` <sub>(${totals.flaky} on a second try)</sub>` : '';
-    lines.push(
-      `| ${name} | ${text} | ${totals ? `${count(totals.passed)}${flaky}` : ''} | ${totals ? count(totals.failed) : ''} | ${totals ? count(totals.skipped) : ''} | ${coverage === null ? '' : `${bar(coverage)} ${pct(coverage)}`} |`,
-    );
-  }
+  for (const stage of stages) lines.push(stageRow(...stage));
   lines.push('');
-  return { lines, failed };
+  return { lines, failed: stages.some(([, result]) => result === 'failure') };
 }
 
 // ── The report ──────────────────────────────────────────────────────────────────────────────
@@ -291,7 +327,9 @@ function build({ results, sonar, sonarState, pr, sha, runUrl }) {
   const quality = sonarSection(sonar, sonarState, pr);
   const failed = tests.failed || quality.failed;
   const running = Object.values(results).some((r) => r?.result === 'cancelled'); // us-english-ok
-  const title = failed ? '❌ Quality report: needs attention' : running ? '⚪ Quality report: the run was stopped' : '✅ Quality report: all good';
+  let title = '✅ Quality report: all good';
+  if (running) title = '⚪ Quality report: the run was stopped';
+  if (failed) title = '❌ Quality report: needs attention';
   return [
     MARKER,
     `## ${title}`,
@@ -356,6 +394,29 @@ function demoData() {
   };
 }
 
+/** The numbers from sonarcloud.io, and why they are missing when they are. */
+async function sonarForReport(results, pr) {
+  const scan = results.sonar?.result;
+  if (scan === 'failure') return { sonar: null, sonarState: 'failed' };
+  if (scan !== 'success') return { sonar: null, sonarState: 'skipped' };
+  if (env.SONAR_SCANNED !== 'true') return { sonar: null, sonarState: 'no-token' };
+  const task = await waitForAnalysis(env.SONAR_TASK);
+  if (task === 'FAILED' || task === 'CANCELED') return { sonar: null, sonarState: 'failed' };
+  if (task === 'timeout') return { sonar: null, sonarState: 'timeout' };
+  const sonar = await readSonar(pr);
+  const readable = sonar.gate || Object.keys(sonar.fresh).length;
+  return { sonar, sonarState: readable ? 'ready' : 'unreadable' };
+}
+
+function earlierResults() {
+  try {
+    return JSON.parse(env.RESULTS || '{}');
+  } catch {
+    console.log('The results of the earlier jobs could not be read.');
+    return {};
+  }
+}
+
 async function main() {
   if (demo) {
     console.log(build(demoData()));
@@ -363,28 +424,8 @@ async function main() {
   }
   const pr = env.PR;
   const repo = env.GITHUB_REPOSITORY;
-  let results = {};
-  try {
-    results = JSON.parse(env.RESULTS || '{}');
-  } catch {
-    console.log('The results of the earlier jobs could not be read.');
-  }
-
-  let sonar = null;
-  let sonarState = 'skipped';
-  if (results.sonar?.result === 'success' && env.SONAR_SCANNED === 'true') {
-    const task = await waitForAnalysis(env.SONAR_TASK);
-    if (task === 'FAILED' || task === 'CANCELED') sonarState = 'failed';
-    else if (task === 'timeout') sonarState = 'timeout';
-    else {
-      sonar = await readSonar(pr);
-      sonarState = sonar.gate || Object.keys(sonar.fresh).length ? 'ready' : 'unreadable';
-    }
-  } else if (results.sonar?.result === 'success') {
-    sonarState = 'no-token';
-  } else if (results.sonar?.result === 'failure') {
-    sonarState = 'failed';
-  }
+  const results = earlierResults();
+  const { sonar, sonarState } = await sonarForReport(results, pr);
 
   const body = build({
     results,
@@ -401,7 +442,9 @@ async function main() {
   else console.log('No comment for this pull request (fork or Dependabot): the report is on the summary page.');
 }
 
-main().catch((err) => {
+try {
+  await main();
+} catch (err) {
   // The report is information only: it never fails the pull request.
   console.log(`::warning::The quality report could not be written: ${err.message}`);
-});
+}

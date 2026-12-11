@@ -78,7 +78,10 @@ jobs:
               everything "started by hand" ;;
           esac
           echo "$files"
-          changed() { if echo "$files" | grep -qE "$2"; then echo "$1=true"; else echo "$1=false"; fi >> "$GITHUB_OUTPUT"; }
+          changed() {
+            local name="$1" pattern="$2"
+            if echo "$files" | grep -qE "$pattern"; then echo "$name=true"; else echo "$name=false"; fi >> "$GITHUB_OUTPUT"
+          }
           changed app     '^(src-tauri/|ui/|package\.json$|package-lock\.json$|scripts/check-versions\.mjs$|cloud/src/shared/app-releases\.ts$|\.github/workflows/ci\.yml$)'
           changed website '^(cloud/|web/|design/|scripts/|data/|docs/CHANGELOG\.md$|\.github/workflows/ci\.yml$)'
           changed quality '^(cloud/|web/|design/|quality/|\.github/workflows/ci\.yml$)'
