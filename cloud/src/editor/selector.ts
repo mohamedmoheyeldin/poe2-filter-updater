@@ -54,7 +54,7 @@ function mine(root: HTMLElement, again: () => void) {
           : h("button", { class: "danger", text: "Delete", onclick: async () => {
             if (!confirm(`Delete “${d.name}”?${acct ? " It's also removed from your account here; a copy already on your Path of Exile account stays there." : ""}`)) return;
             removeLocal(d.id);
-            if (acct) await api(`/api/custom-filters/${encodeURIComponent(d.id)}`, { method: "DELETE" }).catch(() => {});
+            if (acct) await api(`/api/custom-filters/${d.id}`, { method: "DELETE" }).catch(() => {});
             again();
           } })));
   };

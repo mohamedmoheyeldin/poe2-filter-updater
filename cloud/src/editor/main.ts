@@ -258,7 +258,7 @@ function syncDialog(): void {
     h("p", { class: "muted small", text: "In game: Options › Game › Item filter, then pick it by name. Works on PC, Xbox and PlayStation." })),
     [h("button", { class: "primary", text: "Save", onclick: async () => {
       try {
-        await api(`/api/custom-filters/${encodeURIComponent(S.doc.id)}`, { method: "PUT", body: { name: S.doc.name, recipe: S.doc.recipe, sync: (sync as HTMLInputElement).checked } });
+        await api(`/api/custom-filters/${S.doc.id}`, { method: "PUT", body: { name: S.doc.name, recipe: S.doc.recipe, sync: (sync as HTMLInputElement).checked } });
         await loadAccountFilters();
         topBar();
         m.close();
