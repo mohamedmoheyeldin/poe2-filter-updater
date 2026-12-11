@@ -5,6 +5,7 @@
  * the same title on every page. The Worker writes the right tags into the shell as it serves it.
  */
 import { APP_RELEASES } from "./shared/app-releases";
+import { CHANGELOG } from "./shared/changelog-data";
 import type { Env } from "./types";
 import { starters } from "./community/listed";
 import { betaOn } from "./util/beta";
@@ -221,6 +222,9 @@ function orgLd(env: Pick<Env, "PUBLIC_ORIGIN">) {
   };
 }
 
+/** ISO date ("2026-12-10") of the newest release that shipped an app build. */
+const latestAppDate = (): string | undefined => CHANGELOG.find((r) => r.build)?.date;
+
 /** /desktop: the app as a free download for Windows, Mac and Linux. Version is the release name players see. */
 function desktopLd(env: Pick<Env, "PUBLIC_ORIGIN">, lang: Lang = "en") {
   return {
@@ -234,6 +238,9 @@ function desktopLd(env: Pick<Env, "PUBLIC_ORIGIN">, lang: Lang = "en") {
     applicationSubCategory: "Path of Exile 2 loot filter manager",
     operatingSystem: "Windows 10, Windows 11, macOS, Linux",
     softwareVersion: APP_RELEASES[0]?.name,
+    // The newest app release's date and notes (docs/CHANGELOG.md); no ratings or reviews: there are none to show.
+    ...(latestAppDate() ? { dateModified: latestAppDate() } : {}),
+    releaseNotes: abs(env, "/desktop/whats-new"),
     downloadUrl: abs(env, "/desktop"),
     image: abs(env, "/img/app/app-top.webp"),
     screenshot: ["app-top", "app-site", "app-updates"].map((n) => abs(env, `/img/app/${n}.webp`)),

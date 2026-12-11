@@ -56,7 +56,7 @@ export interface LootPreviewProps {
 }
 
 /** The game's default name colors. */
-export const RARITY_TEXT: Record<Rarity, [number, number, number, number]> = {
+const RARITY_TEXT: Record<Rarity, [number, number, number, number]> = {
   Normal: [200, 200, 200, 255],
   Magic: [136, 136, 255, 255],
   Rare: [255, 255, 119, 255],
@@ -116,7 +116,7 @@ function measure(it: PreviewItem, look: Style, scale: number, sizes: Sizes) {
 }
 
 /** Where the player stands (the pile forms around them). */
-export const playerAt = (W: number, H: number) => ({ x: W / 2, y: H * 0.6 });
+const playerAt = (W: number, H: number) => ({ x: W / 2, y: H * 0.6 });
 
 /**
  * Pile: the way the game drops loot. Every item lands somewhere around the player (the most valuable

@@ -9,7 +9,7 @@ type DirHandle = FileSystemDirectoryHandle & {
   requestPermission?: (o: { mode: string }) => Promise<string>;
 };
 
-export const GAME_FOLDER = "Path of Exile 2";
+const GAME_FOLDER = "Path of Exile 2";
 export const folderSupported = () => typeof window !== "undefined" && "showDirectoryPicker" in window;
 
 function db(): Promise<IDBDatabase> {
@@ -30,14 +30,6 @@ async function kv(mode: "get" | "put", value?: DirHandle): Promise<DirHandle | u
     req.onsuccess = () => ok(mode === "get" ? (req.result as DirHandle | undefined) : value);
     req.onerror = () => bad(req.error ?? new Error("The browser could not read its storage"));
   });
-}
-
-export async function savedFolderName(): Promise<string | null> {
-  try {
-    return (await kv("get"))?.name ?? null;
-  } catch {
-    return null;
-  }
 }
 
 /** Walks from Documents or My Games down to "Path of Exile 2" when the player picked a parent. */

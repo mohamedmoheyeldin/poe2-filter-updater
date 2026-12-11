@@ -19,7 +19,7 @@ import { buildFilter, changeCount, fileName, lookName, saveFile, withLook } from
 
 const FAMILY_NAME = Object.fromEntries(FAMILIES.map((f) => [f.id, f.name]));
 /** Every look, grouped by family (read from template.ts, so new looks show up by themselves). */
-export const LOOK_OPTIONS: PickOption[] = [
+const LOOK_OPTIONS: PickOption[] = [
   ...TEMPLATES.map((t) => ({ value: t.id, label: t.name, group: FAMILY_NAME[t.family] ?? t.family, hint: t.tags.slice(0, 2).join(", "), swatch: t.swatch })),
 ];
 
@@ -45,7 +45,7 @@ const details = new Map<string, Promise<Detail>>();
 const detail = (id: string) => { let p = details.get(id); if (!p) { p = api<Detail>(`/api/filters/${id}`); p.catch(() => details.delete(id)); details.set(id, p); } return p; };
 
 /** Download a filter in the look picked on the page (counted like a normal download). */
-export async function downloadInLook(f: FilterCardData, skin: string): Promise<void> {
+async function downloadInLook(f: FilterCardData, skin: string): Promise<void> {
   if (!skin || !f.look) { await downloadFilter(f.id, f.name); return; }
   const d = await detail(f.id);
   if (!d.recipe) { await downloadFilter(f.id, f.name); return; }

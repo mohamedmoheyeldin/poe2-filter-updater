@@ -58,7 +58,7 @@ export function ClassAscendancyPicker({ cls, ascendancy, onChange }: { cls: stri
   );
 }
 
-export const GAME_STAGES: { id: string; name: string; level: string; strictness: Strictness; note: string }[] = [
+const GAME_STAGES: { id: string; name: string; level: string; strictness: Strictness; note: string }[] = [
   { id: "campaign", name: "Campaign", level: "Level 1+", strictness: "regular", note: "Leveling a new character" },
   { id: "interludes", name: "Interludes", level: "Level 55+", strictness: "semi-strict", note: "Late campaign" },
   { id: "maps", name: "Progressing maps", level: "Level 70+", strictness: "strict", note: "First maps" },
@@ -104,7 +104,7 @@ export function UpdatePrompt({ version, notes, onUpdate, onLater, isUpdating }: 
 }
 
 /** A round class medallion (same look as the editor's class picker). */
-export function ClassMedal({ cls, on, onClick, size = "lg", soon }: { cls: string; on: boolean; onClick: () => void; size?: "lg" | "sm"; soon?: boolean }) {
+function ClassMedal({ cls, on, onClick, size = "lg", soon }: { cls: string; on: boolean; onClick: () => void; size?: "lg" | "sm"; soon?: boolean }) {
   const px = size === "lg" ? 46 : 30;
   return (
     <button type="button" role="radio" aria-checked={on} aria-label={cls === "Any" ? "Any class" : soon ? `${cls}: ${SOON_TEXT}` : cls} title={soon ? `${cls}: ${SOON_TEXT}` : cls} onClick={onClick} disabled={soon}

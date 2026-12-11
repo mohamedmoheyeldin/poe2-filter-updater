@@ -5,7 +5,7 @@ import { Slider } from "@/components/base/slider/slider";
 import { Toggle } from "@/components/base/toggle/toggle";
 import { cx } from "@/utils/cx";
 
-export const COLOR_PRESETS: { name: string; c: RGBA }[] = [
+const COLOR_PRESETS: { name: string; c: RGBA }[] = [
   { name: "White", c: [255, 255, 255, 255] },
   { name: "Black", c: [0, 0, 0, 255] },
   { name: "Red", c: [205, 40, 40, 255] },

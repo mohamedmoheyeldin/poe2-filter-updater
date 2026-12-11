@@ -1,6 +1,6 @@
 import { cx } from "@/utils/cx";
 
-export interface ProgressBarProps {
+interface ProgressBarProps {
     /**
      * The current value of the progress bar.
      */
@@ -33,7 +33,7 @@ export interface ProgressBarProps {
 /**
  * A basic progress bar component.
  */
-export const ProgressBarBase = ({ value, min = 0, max = 100, className, progressClassName }: ProgressBarProps) => {
+const ProgressBarBase = ({ value, min = 0, max = 100, className, progressClassName }: ProgressBarProps) => {
     const percentage = ((value - min) * 100) / (max - min);
 
     return (

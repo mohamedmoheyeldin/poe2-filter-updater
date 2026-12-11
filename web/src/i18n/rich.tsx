@@ -29,7 +29,7 @@ function tokenAt(text: string, at: number): Token | null {
 }
 
 /** A path or command: may wrap after a slash or backslash, never in the middle of a word. */
-export const Code = ({ text }: { text: string }) => (
+const Code = ({ text }: { text: string }) => (
   <code className="rounded bg-secondary px-1">
     {text.split(/(?<=\S[\\/])/).map((part, i) => <span key={i}>{i > 0 && <wbr />}{part}</span>)}
   </code>

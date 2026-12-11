@@ -7,7 +7,7 @@ import { Tooltip } from "@/components/base/tooltip/tooltip";
 import { cx } from "@/utils/cx";
 import { isReactComponent } from "@/utils/is-react-component";
 
-export const styles = {
+const styles = {
     secondary:
         "bg-primary text-fg-quaternary shadow-xs-skeuomorphic ring-1 ring-primary ring-inset hover:bg-primary_hover hover:text-fg-quaternary_hover disabled:shadow-xs",
     tertiary: "text-fg-quaternary hover:bg-primary_hover hover:text-fg-quaternary_hover",
@@ -16,7 +16,7 @@ export const styles = {
 /**
  * Common props shared between button and anchor variants
  */
-export interface CommonProps {
+interface CommonProps {
     /** Disables the button and shows a disabled state */
     isDisabled?: boolean;
     /** The size variant of the button */
@@ -46,9 +46,6 @@ interface LinkProps extends CommonProps, Omit<AriaLinkProps, "children" | "class
     /** The link target. Required as a key to select the link variant, but may be `undefined` (e.g. a disabled nav button). */
     href: AriaLinkProps["href"];
 }
-
-/** Union type of button and link props */
-export type Props = ButtonProps | LinkProps;
 
 export const ButtonUtility: {
     (props: LinkProps): ReactElement<LinkProps>;

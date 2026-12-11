@@ -2,7 +2,7 @@ import type { ReactNode, Ref } from "react";
 import { Checkbox as AriaCheckbox, type CheckboxProps as AriaCheckboxProps } from "react-aria-components";
 import { cx } from "@/utils/cx";
 
-export interface CheckboxBaseProps {
+interface CheckboxBaseProps {
     /** Controls the size and corner radius of the box, and the size of the tick and dash icons inside it. */
     size?: "sm" | "md";
     /** Additional classes merged onto the box element. */
@@ -17,7 +17,7 @@ export interface CheckboxBaseProps {
     isIndeterminate?: boolean;
 }
 
-export const CheckboxBase = ({ className, isSelected, isDisabled, isIndeterminate, size = "sm", isFocusVisible = false }: CheckboxBaseProps) => {
+const CheckboxBase = ({ className, isSelected, isDisabled, isIndeterminate, size = "sm", isFocusVisible = false }: CheckboxBaseProps) => {
     return (
         <div
             className={cx(
