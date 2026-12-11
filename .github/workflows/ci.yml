@@ -20,18 +20,20 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    # dev: only the website tests and the scan run (see "What changed?"), so SonarQube Cloud
+    # shows dev's overall state between releases. Everything else was checked in the pull request.
+    branches: [main, dev]
     tags: ['cloud-v*']
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# A newer push to the same pull request stops the older run. Runs on main and on tags (which
-# deploy) are never stopped halfway.
+# A newer push to the same pull request (or to dev) stops the older run. Runs on main and on
+# tags (which deploy) are never stopped halfway.
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/dev' }}
 
 jobs:
   # ── Stage 1 ─────────────────────────────────────────────────────────────────────────────────
@@ -47,7 +49,7 @@ jobs:
       app: ${{ steps.check.outputs.app }}
       website: ${{ steps.check.outputs.website }}
       quality: ${{ steps.check.outputs.quality }}
-      # The website tests also run on every push to main, so main's coverage is always measured.
+      # The website tests also run on every push to main and dev, so their coverage is always measured.
       web_tests: ${{ steps.check.outputs.website == 'true' || github.event_name == 'push' }}
     steps:
       - id: check
@@ -56,6 +58,7 @@ jobs:
           REPO: ${{ github.repository }}
           EVENT: ${{ github.event_name }}
           REF_TYPE: ${{ github.ref_type }}
+          REF: ${{ github.ref }}
           PR: ${{ github.event.pull_request.number }}
           BEFORE: ${{ github.event.before }}
           SHA: ${{ github.sha }}
@@ -65,6 +68,11 @@ jobs:
             echo "::notice::Checking everything ($1)."
             exit 0
           }
+          if [ "$EVENT" = "push" ] && [ "$REF" = "refs/heads/dev" ]; then
+            for part in app website quality; do echo "$part=false" >> "$GITHUB_OUTPUT"; done
+            echo "::notice::A push to dev: only the website tests (for coverage) and the SonarQube Cloud scan run."
+            exit 0
+          fi
           case "$EVENT" in
             pull_request)
               files=$(gh api "repos/$REPO/pulls/$PR/files?per_page=100" --paginate --jq '.[] | .filename, (.previous_filename // empty)') ;;
@@ -319,7 +327,7 @@ jobs:
   e2e:
     name: End-to-end tests (UI and API)
     needs: [quick, web, worker]
-    if: ${{ !cancelled() && needs.quick.result == 'success' && needs.web.result != 'failure' && needs.worker.result != 'failure' }} # GitHub's own spelling: us-english-ok
+    if: ${{ !cancelled() && github.ref != 'refs/heads/dev' && needs.quick.result == 'success' && needs.web.result != 'failure' && needs.worker.result != 'failure' }} # GitHub's own spelling: us-english-ok
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -546,7 +554,7 @@ jobs:
   deploy:
     name: Deploy the website
     needs: [changes, cloud_gate, site_gate, e2e]
-    if: ${{ !cancelled() && github.event_name == 'push' && needs.changes.outputs.website == 'true' && needs.cloud_gate.result == 'success' && needs.site_gate.result == 'success' && needs.e2e.result == 'success' }} # GitHub's own spelling: us-english-ok
+    if: ${{ !cancelled() && github.event_name == 'push' && github.ref != 'refs/heads/dev' && needs.changes.outputs.website == 'true' && needs.cloud_gate.result == 'success' && needs.site_gate.result == 'success' && needs.e2e.result == 'success' }} # GitHub's own spelling: us-english-ok
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: production
