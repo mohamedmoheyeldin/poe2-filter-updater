@@ -115,8 +115,12 @@ export function MainOptions({ m, choice, onChange, onClose }: { m: Main; choice:
   const editorLink = async () => `${location.origin}/editor#f=${await shareCode(name, mainRecipe({ ...choice, level: auto ? AUTO_LEVELS.maps : choice.level }))}${sync ? syncPart() : ""}`;
   const customize = async () => { location.href = await editorLink(); };
   // The same choice as the link, for the desktop app (poe2filters://install, see @shared/app-link).
+  // The class Adaptive Filtering uses: "" = read from the game, "all" = Any class.
+  let appCls = "all";
+  if (clsAuto) appCls = "";
+  else if (choice.cls && CLASS_WEAPONS[choice.cls]) appCls = choice.cls;
   const appLink = async () => shareAppLink(await shareCode(name, mainRecipe({ ...choice, level: auto ? AUTO_LEVELS.maps : choice.level })),
-    sync, clsAuto ? "" : choice.cls && CLASS_WEAPONS[choice.cls] ? choice.cls : "all", auto ? undefined : choice.level);
+    sync, appCls, auto ? undefined : choice.level);
   const withApp = canInstallWithApp();
   const copy = async () => {
     const url = await editorLink();

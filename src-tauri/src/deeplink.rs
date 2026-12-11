@@ -42,87 +42,92 @@ fn id_char(c: char) -> bool {
     c.is_ascii_alphanumeric() || c == '-' || c == '_'
 }
 
+const BAD: &str = "This link isn't one the app can open. Use the Install with the app button on poe2filters.com.";
+
+/// The parts of a link the app reads. Each may appear once.
+#[derive(Default)]
+struct Parts<'a> {
+    filter: Option<&'a str>,
+    code: Option<&'a str>,
+    auto: Option<&'a str>,
+    cls: Option<&'a str>,
+    level: Option<&'a str>,
+}
+
 /// Check one link. Returns what to install, or why the link can't be used.
 pub fn parse(url: &str) -> Result<InstallLink, String> {
-    const BAD: &str = "This link isn't one the app can open. Use the Install with the app button on poe2filters.com.";
     if url.len() > MAX_LINK {
         return Err("This link is too long for the app. Copy the filter's link on poe2filters.com and paste it in the app instead.".into());
     }
-    if url.chars().any(|c| c.is_control() || c.is_whitespace()) {
-        return Err(BAD.into());
+    let parts = read(url).ok_or(BAD)?;
+    match (parts.filter, parts.code) {
+        (Some(id), None) => filter_link(id, &parts),
+        (None, Some(code)) => code_link(code, &parts),
+        _ => None,
     }
-    let (scheme, rest) = url.split_once(':').ok_or(BAD)?;
-    if !scheme.eq_ignore_ascii_case(SCHEME) {
-        return Err(BAD.into());
-    }
-    let rest = rest.strip_prefix("//").unwrap_or(rest);
-    // Nothing after a '#': the site never puts one in.
-    if rest.contains('#') {
-        return Err(BAD.into());
-    }
-    let (action, query) = rest.split_once('?').unwrap_or((rest, ""));
-    if !action.trim_end_matches('/').eq_ignore_ascii_case("install") {
-        return Err(BAD.into());
-    }
+    .ok_or_else(|| BAD.to_string())
+}
 
-    let (mut filter, mut code, mut auto, mut cls, mut level) = (None::<&str>, None::<&str>, None::<&str>, None::<&str>, None::<&str>);
+/// Split `poe2filters://install?...` into its parts; None for anything else.
+fn read(url: &str) -> Option<Parts<'_>> {
+    if url.chars().any(|c| c.is_control() || c.is_whitespace()) {
+        return None;
+    }
+    let (scheme, rest) = url.split_once(':')?;
+    let rest = rest.strip_prefix("//").unwrap_or(rest);
+    let (action, query) = rest.split_once('?').unwrap_or((rest, ""));
+    // Nothing after a '#': the site never puts one in.
+    if !scheme.eq_ignore_ascii_case(SCHEME) || rest.contains('#') || !action.trim_end_matches('/').eq_ignore_ascii_case("install") {
+        return None;
+    }
+    let mut parts = Parts::default();
     for part in query.split('&').filter(|p| !p.is_empty()) {
         let (k, v) = part.split_once('=').unwrap_or((part, ""));
         let slot = match k {
-            "filter" => &mut filter,
-            "f" => &mut code,
-            "auto" => &mut auto,
-            "cls" => &mut cls,
-            "level" => &mut level,
+            "filter" => &mut parts.filter,
+            "f" => &mut parts.code,
+            "auto" => &mut parts.auto,
+            "cls" => &mut parts.cls,
+            "level" => &mut parts.level,
             // Parts a newer site may add are left out, never read.
             _ => continue,
         };
-        if slot.is_some() {
-            return Err(BAD.into()); // the same part twice
+        if slot.replace(v).is_some() {
+            return None; // the same part twice
         }
-        *slot = Some(v);
     }
+    Some(parts)
+}
 
-    match (filter, code) {
-        (Some(id), None) => {
-            if id.is_empty() || id.len() > 80 || !id.chars().all(id_char) || auto.is_some() || cls.is_some() || level.is_some() {
-                return Err(BAD.into());
-            }
-            Ok(InstallLink { text: format!("/f/{id}"), filter: Some(id.to_string()), auto: false, cls: String::new(), level: None })
-        }
-        (None, Some(code)) => {
-            if code.len() < MIN_CODE || !code.chars().all(id_char) {
-                return Err(BAD.into());
-            }
-            let auto = match auto {
-                None => false,
-                Some("1") => true,
-                Some(_) => return Err(BAD.into()),
-            };
-            let cls = cls.unwrap_or("");
-            if cls.len() > 20 || !cls.chars().all(|c| c.is_ascii_alphabetic()) {
-                return Err(BAD.into());
-            }
-            let level = match level {
-                None => None,
-                Some(l) if l.len() == 1 && ('0'..='6').contains(&l.chars().next().unwrap_or('x')) => Some(l.as_bytes()[0] - b'0'),
-                Some(_) => return Err(BAD.into()),
-            };
-            // A class or a fixed strictness only mean something to Adaptive Filtering.
-            if !auto && (!cls.is_empty() || level.is_some()) {
-                return Err(BAD.into());
-            }
-            let mut text = format!("#f={code}");
-            if auto {
-                text += &format!("&auto=1&cls={cls}");
-                if let Some(l) = level {
-                    text += &format!("&level={l}");
-                }
-            }
-            Ok(InstallLink { text, filter: None, auto, cls: cls.to_string(), level })
-        }
-        _ => Err(BAD.into()),
+fn filter_link(id: &str, p: &Parts) -> Option<InstallLink> {
+    let ok = !id.is_empty() && id.len() <= 80 && id.chars().all(id_char) && p.auto.is_none() && p.cls.is_none() && p.level.is_none();
+    ok.then(|| InstallLink { text: format!("/f/{id}"), filter: Some(id.to_string()), auto: false, cls: String::new(), level: None })
+}
+
+fn code_link(code: &str, p: &Parts) -> Option<InstallLink> {
+    if code.len() < MIN_CODE || !code.chars().all(id_char) {
+        return None;
     }
+    let auto = match p.auto {
+        None => false,
+        Some("1") => true,
+        Some(_) => return None,
+    };
+    let cls = p.cls.unwrap_or("");
+    if cls.len() > 20 || !cls.chars().all(|c| c.is_ascii_alphabetic()) {
+        return None;
+    }
+    let level = match p.level {
+        None => None,
+        Some(l @ ("0" | "1" | "2" | "3" | "4" | "5" | "6")) => Some(l.as_bytes()[0] - b'0'),
+        Some(_) => return None,
+    };
+    // A class or a fixed strictness only mean something to Adaptive Filtering.
+    if !auto {
+        return (cls.is_empty() && level.is_none()).then(|| InstallLink { text: format!("#f={code}"), filter: None, auto, cls: String::new(), level });
+    }
+    let fixed = level.map(|l| format!("&level={l}")).unwrap_or_default();
+    Some(InstallLink { text: format!("#f={code}&auto=1&cls={cls}{fixed}"), filter: None, auto, cls: cls.to_string(), level })
 }
 
 /// What the window shows next: a link to confirm, or why one couldn't be used.

@@ -19,24 +19,21 @@ const ID = /^[A-Za-z0-9_-]+$/;
 
 /** The link, or null when the app couldn't take it (too long, or a part it would refuse). */
 export function appInstallLink(p: AppLinkParts): string | null {
-  let url: string;
-  if ("filter" in p) {
-    if (!p.filter || p.filter.length > 80 || !ID.test(p.filter)) return null;
-    url = `${APP_SCHEME}://install?filter=${p.filter}`;
-  } else {
-    if (p.code.length < 16 || !ID.test(p.code)) return null;
-    url = `${APP_SCHEME}://install?f=${p.code}`;
-    if (p.auto) {
-      const cls = p.cls ?? "";
-      if (cls.length > 20 || !/^[A-Za-z]*$/.test(cls)) return null;
-      url += `&auto=1&cls=${cls}`;
-      if (p.level !== undefined && p.level !== null) {
-        if (!Number.isInteger(p.level) || p.level < 0 || p.level > 6) return null;
-        url += `&level=${p.level}`;
-      }
-    }
-  }
-  return url.length <= APP_LINK_MAX ? url : null;
+  const url = "filter" in p ? filterLink(p.filter) : codeLink(p.code, p.auto, p.cls, p.level);
+  return url && url.length <= APP_LINK_MAX ? url : null;
+}
+
+function filterLink(id: string): string | null {
+  return id && id.length <= 80 && ID.test(id) ? `${APP_SCHEME}://install?filter=${id}` : null;
+}
+
+function codeLink(code: string, auto = false, cls = "", level?: number): string | null {
+  if (code.length < 16 || !ID.test(code)) return null;
+  const url = `${APP_SCHEME}://install?f=${code}`;
+  if (!auto) return url;
+  if (cls.length > 20 || !/^[A-Za-z]*$/.test(cls)) return null;
+  if (level === undefined || level === null) return `${url}&auto=1&cls=${cls}`;
+  return Number.isInteger(level) && level >= 0 && level <= 6 ? `${url}&auto=1&cls=${cls}&level=${level}` : null;
 }
 
 /**

@@ -43,7 +43,9 @@ const LEVEL_WORDS = ["Bonfire", "Brazier", "Lantern", "Torch", "Candle", "Ember"
 /** One line on what Adaptive Filtering will do with this link. */
 function linkAdaptiveWords(link) {
   const strict = link.level === undefined || link.level === null ? "Strictness follows how far your character is" : `Strictness stays ${LEVEL_WORDS[link.level]}`;
-  const cls = link.cls === "all" ? "any class" : link.cls ? `stays ${link.cls}` : "class is read from the game";
+  let cls = "class is read from the game";
+  if (link.cls === "all") cls = "any class";
+  else if (link.cls) cls = `stays ${link.cls}`;
   return `Adaptive Filtering keeps this filter fitted to your character. ${strict}; ${cls}. You confirm how it works next, then the app writes one filter file.`;
 }
 
@@ -65,7 +67,8 @@ async function openInstallLink(p) {
     linkDialog({ title: "Couldn't get this filter", detail: String(e), cancel: "Close" });
     return;
   }
-  const by = choice.by === "You" ? "Your filter from poe2filters.com" : choice.by === "poe2filters.com" ? "Made by poe2filters.com" : `By ${choice.by}`;
+  const BY = { You: "Your filter from poe2filters.com", "poe2filters.com": "Made by poe2filters.com" };
+  const by = BY[choice.by] || `By ${choice.by}`;
   if (link.auto && choice.code) {
     linkDialog({
       title: "Set up this filter?",
@@ -103,7 +106,8 @@ async function linkInstall(choice) {
     const file = r.updated.find((f) => /\.filter$/i.test(f)) || r.updated[0];
     const name = file ? String(file).split(/[\\/]/).pop().replace(/\.filter$/i, "") : choice.name;
     $("link-title").textContent = "Installed";
-    $("link-detail").textContent = `Saved${r.folder ? ` in ${r.folder}` : ""}. The app keeps it up to date from now on.`;
+    const where = r.folder ? ` in ${r.folder}` : "";
+    $("link-detail").textContent = `Saved${where}. The app keeps it up to date from now on.`;
     linkStatus(`In the game, type /itemfilter ${name} in chat, or pick it in Options › Game › Item Filter and press Reload.`, "ok");
     $("link-ok").hidden = true;
     $("link-cancel").textContent = "Done";
