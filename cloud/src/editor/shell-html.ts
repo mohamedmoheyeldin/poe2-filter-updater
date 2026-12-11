@@ -26,6 +26,8 @@ export const RIGHT: [string, string, string][] = [
 /** Simple mode: the tabs a player needs for a good filter fast. Advanced shows every tab. */
 export const SIMPLE = new Set(["presets", "sounds", "preview", "settings"]);
 export type Mode = "simple" | "advanced";
+/** Switching to `m` hides the open tab (Simple mode has fewer tabs): go back to Setup. */
+export const leavesTab = (m: Mode, tab: string): boolean => m === "simple" && !SIMPLE.has(tab);
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
@@ -62,17 +64,20 @@ export function cardHtml(name = "My filter", meta = "0 changes · saved in this 
 interface Clickable { dataset?: Record<string, string | undefined>; addEventListener(type: "click", fn: () => void): void }
 interface NavRoot { querySelectorAll(sel: string): Iterable<Clickable>; querySelector(sel: string): Clickable | null }
 
+interface NavHandlers { mode(m: Mode): void; find(): void; ready(): boolean }
+
 /** Hooks up the tab bar's buttons: the Simple/Advanced switch and Find. */
-export function wireNav(nav: NavRoot, on: { mode(m: Mode): void; find(): void }): void {
+export function wireNav(nav: NavRoot, on: NavHandlers): void {
   for (const b of nav.querySelectorAll(".mode-seg button")) {
     const m = b.dataset?.mode as Mode;
     b.addEventListener("click", () => on.mode(m));
   }
-  nav.querySelector(".nav-find")?.addEventListener("click", () => on.find());
+  // Find waits until the filter has loaded.
+  nav.querySelector(".nav-find")?.addEventListener("click", () => on.ready() && on.find());
 }
 
 /** Draws the tab bar into `nav` (the #ed-nav element) with `mode`'s tabs showing, and hooks it up. */
-export function drawNav(nav: NavRoot & { innerHTML: string }, mode: Mode, on: { mode(m: Mode): void; find(): void }): void {
+export function drawNav(nav: NavRoot & { innerHTML: string }, mode: Mode, on: NavHandlers): void {
   nav.innerHTML = navHtml(mode);
   wireNav(nav, on);
 }

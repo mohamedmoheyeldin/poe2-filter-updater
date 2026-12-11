@@ -8,6 +8,7 @@
  *          then the options row and the background thumbnails.
  * Every label is run through the filter as it is now (shared matcher).
  */
+import { messageWhen } from "../frame-message";
 import { blockText, listOf, parse, type Block, type Node } from "../../filter/parse";
 import { evaluate, parseCopiedItem, type Item } from "../../filter/match";
 import { USER_HIDDEN_TIER, applyRecipe, itemTiers } from "../../filter/recipe";
@@ -196,7 +197,8 @@ class Embed {
   /** A message, or a function that makes it: until the frame has loaded only the last one is kept,
    * and a function only runs once the frame can take it (no work while the page is still loading). */
   post(msg: unknown) {
-    if (this.frame?.isConnected && this.ready && this.frame.contentWindow) this.frame.contentWindow.postMessage(typeof msg === "function" ? msg() : msg, location.origin);
+    msg = messageWhen(this.ready, msg);
+    if (this.frame?.isConnected && this.ready && this.frame.contentWindow) this.frame.contentWindow.postMessage(msg, location.origin);
     else this.pending = msg;
   }
   /** The frame (made once, kept while it's on the page) showing these items. */
