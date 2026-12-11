@@ -64,9 +64,9 @@ export function BusyNote() {
   useEffect(() => onBusy(setBusy), []);
   if (!busy) return null;
   return (
-    <p role="status" className="border-b border-secondary bg-secondary px-4 py-2 text-center text-sm text-secondary">
+    <output className="block border-b border-secondary bg-secondary px-4 py-2 text-center text-sm text-secondary">
       <span className="font-semibold text-primary">{t(UI.busy.title)}</span> {t(UI.busy.text)}
-    </p>
+    </output>
   );
 }
 

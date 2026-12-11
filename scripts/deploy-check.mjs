@@ -91,18 +91,16 @@ async function probe(c) {
 }
 
 /** Tries a check a few times: a new version can take a minute to reach every location. */
-async function run(c) {
-  let last;
-  for (let attempt = 1; attempt <= 8; attempt++) {
-    last = await probe(c);
-    if (last.state === "ok" || last.state === "quota") return { ...c, ...last, attempt };
-    await sleep(attempt * 3_000);
-  }
-  return { ...c, ...last, state: last.state === "old" ? "broken" : last.state };
+async function run(c, attempt = 1) {
+  const r = await probe(c);
+  if (r.state === "ok" || r.state === "quota") return { ...c, ...r, attempt };
+  if (attempt >= 8) return { ...c, ...r, state: r.state === "old" ? "broken" : r.state };
+  await sleep(attempt * 3_000);
+  return run(c, attempt + 1);
 }
 
-const results = [];
-for (const c of CHECKS) results.push(await run(c));
+// All at once: 11 requests, well under the API's 60 a minute.
+const results = await Promise.all(CHECKS.map((c) => run(c)));
 
 const icon = { ok: "✅", quota: "⚠️", broken: "❌" };
 const lines = [
