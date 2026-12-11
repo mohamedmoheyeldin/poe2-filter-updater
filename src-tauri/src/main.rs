@@ -817,19 +817,13 @@ async fn check_app_update(app: tauri::AppHandle) -> Result<Option<AppUpdate>, St
         // The update file isn't there (404): no signed release has been published yet, so there
         // is nothing newer than this copy. Only a real network error is shown as an error.
         Err(tauri_plugin_updater::Error::ReleaseNotFound) => None,
-        // The update file is there but has no entry for this system yet: a new version is still
-        // being published. The window shows a calm "try again in a few minutes" for this.
-        Err(tauri_plugin_updater::Error::TargetNotFound(_) | tauri_plugin_updater::Error::TargetsNotFound(_)) => {
-            return Err(UPDATE_BEING_PUBLISHED.into())
-        }
+        // The update file has no entry for this system yet (a new version is still being
+        // published): nothing is ready for this copy, so it has the newest version it can get.
+        Err(tauri_plugin_updater::Error::TargetNotFound(_) | tauri_plugin_updater::Error::TargetsNotFound(_)) => None,
         Err(e) => return Err(e.to_string()),
     };
     Ok(update.map(|u| AppUpdate { version: u.version.clone(), notes: u.body.clone(), can_install: self_updates() }))
 }
-
-/// What `check_app_update` answers while a new version is still being published (the window
-/// knows this exact text).
-const UPDATE_BEING_PUBLISHED: &str = "update-being-published";
 
 /// Download, verify (signature) and install the new version, then restart.
 #[tauri::command]

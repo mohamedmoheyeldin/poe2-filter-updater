@@ -18,7 +18,7 @@ How this file is written (scripts/changelog.mjs reads it; `node scripts/changelo
 ### Fixed
 
 - [App] Checking for updates no longer fails for a while right after a new version comes out: a new version only appears once the files for every system are ready.
-- [App] When a check for updates can't finish, About this app now says so in plain words (or that a new version is being published, try again in a few minutes) and no longer shows "Up to date" next to it.
+- [App] "Check for updates" says you have the newest version whenever nothing newer is ready for your system, and only shows an error, in plain words, when it really couldn't check (for example with no internet). It no longer shows "Up to date" next to an error.
 
 ## Beta V11 - 2026-12-11
 <!-- build: 0.13.0 -->

@@ -438,11 +438,7 @@ async function checkNow() {
     // The check failed, so don't keep saying "Up to date". The raw error only goes to the log.
     $("about-state").textContent = "";
     console.warn("update check failed:", e);
-    if (String(e) === "update-being-published") {
-      aboutStatus("A new version is being published right now. Try again in a few minutes.", "");
-    } else {
-      aboutStatus("Couldn't check right now. Check your internet connection and try again.", "bad");
-    }
+    aboutStatus("Couldn't check for updates. Check your internet connection and try again.", "bad");
   } finally {
     b.disabled = false;
   }
