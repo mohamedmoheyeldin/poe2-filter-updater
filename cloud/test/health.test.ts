@@ -31,7 +31,7 @@ describe("static file caching", async () => {
   const { staticCache } = await import("../src/index");
   it("keeps hashed app files for a year, pictures and fonts for a day, and pages revalidate", () => {
     expect(staticCache("/app/assets/index-B1x2_yZ9.js")).toBe("public, max-age=31536000, immutable");
-    expect(staticCache("/img/app.png")).toContain("max-age=86400");
+    expect(staticCache("/img/app.webp")).toContain("max-age=86400");
     expect(staticCache("/fonts/inter.woff2")).toContain("max-age=86400");
     expect(staticCache("/favicon.ico")).toContain("max-age=86400");
     for (const p of ["/", "/site.css", "/home.js", "/editor.js", "/app/", "/app/index.html", "/api/features", "/filters"]) expect(staticCache(p)).toBeNull();
