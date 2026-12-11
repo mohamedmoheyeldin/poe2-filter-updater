@@ -58,6 +58,19 @@ export function cardHtml(name = "My filter", meta = "0 changes · saved in this 
     + `<div class="fcard-acts"><button title="See the finished .filter file">${iconHtml("output")}<span>Filter Output</span></button></div></div>`;
 }
 
+/** The bits of an element wireNav needs (an HTMLElement in the browser). */
+interface Clickable { dataset?: Record<string, string | undefined>; addEventListener(type: "click", fn: () => void): void }
+interface NavRoot { querySelectorAll(sel: string): Iterable<Clickable>; querySelector(sel: string): Clickable | null }
+
+/** Hooks up the tab bar's buttons: the Simple/Advanced switch and Find. */
+export function wireNav(nav: NavRoot, on: { mode(m: Mode): void; find(): void }): void {
+  for (const b of nav.querySelectorAll(".mode-seg button")) {
+    const m = b.dataset?.mode as Mode;
+    b.addEventListener("click", () => on.mode(m));
+  }
+  nav.querySelector(".nav-find")?.addEventListener("click", () => on.find());
+}
+
 /** Writes the nav and card into the editor page between its <!--shell:...--> markers. */
 export function fillShell(page: string): string {
   const put = (html: string, key: string, inner: string) => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fillShell, navHtml, cardHtml } from "../src/editor/shell-html";
+import { fillShell, navHtml, cardHtml, iconHtml, wireNav, type Mode } from "../src/editor/shell-html";
 import page from "../public/editor.html?raw";
 
 describe("editor page shell", () => {
@@ -13,5 +13,24 @@ describe("editor page shell", () => {
     expect(page).toMatch(/<body class="[^"]*\bmode-simple\b/);
     expect(navHtml()).toContain('data-tab="rules" title="Rules (R)" hidden');
     expect(navHtml("advanced")).not.toContain(" hidden");
+  });
+  it("hooks the mode switch and Find up to the editor", () => {
+    const fake = (mode?: string) => { const fns: (() => void)[] = []; return { dataset: mode ? { mode } : {}, addEventListener: (_: "click", fn: () => void) => fns.push(fn), click: () => fns.forEach((f) => f()) }; };
+    const simple = fake("simple"), advanced = fake("advanced"), find = fake();
+    const picked: Mode[] = [];
+    let found = 0;
+    wireNav({ querySelectorAll: () => [simple, advanced], querySelector: () => find }, { mode: (m) => picked.push(m), find: () => found++ });
+    advanced.click(); simple.click(); find.click();
+    expect(picked).toEqual(["advanced", "simple"]);
+    expect(found).toBe(1);
+    // A page without the Find button still gets its mode switch.
+    expect(() => wireNav({ querySelectorAll: () => [], querySelector: () => null }, { mode: () => {}, find: () => {} })).not.toThrow();
+  });
+  it("draws unknown icons as the help icon and escapes the filter name", () => {
+    expect(iconHtml("nope")).toBe(iconHtml("help"));
+    expect(cardHtml('<b>"Mine" & yours</b>')).toContain("&lt;b&gt;&quot;Mine&quot; &amp; yours&lt;/b&gt;");
+  });
+  it("refuses a page without the markers", () => {
+    expect(() => fillShell("<html></html>")).toThrow(/shell:/);
   });
 });
