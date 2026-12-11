@@ -70,6 +70,7 @@ runs everything.
 | Lighthouse | `lighthouse.yml` | Speed, accessibility and SEO scores; reports only | Mondays, or by hand |
 | Cloudflare usage | `cloudflare-usage.yml` | Free-plan usage report; fails at 80% of a limit | every 6 hours |
 | Labels | `labels.yml` | Keeps GitHub's labels the same as `.github/labels.json` and labels each pull request ([LABELS.md](LABELS.md)) | every pull request, and when the label file changes on dev |
+| Wiki | `wiki.yml` | Copies `docs/wiki/` to the project wiki | pushes to dev that change `docs/wiki/` |
 | Website | `website.yml` | Builds the site from any branch and keeps it as a download; deploys nothing | by hand |
 
 ## Where to see the results
