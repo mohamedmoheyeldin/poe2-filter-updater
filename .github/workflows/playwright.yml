@@ -12,7 +12,7 @@ name: Playwright
 on:
   pull_request:
   push:
-    branches: [dev, main]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

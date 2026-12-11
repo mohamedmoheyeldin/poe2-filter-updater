@@ -11,7 +11,7 @@ name: Site quality
 on:
   pull_request:
   push:
-    branches: [dev, main]
+    branches: [main]
     paths: ['cloud/**', 'web/**', 'design/**', 'quality/**', '.github/workflows/site-quality.yml']
   workflow_dispatch:
 
