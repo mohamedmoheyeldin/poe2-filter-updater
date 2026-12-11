@@ -1,5 +1,3 @@
-# Troubleshooting
-
 Find your problem below. If nothing here fixes it, [report it](https://poe2filters.com/report) and I'll take a look.
 
 ## The filter doesn't show up in the game

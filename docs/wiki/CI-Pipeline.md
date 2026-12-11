@@ -1,5 +1,3 @@
-# CI Pipeline
-
 Every pull request runs a set of GitHub Actions checks. They are split by area, so a website change doesn't wait for three desktop builds and an app change doesn't run the site tests. The workflow files are in [`.github/workflows/`](https://github.com/mohamedmoheyeldin/poe2-filters/tree/dev/.github/workflows).
 
 ## On every pull request

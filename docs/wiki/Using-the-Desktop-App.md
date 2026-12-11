@@ -1,5 +1,3 @@
-# Using the Desktop App
-
 The app has three pages: **Filters**, **Settings** and **About & updates**. What changed in each version is on [poe2filters.com/desktop/whats-new](https://poe2filters.com/desktop/whats-new).
 
 ## Installing filters

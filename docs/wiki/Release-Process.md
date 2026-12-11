@@ -1,5 +1,3 @@
-# Release Process
-
 Releases are done by the maintainer. This page explains how they work so a contributor knows where a merged change goes next. The full checklists are in [docs/RELEASE.md](https://github.com/mohamedmoheyeldin/poe2-filters/blob/dev/docs/RELEASE.md) and [docs/DEVELOPMENT.md](https://github.com/mohamedmoheyeldin/poe2-filters/blob/dev/docs/DEVELOPMENT.md#releasing).
 
 ## Branches
