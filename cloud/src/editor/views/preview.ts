@@ -193,12 +193,14 @@ class Embed {
   nodes: Node[] = [];
   constructor(readonly cls: string) {}
   get heightKey(): string { return `poe2f.editor.frameH.${this.cls.replace(/\s+/g, ".")}`; }
+  /** A message, or a function that makes it: until the frame has loaded only the last one is kept,
+   * and a function is only run once the frame can take it (no work while the page is still loading). */
   post(msg: unknown) {
-    if (this.frame?.isConnected && this.ready && this.frame.contentWindow) this.frame.contentWindow.postMessage(msg, location.origin);
+    if (this.frame?.isConnected && this.ready && this.frame.contentWindow) this.frame.contentWindow.postMessage(typeof msg === "function" ? (msg as () => unknown)() : msg, location.origin);
     else this.pending = msg;
   }
   /** The frame (made once, kept while it's on the page) showing these items. */
-  show(items: Item[], empty: string, alt = altHeld, nodes: Node[] = S.out.nodes, extra: Record<string, unknown> = {}): HTMLIFrameElement {
+  show(make: () => { items: Item[]; nodes?: Node[] }, empty: string, alt = altHeld, extra: Record<string, unknown> = {}): HTMLIFrameElement {
     if (!this.frame?.isConnected) {
       this.frame = h("iframe", { class: this.cls, attrs: { src: "/embed/preview", title: "Loot preview" } }) as HTMLIFrameElement;
       // Start at the height it had last time (the frame reports its height once drawn), so the page
@@ -207,8 +209,11 @@ class Embed {
       if (last > 0) this.frame.style.height = `${last}px`;
       this.ready = false;
     }
-    this.nodes = nodes;
-    this.post({ type: "poe2f-preview", items: this.items(items), alt, empty, ...extra });
+    this.post(() => {
+      const { items, nodes = S.out.nodes } = make();
+      this.nodes = nodes;
+      return { type: "poe2f-preview", items: this.items(items), alt, empty, ...extra };
+    });
     return this.frame;
   }
   private items(list: Item[]) {
@@ -272,7 +277,7 @@ function outIndex(em: Embed, i: number | undefined): number | undefined {
 const rarityOf = (it: Item) => (/Currency/.test(it.class) ? "Currency" : /Gem/.test(it.class) ? "Gem" : it.rarity);
 
 function scene(): HTMLElement {
-  return mainEmbed.show(shownItems(), "Nothing to show: turn on Drop Tiers, Random Loot or your Item Library on the left.");
+  return mainEmbed.show(() => ({ items: shownItems() }), "Nothing to show: turn on Drop Tiers, Random Loot or your Item Library on the left.");
 }
 
 /*
@@ -295,10 +300,16 @@ let lastMedal: unknown;
 
 /** The filter the live preview runs: S.out, or under Adaptive (Auto) the strictness for the stage. */
 let autoCache = { key: "", nodes: [] as Node[] };
-function liveFilter(): { nodes: Node[]; level: number; auto: boolean } {
+/** The strictness the live preview shows: the filter's own, or under Adaptive (Auto) the stage's. */
+function liveLevel(stage = liveStage): number {
+  const r = S.doc.recipe;
+  if (r.prefs?.auto !== true) return r.base.level;
+  return stage === "campaign" ? AUTO_LEVELS.campaign : AUTO_LEVELS.maps;
+}
+function liveFilter(stage = liveStage): { nodes: Node[]; level: number; auto: boolean } {
   const r = S.doc.recipe;
   if (r.prefs?.auto !== true) return { nodes: S.out.nodes, level: r.base.level, auto: false };
-  const level = liveStage === "campaign" ? AUTO_LEVELS.campaign : AUTO_LEVELS.maps;
+  const level = liveLevel(stage);
   if (level === r.base.level) return { nodes: S.out.nodes, level, auto: true };
   const key = `${level}|${S.baseText}|${S.doc.name}|${JSON.stringify(r)}|${S.prices ? 1 : 0}`;
   if (autoCache.key !== key) {
@@ -308,8 +319,8 @@ function liveFilter(): { nodes: Node[]; level: number; auto: boolean } {
   return { nodes: autoCache.nodes, level, auto: true };
 }
 
-function liveItems(nodes: Node[]): Item[] {
-  return rollLoot(nodes, { seed: liveSeed, areaLevel: STAGE_AREAS[liveStage], scenario: "random" });
+function liveItems(nodes: Node[], seed = liveSeed, stage = liveStage): Item[] {
+  return rollLoot(nodes, { seed, areaLevel: STAGE_AREAS[stage], scenario: "random" });
 }
 
 export function lookScene(reroll = false, alt = altHeld): HTMLElement {
@@ -320,12 +331,13 @@ export function lookScene(reroll = false, alt = altHeld): HTMLElement {
     lastMedal = medal;
   }
   if (reroll) liveSeed = 1 + Math.floor(Math.random() * 1e9);
-  const { nodes, level, auto } = liveFilter();
-  const items = liveItems(nodes);
+  const note = S.doc.recipe.prefs?.auto === true ? `Adaptive Filtering: ${STRICTNESS_NAMES[STRICTNESS[liveLevel()]]} here. Change the stage and the strictness follows, as it does in the game with the desktop app.` : "";
+  const seed = liveSeed, stage = liveStage;
+  // The filter and the pile are worked out when the frame can show them (see Embed.post).
+  const pile = () => { const { nodes } = liveFilter(stage); return { nodes, items: liveItems(nodes, seed, stage) }; };
   // Random loot: hear what this pile would sound like in game (nothing when the filter has sounds off).
-  if (reroll) playDrop(items.map((it) => evaluate(nodes, it).style));
-  const note = auto ? `Adaptive Filtering: ${STRICTNESS_NAMES[STRICTNESS[level]]} here. Change the stage and the strictness follows, as it does in the game with the desktop app.` : "";
-  return lookEmbed.show(items, "Nothing drops here with this filter. Try Random loot.", alt, nodes, { stage: liveStage, note, seed: liveSeed });
+  if (reroll) { const { nodes, items } = pile(); playDrop(items.map((it) => evaluate(nodes, it).style)); }
+  return lookEmbed.show(pile, "Nothing drops here with this filter. Try Random loot.", alt, { stage, note, seed });
 }
 
 // ---------- click a drop: edit the rule that shows it ----------

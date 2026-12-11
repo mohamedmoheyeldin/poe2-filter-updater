@@ -149,12 +149,11 @@ partly, see below).
 
 Still open:
 
-- **Editor layout shift**: the editor builds itself after loading, and how much the page moves
-  depends on timing (0.29 on phones; between 0.15 and 0.65 with desktop settings on GitHub's
-  runners, which swings its desktop score between 94 and 77). One fix was tried and didn't
-  help; it needs a skeleton that matches the final layout. Until then the editor's speed
-  budget is set low (69) so the check stays honest about every other page without failing on
-  this known problem.
+- **Editor layout shift**: fixed 2026-12-11. The tab bar and filter card are now written into
+  the page when the site is built (`cloud/src/editor/shell-html.ts`), the preview frame draws
+  nothing until its first pile and no longer resizes itself in a loop where scroll bars take
+  space. Layout shift is 0 on phones; scores 88 (phone) and 100 (desktop), budgets raised to 80
+  and 92.
 - **Filter page accessibility 100 to 95** on this run comes from the merged dev pages (new
   content since the first measurement), not from this work; axe's stricter checks pass.
 - **One render-blocking stylesheet** remains. Loading it late would flash unstyled pages and

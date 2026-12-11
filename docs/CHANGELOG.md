@@ -15,6 +15,14 @@ How this file is written (scripts/changelog.mjs reads it; `node scripts/changelo
 
 ## Unreleased
 
+### Changed
+
+- [Website] The editor opens faster and no longer jumps while it loads: the tabs and your filter card are there from the start, and the loot preview loads after the editor is ready.
+
+### Fixed
+
+- [Website] The editor's loot preview no longer keeps resizing itself on Windows, where the browser draws scroll bars.
+
 ## Beta V10 - 2026-12-11
 <!-- build: 0.12.0 -->
 
