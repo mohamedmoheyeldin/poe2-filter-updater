@@ -4,6 +4,9 @@
 
 # PoE2 Filters
 
+[![SonarQube Cloud](https://sonarcloud.io/images/project_badges/sonarcloud-dark.svg)](https://sonarcloud.io/summary/new_code?id=mohamedmoheyeldin_poe2-filters)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=mohamedmoheyeldin_poe2-filters&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=mohamedmoheyeldin_poe2-filters)
+
 Free loot filters for **Path of Exile 2**, at [poe2filters.com](https://poe2filters.com) and in a small
 desktop app for Windows, macOS and Linux. Pick a filter, see how it looks in game before you use it, change any
 rule you like, and keep it up to date. No account, no ads, no paid features.
