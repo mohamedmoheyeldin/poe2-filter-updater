@@ -61,7 +61,7 @@ jobs:
         working-directory: quality
         run: npm run test:e2e -- --trace off
       - name: Keep the full report
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() }} # GitHub's own spelling: us-english-ok
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: playwright-report
