@@ -25,11 +25,12 @@ jobs:
     name: SonarQube Cloud scan
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     steps:
+      # Only this step and the scan itself can read the token; the test steps can't.
       - name: Is the token there?
         id: token
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: |
           if [ -n "$SONAR_TOKEN" ]; then echo "present=true" >> "$GITHUB_OUTPUT"
           else echo "present=false" >> "$GITHUB_OUTPUT"; echo "::notice::SONAR_TOKEN is not available to this run; skipping the scan."; fi
@@ -48,22 +49,23 @@ jobs:
             cloud/package-lock.json
             web/package-lock.json
       # The tests themselves are judged by the Cloud workflow. Here they only measure coverage,
-      # so a failing test doesn't stop the analysis.
+      # so a failing test doesn't stop the analysis. Packages are installed exactly as locked and
+      # without their install scripts, and the tools run straight from node_modules.
       - name: Coverage (React pages)
         if: steps.token.outputs.present == 'true'
         continue-on-error: true
         working-directory: web
         run: |
-          npm ci --no-audit --no-fund
-          npx vitest run --coverage --coverage.provider=v8 --coverage.reporter=lcov
-          npx vite build --logLevel warn
+          npm ci --ignore-scripts --no-audit --no-fund
+          node node_modules/vitest/vitest.mjs run --coverage --coverage.provider=v8 --coverage.reporter=lcov
+          node node_modules/vite/bin/vite.js build --logLevel warn
       - name: Coverage (Worker)
         if: steps.token.outputs.present == 'true'
         continue-on-error: true
         working-directory: cloud
         run: |
-          npm ci --no-audit --no-fund
-          npx vitest run --coverage --coverage.provider=istanbul --coverage.reporter=lcov --coverage.include='src/**/*.ts' --coverage.include='src/**/*.tsx'
+          npm ci --ignore-scripts --no-audit --no-fund
+          node node_modules/vitest/vitest.mjs run --coverage --coverage.provider=istanbul --coverage.reporter=lcov --coverage.include='src/**/*.ts' --coverage.include='src/**/*.tsx'
       # The reports name files from inside cloud/ and web/; the scan reads from the repo root.
       - name: Point the coverage reports at the repo root
         if: steps.token.outputs.present == 'true'
@@ -78,5 +80,7 @@ jobs:
       - name: Scan
         if: steps.token.outputs.present == 'true'
         uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
           args: -Dsonar.projectVersion=${{ steps.version.outputs.version }}
