@@ -17,7 +17,7 @@ How this file is written (scripts/changelog.mjs reads it; `node scripts/changelo
 
 ### Changed
 
-- [Website] Lighter pictures: the Adaptive Filtering page and the printable filter card load their logos as small WebP files instead of large PNGs (about 570 KB less on those pages).
+- [Website] Faster, lighter pages: each page asks for its own code right away instead of after the main script, the site icons and logos are about three times smaller, the Adaptive Filtering page and the printable filter card use small WebP logos, and phones get a smaller home page picture.
 - [Website] The Desktop app page and the code signing policy now say plainly that the Windows installer isn't code signed yet, and how to get past the Windows warning.
 
 ## Beta V9 - 2026-12-11
