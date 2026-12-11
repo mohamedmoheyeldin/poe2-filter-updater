@@ -19,7 +19,7 @@ No account, no ads, no paid features.
 
 <br><br>
 
-<img src="https://raw.githubusercontent.com/mohamedmoheyeldin/poe2-filters/main/docs/img/readme/site-home.webp" alt="The poe2filters.com home page" width="820">
+<img src="https://raw.githubusercontent.com/mohamedmoheyeldin/poe2-filters/dev/docs/img/readme/site-home.webp" alt="The poe2filters.com home page" width="820">
 
 </div>
 
@@ -64,7 +64,7 @@ No account, no ads, no paid features.
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/mohamedmoheyeldin/poe2-filters/main/docs/img/readme/site-filters.webp" alt="Filter looks on the Filters page" width="49%"> <img src="https://raw.githubusercontent.com/mohamedmoheyeldin/poe2-filters/main/docs/img/readme/site-preview.webp" alt="The editor with its live in-game loot preview" width="49%">
+<img src="https://raw.githubusercontent.com/mohamedmoheyeldin/poe2-filters/dev/docs/img/readme/site-filters.webp" alt="Filter looks on the Filters page" width="49%"> <img src="https://raw.githubusercontent.com/mohamedmoheyeldin/poe2-filters/dev/docs/img/readme/site-preview.webp" alt="The editor with its live in-game loot preview" width="49%">
 
 <sub>Pick a look, then see it on real loot before you use it.</sub>
 
