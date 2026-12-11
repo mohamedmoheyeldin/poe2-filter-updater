@@ -239,7 +239,7 @@ function desktopLd(env: Pick<Env, "PUBLIC_ORIGIN">, lang: Lang = "en") {
     operatingSystem: "Windows 10, Windows 11, macOS, Linux",
     softwareVersion: APP_RELEASES[0]?.name,
     // The newest release's date (CHANGELOG.md) and its notes, so search results can show how fresh it is.
-    ...(NEWEST_APP_DATE ? { dateModified: NEWEST_APP_DATE } : {}),
+    dateModified: NEWEST_APP_DATE, // left out of the JSON when there is no app release yet
     releaseNotes: abs(env, "/desktop/whats-new"),
     featureList: [
       "Installs poe2filters.com loot filters in your Path of Exile 2 folder",
