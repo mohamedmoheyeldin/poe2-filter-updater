@@ -69,6 +69,10 @@ Run it by hand against any copy of the site: `node scripts/deploy-check.mjs chec
 quality` is built to be required too. All three always report, also when their tests had nothing
 to do, and they report "failed" (never "skipped", which GitHub would count as passed) when the
 quick checks didn't pass. On the release pull request they are the rows of `dev`'s newest push.
+One case leaves the release pull request without them: when `dev`'s newest commit is the
+"Merge main into dev" that *Release on main* pushes after a release (GitHub starts no run for a
+push made by a workflow). The next merge into `dev` brings them back; to get them without one,
+start CI by hand on `dev` (Actions > CI > Run workflow > branch `dev`), which checks everything.
 Don't require `Secret scan` or `Dependency audit` by name: the first is part of `Quick checks`
 now, and the second only runs when a dependency changes.
 
