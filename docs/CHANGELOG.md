@@ -17,6 +17,7 @@ How this file is written (scripts/changelog.mjs reads it; `node scripts/changelo
 
 ### Fixed
 
+- [App] Adaptive Filtering notices new characters again. Since PoE2 1.0, a character made after another one could be taken for a party member, so "Follow a character" didn't list it and the filter kept the old character's class. Every character the game log mentions can now be picked there, and the app no longer guesses who plays after you log in: it waits for a level-up, or for you to pick or follow a character.
 - [Website] [App] Duelist and Shadow filters can be picked and downloaded on the site and in the app. Since 1.0 came out they were refused as an unknown class.
 
 ## Beta V13 - 2026-12-12
