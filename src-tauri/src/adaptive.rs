@@ -1285,7 +1285,8 @@ pub fn diagnostics(with_log: bool) -> Value {
         "look": s.look,
         "settings": if s.on { s.tuning_line(&pk) } else { "Adaptive Filtering off".to_string() },
         "class": d.as_ref().map(|d| if d.ascendancy.is_empty() { d.class.clone() } else { format!("{} → {}", d.class, d.ascendancy) }).unwrap_or_default(),
-        "status": d.as_ref().map(|d| d.status.replace(&format!("Lv {}", 0), "")).unwrap_or_default(),
+        // The status line names the character: never in a report.
+        "status": d.as_ref().map(|d| if d.character.is_empty() { d.status.clone() } else { d.status.replacen(&d.character, "<name>", 1) }).unwrap_or_default(),
         "log": snippet,
     })
 }

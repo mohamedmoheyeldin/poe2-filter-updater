@@ -69,7 +69,7 @@ fn real_log_two_sessions() {
     // Not ascended: Class Awareness stays at Light (dim only).
     assert_eq!(d.class_strength, 1);
     assert!(d.rules.iter().all(|r| r.action == Action::Dim));
-    assert!(d.status.contains("Early campaign") && d.status.contains("Lv 2") && d.status.contains("Sorceress"), "{}", d.status);
+    assert!(d.status.contains("Early campaign") && d.status.contains("Level 2") && d.status.contains("Sorceress"), "{}", d.status);
 }
 
 #[test]
@@ -80,7 +80,7 @@ fn fresh_campaign_new_player_is_safe() {
     s.area(1);
     let d = s.d();
     assert_eq!((d.strictness, d.class_strength, d.rules.len()), (0, 0, 0));
-    assert!(d.status.contains("Character not detected yet"));
+    assert!(d.status.contains("No character yet"));
     s.up("Newbie", "Witch", 2);
     for (area, lvl) in [(3, 4), (8, 9), (15, 14), (20, 21), (30, 30), (42, 41)] {
         s.area(area);

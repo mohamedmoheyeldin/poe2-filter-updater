@@ -316,14 +316,13 @@ pub fn decide(pack: &Pack, t: &Tuning, state: &State) -> Decision {
     let strength_name = pack.strength_names[strength as usize].clone();
 
     let mut rules: Vec<Rule> = Vec::new();
-    let mut keeps = String::new();
     if let (Some(pr), true) = (&profile, strength > 0) {
         let who = match &pr.ascendancy {
             Some(a) => format!("{} → {a}", pr.class),
             None => pr.class.clone(),
         };
         let mine: Vec<String> = ["str", "dex", "int"].iter().filter(|a| pr.attrs.iter().any(|x| x == *a)).map(|a| pack.defenses[*a].name.clone()).collect();
-        keeps = join(&mine);
+        let keeps = join(&mine);
         let mk = |id: &str, action: Action, title: String, classes: Vec<String>, rarities: &[&str], zero: Vec<String>, why: String| Rule {
             id: id.to_string(),
             action,
@@ -394,28 +393,27 @@ pub fn decide(pack: &Pack, t: &Tuning, state: &State) -> Decision {
     }
     rules.retain(|r| !t.show_again.contains(&r.id));
 
-    // ----- Status line
-    let mut parts: Vec<String> = vec![phase_name.clone().unwrap_or_else(|| "No area yet".into())];
+    // ----- Status line, in plain words: who plays (only when known), where, how strict, and
+    // what happens to gear for other classes. Never a guess (Eldin, 2026-12-12).
+    let mut parts: Vec<String> = Vec::new();
     match (state.sure, ch) {
-        (Sure::Unknown, _) | (_, None) => parts.push("Character not detected yet".into()),
-        (sure, Some(c)) => {
-            parts.push(format!("Lv {}", c.level));
-            let class = match pack.profile(&c.shown) {
-                Some(Profile { class, ascendancy: Some(a), .. }) => format!("{class} → {a}"),
+        (Sure::Unknown, _) | (_, None) => parts.push("No character yet: level up once, or pick one under Follow a character".into()),
+        (_, Some(c)) => {
+            parts.push(state.active.clone());
+            parts.push(match pack.profile(&c.shown) {
+                Some(Profile { class, ascendancy: Some(a), .. }) => format!("{class} ({a})"),
                 Some(pr) => pr.class,
                 None => c.shown.clone(),
-            };
-            parts.push(if sure == Sure::Assumed { format!("{class} (assumed)") } else { class });
+            });
+            parts.push(format!("Level {}", c.level));
         }
     }
-    parts.push(match (pin, level_step) {
-        (Some(_), _) => format!("Level: pinned ({strict_name})"),
-        (None, Some(s)) => format!("Level: {} ({strict_name})", names[s as usize]),
-        (None, None) => "Level: off".into(),
-    });
-    parts.push(format!("Class: {}", if class_step.is_none() { "off".to_string() } else { strength_name.clone() }));
-    if !rules.is_empty() && !keeps.is_empty() {
-        parts.push(format!("showing {keeps} armor"));
+    parts.push(phase_name.clone().unwrap_or_else(|| "No area yet".into()));
+    parts.push(if pin.is_some() { format!("Strictness: {strict_name} (pinned)") } else { format!("Strictness: {strict_name}") });
+    if rules.iter().any(|r| r.action == Action::Hide) {
+        parts.push("Hiding some gear for other classes".into());
+    } else if !rules.is_empty() {
+        parts.push("Dimming some gear for other classes".into());
     }
     let status = parts.join(" · ");
 
