@@ -17,13 +17,13 @@ How this file is written (scripts/changelog.mjs reads it; `node scripts/changelo
 
 ### Fixed
 
-- [Filters] [App] Every filter loads again in Path of Exile 2 1.0. The game split shields into Tower Shields, Crest Shields and Targes and removed or renamed some items, and it refuses a whole filter that names one of the old ones. All filters (every look, strictness, class and sound choice, plus Adaptive Filtering in the app) now use the 1.0 names, and an automatic check stops any filter with an unknown name from going out.
+- [Filters] [App] Every filter loads in Path of Exile 2 1.0 again. The game refuses a whole filter that names one item it no longer has, and 1.0 removed or renamed some items (such as Vision runes and some omens). Those names are gone from every filter, editor rules you saved with the old "Shields" type now use the three new shield types, and an automatic check stops any filter with a name the game doesn't know from going out.
 
 ### Filters & data packs
 
-- [Filters] One Hand Swords, Two Hand Swords, Daggers, Traps and the three new shield types are treated like all other gear, and Duelist and Shadow filters keep their own weapons.
+- [Filters] Ready for Path of Exile 2 1.0: filters now know the new item classes (one- and two-handed swords, daggers and traps, and the three kinds of shields: tower shields, crest shields and targes), so the Duelist's and Shadow's gear is sorted and highlighted like every other weapon. Every filter updates by itself.
+- [Data] Adaptive Filtering knows the 1.0 item classes too: the Duelist's swords and the Shadow's daggers and traps count as their weapons, and the three new kinds of shields are treated like other armor.
 - [Filters] New: the 1.0 league's castle treasury materials (irons, golds, hides, bloodvials, Raw Bloodstone, Mark of Silas) get their own tiers, and pinnacle keys and Expedition logbooks always show.
-- [Data] Adaptive Filtering knows the 1.0 weapon and shield types, and the Duelist's and Shadow's weapons.
 
 ## Beta V12 - 2026-12-11
 <!-- build: 0.14.0 -->

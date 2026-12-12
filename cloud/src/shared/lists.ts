@@ -22,13 +22,10 @@ export const CLASSES_1_0: Record<string, string[]> = {
   Duelist: ["Knight", "Master-at-Arms"],
   Shadow: ["Assassin", "Infiltrator"],
 };
-/**
- * PoE2 1.0 split the old "Shields" item class into three (Bucklers stay their own class). The game
- * refuses a whole filter that names "Shields" now, so no rule may use it.
- */
-export const SHIELD_CLASSES = ["Tower Shields", "Crest Shields", "Targes"];
+/** 1.0 split shields into three item classes (bucklers stay their own class); checked against the game's 1.0 class names on launch day. */
+export const SHIELDS_1_0 = ["Tower Shields", "Crest Shields", "Targes"];
 export const CLASS_WEAPONS_1_0: Record<string, string[]> = {
-  Duelist: ["One Hand Swords", "Two Hand Swords", ...SHIELD_CLASSES],
+  Duelist: ["One Hand Swords", "Two Hand Swords", ...SHIELDS_1_0],
   Shadow: ["Daggers", "Traps"],
 };
 
@@ -59,7 +56,7 @@ export const ASCENDANCIES = Object.values(CLASSES).flat();
 /** Weapon item classes each class levels with (used by the class preset). */
 export const CLASS_WEAPONS: Record<string, string[]> = {
   Warrior: ["One Hand Maces", "Two Hand Maces", "Tower Shields"],
-  Mercenary: ["Crossbows", "Crest Shields", "Targes"],
+  Mercenary: ["Crossbows", "Tower Shields"],
   Ranger: ["Bows", "Quivers"],
   Huntress: ["Spears", "Bucklers"],
   Monk: ["Quarterstaves"],

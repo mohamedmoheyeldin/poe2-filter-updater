@@ -13,7 +13,7 @@ import { ALERT_KEYS, ALERT_PICK, applyTemplate, parseLibPick, RETIRED_LOOK, soun
 import { libraryById } from "./sound-library";
 import { PRICE_KINDS, priceMoves, priceRuleMoves, sheetFor, type PriceRules, type PriceSheet } from "./prices";
 import { byText } from "./order";
-import { SHIELD_CLASSES } from "../shared/lists";
+import { SHIELDS_1_0 as SHIELD_CLASSES } from "../shared/lists";
 
 export interface CustomRule {
   id: string;

@@ -18,10 +18,10 @@
  * Every rule is tagged "$type->.. $tier->.. +rank:X +group:kind": the editor finds rules by type
  * and tier, and a look styles them by kind and rank.
  */
-import { ENDGAME_LEVEL, SHIELD_CLASSES } from "../../shared/lists";
+import { ENDGAME_LEVEL } from "../../shared/lists";
 import { FAMILIES, LEGACY_PREFIX, type Family, type Group, type Rank } from "./dictionary";
 
-export const OWN_BASE_VERSION = "1.2.0";
+export const OWN_BASE_VERSION = "1.2.1";
 export const STRICTNESS_COUNT = 7;
 
 type Action = "Show" | "Hide";
@@ -39,13 +39,9 @@ const RANKS: Rank[] = ["S", "A", "B", "C", "D", "E"];
 const q = (names: string[]) => names.map((n) => `"${n}"`).join(" ");
 const CAMPAIGN = `AreaLevel < ${ENDGAME_LEVEL}`;
 
-/**
- * Equipment item classes of PoE2 1.0 (the game refuses a filter that names a class it doesn't know;
- * 1.0 split "Shields" into three classes and added swords, daggers and traps). New ones are caught
- * by size (see "Other gear"). test/game-names.test.ts checks every class against GAME_CLASSES.
- */
-export const ARMOUR_CLASSES = ["Body Armours", "Helmets", "Gloves", "Boots", ...SHIELD_CLASSES, "Bucklers", "Foci", "Quivers"]; // us-english-ok (game keyword)
-export const WEAPON_CLASSES = ["Bows", "Crossbows", "One Hand Maces", "Two Hand Maces", "One Hand Swords", "Two Hand Swords", "Daggers", "Traps", "Quarterstaves", "Spears", "Sceptres", "Staves", "Wands", "Talismans"];
+/** Equipment item classes in PoE2 1.0 (shields split into Tower Shields, Crest Shields and Targes; swords, daggers and traps added). New ones are caught by size (see "Other gear"). */
+export const ARMOUR_CLASSES = ["Body Armours", "Helmets", "Gloves", "Boots", "Tower Shields", "Crest Shields", "Targes", "Bucklers", "Foci", "Quivers"]; // us-english-ok (game keyword)
+export const WEAPON_CLASSES = ["Bows", "Crossbows", "One Hand Maces", "Two Hand Maces", "Quarterstaves", "Spears", "Sceptres", "Staves", "Wands", "Talismans", "One Hand Swords", "Two Hand Swords", "Daggers", "Traps"];
 export const JEWELRY_CLASSES = ["Rings", "Amulets", "Belts"];
 const GEAR = `Class == ${q([...ARMOUR_CLASSES, ...WEAPON_CLASSES])}`;
 const JEWELRY = `Class == ${q(JEWELRY_CLASSES)}`;

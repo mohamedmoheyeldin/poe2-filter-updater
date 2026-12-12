@@ -2,7 +2,7 @@
  * Preset rules shared by the editor (Presets tab, first-visit questions) and the starter filters
  * the site lists itself (community/listed.ts). Pure: no DOM.
  */
-import { ARMOR_CLASSES, CLASS_WEAPONS, DEFENSES, SHIELD_CLASSES, DEFENSE_NAMES, ENDGAME_LEVEL, type Defense } from "../shared/lists";
+import { ARMOR_CLASSES, CLASS_WEAPONS, DEFENSES, DEFENSE_NAMES, ENDGAME_LEVEL, type Defense } from "../shared/lists";
 import type { CustomRule, Recipe } from "./recipe";
 import type { RGBA } from "./style";
 import { byText } from "./order";
@@ -19,7 +19,7 @@ export function applyClassRule(x: Recipe, c: string): void {
 }
 
 /** Weapons and off-hands for "Your endgame build" (every class's weapons, plus off-hands). */
-export const ENDGAME_GEAR = [...new Set([...WEAPONS, ...SHIELD_CLASSES, "Bucklers", "Foci", "Quivers"])].sort(byText);
+export const ENDGAME_GEAR = [...new Set([...WEAPONS, "Tower Shields", "Crest Shields", "Targes", "Bucklers", "Foci", "Quivers"])].sort(byText);
 
 /**
  * Endgame build preset (areas ENDGAME_LEVEL and up), independent from the campaign class preset: rares of the

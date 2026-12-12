@@ -31,12 +31,20 @@ describe("PoE2 1.0 launch prep", () => {
     expect(out.map((r) => r.conds[0])).toEqual([`Class == "Tower Shields" "Crest Shields" "Targes" "Bows"`, `Class == "Tower Shields" "Crest Shields" "Targes"`]);
   });
 
-  it("keeps the 1.0 weapon classes in whole filters, and never the removed \"Shields\" class", () => {
-    const r: Recipe = { v: 1, base: { level: 3, style: "NORMAL" }, rules: [rule(["Rarity <= Magic", `Class == "Daggers" "Traps" "Shields"`])] };
+  it("applies to whole filters in both layouts", () => {
+    // An item class the game doesn't have is never written, whatever the look.
+    const r: Recipe = { v: 1, base: { level: 3, style: "NORMAL" }, rules: [rule(["Rarity <= Magic", `Class == "Future Glaives" "Laser Swords"`])] };
     for (const look of [undefined, { id: "ember" }]) {
       const { text } = applyRecipe(MINI, { ...r, look }, "x");
-      expect(text).toContain(`Class == "Daggers" "Traps" "Tower Shields" "Crest Shields" "Targes"\n`);
-      expect(text).not.toContain('"Shields"');
+      expect(text).not.toContain('"Future Glaives"');
+      expect(text).not.toContain('"Laser Swords"');
     }
+  });
+
+  it("uses the game's 1.0 item classes: swords, daggers, traps and the three shield classes", () => {
+    const { text } = applyRecipe(MINI, { v: 1, base: { level: 3, style: "NORMAL" }, look: { id: "ember" } }, "x");
+    for (const c of ["One Hand Swords", "Two Hand Swords", "Daggers", "Traps", "Tower Shields", "Crest Shields", "Targes", "Bucklers"]) expect(text).toContain(`"${c}"`);
+    // Early Access's single "Shields" class is gone in 1.0.
+    expect(text).not.toMatch(/"Shields"/);
   });
 });
