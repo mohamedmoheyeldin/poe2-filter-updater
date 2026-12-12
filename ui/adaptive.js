@@ -355,7 +355,8 @@ function renderAdaptive() {
   $("ad-valuables").checked = t.valuables;
   options($("ad-class-choice"), [["auto", "From the game (Auto)"], ...ad.classes.map((c) => [c, `Always ${c}`])], t.class_choice || "auto");
   options($("ad-pin"), [["", "Not pinned: follows your progress"], ...ad.strictness_names.map((n, i) => [i, `Always ${ROMAN[i] || ""} ${n}`])], t.pin === null || t.pin === undefined ? "" : t.pin);
-  const followNames = [...new Set([t.follow, ...chars.filter((c) => c.mine).map((c) => c.name)].filter(Boolean))];
+  // Every character seen in the log (own ones first, as sent), so a missed one can still be picked.
+  const followNames = [...new Set([t.follow, ...chars.map((c) => c.name)].filter(Boolean))];
   options($("ad-follow"), [["", "Whoever levels up"], ...followNames.map((n) => [n, n])], t.follow);
   $("ad-hold").value = t.hold_until_town ? "1" : "0";
   // Sounds: the game's own by default. An extra pack is a choice, because it puts .mp3 files in the game folder.

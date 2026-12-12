@@ -192,16 +192,22 @@ fn returning_veteran_switches_characters() {
     s.up("Leaf", "Druid", 2);
     let d = s.d();
     assert_eq!((d.character.as_str(), d.class.as_str(), d.class_strength), ("Leaf", "Druid", 1));
-    // Back to the veteran without a level-up: the area fits only him.
+    // Back to the veteran without a level-up: the app never guesses who plays (Eldin,
+    // 2026-12-12). The area level still sets the strictness; class rules wait.
     s.session();
     s.area(79);
     let d = s.d();
-    assert_eq!((d.character.as_str(), d.sure, d.phase), ("Vet", Sure::Assumed, Some(5)));
-    assert!(d.status.contains("(assumed)"));
-    // And back to the Druid: the low area fits only her.
+    assert_eq!((d.character.as_str(), d.sure, d.phase, d.class_strength), ("", Sure::Unknown, Some(5), 0));
+    // The player picks the veteran: known at once.
+    pick_character(&mut s.state, "Vet");
+    assert_eq!((s.d().character.as_str(), s.d().sure, s.d().class.as_str()), ("Vet", Sure::Confirmed, "Warrior"));
+    // Or follows one character: known from the login on.
+    s.t.follow = "Leaf".into();
     s.session();
+    assert_eq!((s.d().character.as_str(), s.d().sure), ("Leaf", Sure::Confirmed));
     s.area(3);
     assert_eq!((s.d().character.as_str(), s.d().phase), ("Leaf", Some(0)));
+    s.t.follow.clear();
 }
 
 #[test]
@@ -210,20 +216,16 @@ fn frequent_switching_with_similar_characters_asks_instead_of_guessing() {
     s.session();
     s.area(70);
     s.up("A", "Witch", 72);
-    // A second character the app has never seen, in the same level range: the area still fits A,
-    // so a new name leveling up could be a party member. The app keeps A and lets the player pick.
+    // Every login starts unknown, even when the area fits the last character: no guessing.
     s.session();
     s.area(70);
+    assert_eq!((s.d().character.as_str(), s.d().sure, s.d().class_strength), ("", Sure::Unknown, 0));
+    // A name never seen before that levels up is the player's (Eldin's new Duelist, 2026-12-12,
+    // was taken for a party member).
     s.up("B", "Monk", 72);
-    assert_eq!((s.d().character.as_str(), s.d().sure), ("A", Sure::Assumed));
-    assert!(s.state.names().contains(&"B".to_string()));
-    pick_character(&mut s.state, "B");
-    assert_eq!(s.d().class, "Monk");
-    // Both fit area 71, the last active one (B) is kept as assumed.
-    s.session();
-    s.area(71);
-    assert_eq!((s.d().character.as_str(), s.d().sure), ("B", Sure::Assumed));
-    // A third, low character that fits nothing known: unknown, relaxed, picker.
+    assert_eq!((s.d().character.as_str(), s.d().sure, s.d().class.as_str()), ("B", Sure::Confirmed, "Monk"));
+    assert!(s.state.characters["B"].mine);
+    // Unknown again after the next login; the picker lists both, most recent first.
     s.session();
     s.area(30);
     let d = s.d();
@@ -241,11 +243,16 @@ fn party_members_and_remade_characters() {
     s.up("Me", "Monk", 30);
     s.up("Friend", "Warrior", 31);
     assert_eq!(s.d().character, "Me", "a party member's level-up is not a switch");
-    // Next session, assumed: a stranger's level-up still isn't me.
+    // Next session, nobody known yet: a player who joined the area is a party member, so their
+    // level-up doesn't say who plays.
     s.session();
     s.area(31);
+    s.ev(Event::Joined("Friend".into()));
     s.up("Friend", "Warrior", 32);
-    assert_eq!(s.d().character, "Me");
+    assert_eq!((s.d().character.as_str(), s.d().sure), ("", Sure::Unknown));
+    s.up("Me", "Monk", 31);
+    assert_eq!((s.d().character.as_str(), s.d().sure), ("Me", Sure::Confirmed));
+    assert!(!s.state.characters["Friend"].mine);
     // Follow one character: only that name counts.
     s.t.follow = "Me".into();
     s.session();

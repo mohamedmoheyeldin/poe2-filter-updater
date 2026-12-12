@@ -240,6 +240,22 @@ struct Memory {
     looks: BTreeMap<String, String>,
     /// The files of the other looks in use (look -> its file), kept up to date beside the current one.
     others: BTreeMap<String, FileRec>,
+    /// One-time repairs done on this memory (see `heal`).
+    healed: u8,
+}
+
+/// Before Beta V13 a brand-new character that leveled up while an old one was only assumed was
+/// taken for a party member and never listed under "Follow a character" (PoE2 1.0 also changed the
+/// name-screen line the app used to notice new characters). Once: every remembered character
+/// counts as the player's again. A real party member's level-up still can't take over a confirmed
+/// character, and the player can pick or forget any name.
+fn heal(m: &mut Memory) {
+    if m.healed < 1 {
+        for c in m.state.characters.values_mut() {
+            c.mine = true;
+        }
+        m.healed = 1;
+    }
 }
 
 /// One Adaptive file that is not the current one: what it holds and how it was built.
@@ -300,13 +316,14 @@ impl Memory {
 }
 
 fn memory() -> Memory {
-    if let Some(m) = fs::read(data_dir().join("adaptive.json")).ok().and_then(|b| serde_json::from_slice(&b).ok()) {
+    if let Some(mut m) = fs::read(data_dir().join("adaptive.json")).ok().and_then(|b| serde_json::from_slice::<Memory>(&b).ok()) {
+        heal(&mut m);
         return m;
     }
     // LootSync's memory: keep the file it wrote, so it is still ours to replace or remove.
     let old: Value = fs::read(data_dir().join("match.json")).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
     let list = |k: &str| old.get(k).and_then(Value::as_array).map(|a| a.iter().filter_map(|v| v.as_str().map(String::from)).collect()).unwrap_or_default();
-    Memory { file: old.get("file").and_then(Value::as_str).unwrap_or("").to_string(), written: list("written"), ..Default::default() }
+    Memory { file: old.get("file").and_then(Value::as_str).unwrap_or("").to_string(), written: list("written"), healed: 1, ..Default::default() }
 }
 
 fn save_memory(m: &Memory) {
@@ -757,7 +774,7 @@ pub fn remove_files(forget: bool) -> Vec<String> {
         let _ = fs::remove_dir_all(data_dir().join("adaptive-cache"));
         let _ = fs::remove_dir_all(data_dir().join("adaptive-backups"));
     } else {
-        mem = Memory { state: mem.state, looks: mem.looks, ..Default::default() };
+        mem = Memory { state: mem.state, looks: mem.looks, healed: mem.healed, ..Default::default() };
         save_memory(&mem);
     }
     removed
