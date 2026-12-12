@@ -15,6 +15,10 @@ How this file is written (scripts/changelog.mjs reads it; `node scripts/changelo
 
 ## Unreleased
 
+### Added
+
+- [App] Adaptive Filtering: "Add a character" and "Remove" next to Follow a character. The game names a character in its log only when it levels up, so characters that haven't leveled lately were missing from the list, and deleted ones stayed. Add them with their name, class and level, and remove deleted ones.
+
 ## Beta V14 - 2026-12-12
 <!-- build: 0.15.0 -->
 

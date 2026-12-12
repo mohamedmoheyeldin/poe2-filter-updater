@@ -392,6 +392,12 @@ function renderAdaptive() {
   // Every character seen in the log (own ones first, as sent), so a missed one can still be picked.
   const followNames = [...new Set([t.follow, ...chars.map((c) => c.name)].filter(Boolean))];
   options($("ad-follow"), [["", "Whoever levels up"], ...followNames.map((n) => [n, n])], t.follow);
+  // "Remove" acts on the character chosen in that list.
+  const rm = $("ad-remove");
+  rm.disabled = !t.follow;
+  rm.textContent = t.follow ? `Remove ${t.follow}` : "Remove";
+  rm.title = t.follow ? "" : "Choose a character in Follow a character first";
+  if (!$("ad-add-class").options.length) options($("ad-add-class"), [["", "Choose one"], ...(ad.character_classes || ad.classes.map((c) => [c, c]))], "");
   $("ad-hold").value = t.hold_until_town ? "1" : "0";
   // Sounds: ONE choice, in two groups. The game's own sounds are the default; a custom pack is a
   // choice, because it puts .mp3 files in the game folder (PC only).
@@ -539,7 +545,7 @@ async function adLookup() {
 
 async function adCharacter(action, name, intensity = null, pin = null, look = null) {
   try {
-    await invoke("adaptive_character", { action, name, intensity, pin, look });
+    await invoke("adaptive_character", { action, name, intensity, pin, look, class: null, level: null });
     adMsg(action === "forget" ? `Forgot ${name}.` : action === "pick" ? `Now following ${name}.` : `Saved for ${name}.`, "ok");
     setTimeout(adRefresh, 3500); // the watcher picks it up on its next look
   } catch (e) { adMsg(String(e), "bad"); }
@@ -624,6 +630,35 @@ async function setupAdaptive() {
   $("ad-class-choice").addEventListener("change", (e) => adEdit((s) => { s.tuning.class_choice = e.target.value; }));
   $("ad-pin").addEventListener("change", (e) => adEdit((s) => { s.tuning.pin = e.target.value === "" ? null : Number(e.target.value); }));
   $("ad-follow").addEventListener("change", (e) => adEdit((s) => { s.tuning.follow = e.target.value; }));
+  // Add a character by hand: the game names a character in its log only when it levels up.
+  const addForm = $("ad-add-form");
+  const showAdd = (open) => {
+    addForm.hidden = !open;
+    $("ad-add-open").setAttribute("aria-expanded", String(open));
+    if (open) $("ad-add-name").focus();
+  };
+  $("ad-add-open").addEventListener("click", () => showAdd(addForm.hidden));
+  $("ad-add-cancel").addEventListener("click", () => showAdd(false));
+  addForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = $("ad-add-name").value.trim();
+    const cls = $("ad-add-class").value;
+    const level = Number($("ad-add-level").value);
+    try {
+      await invoke("adaptive_character", { action: "add", name, intensity: null, pin: null, look: null, class: cls, level });
+      adMsg(`Added ${name}. Choose it in Follow a character to use its class right away.`, "ok");
+      addForm.reset();
+      showAdd(false);
+      setTimeout(adRefresh, 3500); // the watcher picks it up on its next look
+    } catch (err) { adMsg(String(err), "bad"); }
+  });
+  // Remove the chosen character: forgotten, and the list follows whoever levels up again.
+  $("ad-remove").addEventListener("click", async () => {
+    const name = (draft || ad.settings).tuning.follow;
+    if (!name) return;
+    adEdit((s) => { s.tuning.follow = ""; });
+    await adCharacter("forget", name);
+  });
   $("ad-hold").addEventListener("change", (e) => adEdit((s) => { s.tuning.hold_until_town = e.target.value === "1"; }));
   $("ad-sounds").addEventListener("change", (e) => adEdit((s) => { Object.assign(s, soundChoice(e.target.value)); }));
   $("ad-text-size").addEventListener("change", (e) => adEdit((s) => { s.text_size = e.target.value; }));

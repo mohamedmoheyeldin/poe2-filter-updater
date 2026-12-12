@@ -1048,6 +1048,8 @@ struct AdaptiveView {
     intensity_names: Vec<String>,
     strictness_names: Vec<String>,
     classes: Vec<String>,
+    /// For "Add a character": (value, label) pairs, classes then ascendancies.
+    character_classes: Vec<(String, String)>,
     item_classes: Vec<String>,
     reload_path: String,
     why_no_reload: &'static str,
@@ -1065,6 +1067,7 @@ fn adaptive_view_now() -> AdaptiveView {
         intensity_names: pack.intensity.names.clone(),
         strictness_names: pack.strictness_names.clone(),
         classes: adaptive::class_names(&pack),
+        character_classes: adaptive::character_classes(&pack),
         item_classes: adaptive::item_classes(&pack),
         reload_path: pack.texts.reload_path.clone(),
         why_no_reload: adaptive::WHY_NO_RELOAD,
@@ -1107,10 +1110,18 @@ async fn adaptive_save(settings: adaptive::AdaptiveSettings) -> Result<AdaptiveV
 
 /// The character picker: "this is my character", "forget this one", or its own intensity / pin.
 #[tauri::command]
-fn adaptive_character(action: String, name: String, intensity: Option<u8>, pin: Option<u8>, look: Option<String>) -> Result<(), String> {
+fn adaptive_character(action: String, name: String, intensity: Option<u8>, pin: Option<u8>, look: Option<String>, class: Option<String>, level: Option<u32>) -> Result<(), String> {
     let name: String = name.chars().take(64).collect();
     adaptive::ask(match action.as_str() {
         "pick" => adaptive::Ask::Pick(name),
+        "add" => {
+            let class = class.unwrap_or_default();
+            let level = level.unwrap_or(0);
+            if !poe2filters_adaptive::engine::add_character(&adaptive::pack(), &mut Default::default(), &name, &class, level, 0) {
+                return Err("Type the name as the game shows it (letters, numbers, _), pick a class and a level from 1 to 100.".into());
+            }
+            adaptive::Ask::Add { name, class, level }
+        }
         "forget" => adaptive::Ask::Forget(name),
         // A character's own filter: a look id, "filter:<id>" or "code:<share code>"; "" = the main one.
         "look" => adaptive::Ask::Look { name, look: look.unwrap_or_default().chars().filter(|c| c.is_ascii_alphanumeric() || matches!(c, ':' | '-' | '_')).take(80).collect() },

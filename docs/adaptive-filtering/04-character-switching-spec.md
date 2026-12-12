@@ -25,6 +25,10 @@ The app never guesses who plays (Eldin, 2026-12-12). Only a level-up line or the
    every character seen in the log. With "Follow one character" set, that character is `confirmed` at once
    (the player's own word). Hysteresis counters and the party list reset.
 3. **Picker** → the chosen character becomes `confirmed` until the next boundary.
+   **Add a character** (name, class or ascendancy, level, typed by the player) → remembered as the player's,
+   not active. The game names a character only in a level-up line, so a high-level character can stay out
+   of the list for hours; the player's own word fills the gap. **Remove** forgets one (the game logs nothing
+   when a character is deleted).
 4. Every switch regenerates immediately (no cooldown).
 5. `assumed` is no longer produced (kept in the format so older `adaptive.json` files load).
 

@@ -248,6 +248,23 @@ fn start_session(state: &mut State, follow: &str) {
     }
 }
 
+/// The player added a character by hand (name and class as the game shows them): their own word,
+/// for characters the log hasn't named yet (the game names one only when it levels up).
+/// Returns false when the name or class isn't valid. A character already known keeps its record.
+pub fn add_character(pack: &Pack, state: &mut State, name: &str, shown: &str, level: u32, now: u64) -> bool {
+    let name = name.trim();
+    let valid_name = !name.is_empty() && name.chars().count() <= 64 && name.chars().all(|c| c.is_alphanumeric() || c == '_');
+    let Some(profile) = pack.profile(shown.trim()) else { return false };
+    if !valid_name || !(1..=100).contains(&level) {
+        return false;
+    }
+    if !state.characters.contains_key(name) {
+        let shown = profile.ascendancy.unwrap_or(profile.class);
+        state.characters.insert(name.to_string(), Character { shown, level, last_seen: now, mine: true, ..Default::default() });
+    }
+    true
+}
+
 /// The player picked a character by hand.
 pub fn pick_character(state: &mut State, name: &str) {
     if state.characters.contains_key(name) {

@@ -429,6 +429,13 @@ pub fn class_names(pack: &Pack) -> Vec<String> {
     pack.classes.keys().cloned().collect()
 }
 
+/// What "Add a character" offers: every class, then every ascendancy as "Ascendancy (Class)".
+pub fn character_classes(pack: &Pack) -> Vec<(String, String)> {
+    let mut v: Vec<(String, String)> = pack.classes.keys().map(|c| (c.clone(), c.clone())).collect();
+    v.extend(pack.ascendancies.iter().map(|(a, x)| (a.clone(), format!("{a} ({})", x.class))));
+    v
+}
+
 /// Item classes the "Would this show?" lookup offers: the ones Class Awareness can touch.
 pub fn item_classes(pack: &Pack) -> Vec<String> {
     pack.defence_classes.iter().chain(pack.weapon_classes.iter()).cloned().collect()
@@ -982,6 +989,8 @@ static ASKED: Mutex<Vec<Ask>> = Mutex::new(Vec::new());
 
 pub enum Ask {
     Pick(String),
+    /// A character the player typed in: name, class or ascendancy, level.
+    Add { name: String, class: String, level: u32 },
     Forget(String),
     /// Per-character intensity and pin.
     Character { name: String, intensity: Option<u8>, pin: Option<u8> },
@@ -1167,6 +1176,9 @@ fn watch() {
             changed = true;
             match a {
                 Ask::Pick(name) => engine::engine::pick_character(&mut mem.state, &name),
+                Ask::Add { name, class, level } => {
+                    engine::engine::add_character(&pk, &mut mem.state, &name, &class, level, now);
+                }
                 Ask::Forget(name) => {
                     mem.state.forget(&name);
                     mem.looks.remove(&name);
@@ -1355,6 +1367,14 @@ mod tests {
         m.state.characters.insert("Friend".into(), engine::Character { shown: "Monk".into(), level: 30, ..Default::default() });
         heal(&mut m);
         assert!(!m.state.characters["Friend"].mine);
+    }
+
+    #[test]
+    fn add_a_character_offers_every_class_and_ascendancy() {
+        let v = character_classes(&Pack::bundled());
+        assert!(v.contains(&("Duelist".to_string(), "Duelist".to_string())));
+        assert!(v.contains(&("Oracle".to_string(), "Oracle (Druid)".to_string())));
+        assert!(v.iter().position(|(c, _)| c == "Warrior") < v.iter().position(|(c, _)| c == "Oracle"));
     }
 
     #[test]

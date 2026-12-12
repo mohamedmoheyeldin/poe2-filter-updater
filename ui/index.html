@@ -117,6 +117,19 @@
             <label>Sounds<select id="ad-sounds" aria-describedby="ad-sounds-hint"></select></label>
             <label>Text size of item labels<select id="ad-text-size" aria-describedby="ad-size-hint"><option value="">Standard (the filter's own)</option><option value="small">Small</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></label>
           </div>
+          <div class="ad-chars" id="ad-chars">
+            <p class="hint">Characters show up here once they level up while the game is running. Add any others yourself, and remove ones you deleted.</p>
+            <div class="ad-chars-row">
+              <button class="btn small" id="ad-add-open" type="button" aria-expanded="false" aria-controls="ad-add-form">Add a character</button>
+              <button class="btn small" id="ad-remove" type="button">Remove</button>
+            </div>
+            <form class="match-grid ad-add-form" id="ad-add-form" hidden>
+              <label>Name, as the game shows it<input id="ad-add-name" type="text" maxlength="64" autocomplete="off" spellcheck="false" required></label>
+              <label>Class or ascendancy<select id="ad-add-class" required></select></label>
+              <label>Level<input id="ad-add-level" type="number" min="1" max="100" step="1" required></label>
+              <div class="ad-chars-row wide"><button class="btn small primary" type="submit">Add</button><button class="btn small" id="ad-add-cancel" type="button">Cancel</button></div>
+            </form>
+          </div>
           <p class="hint" id="ad-sounds-hint"></p>
           <p class="hint" id="ad-size-hint">Text size: how big the name tags of items on the ground are. Standard is the size the filter was designed with; Small, Large and Extra large make every tag smaller or bigger, within what the game allows. It applies to every Adaptive file.</p>
 

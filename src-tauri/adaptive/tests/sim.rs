@@ -4,7 +4,7 @@
 //! The engine run as a pure module: real log samples, simulated playthroughs and the full
 //! matrix of class x intensity x phase x toggles, before and after it is wired into the app.
 
-use poe2filters_adaptive::engine::pick_character;
+use poe2filters_adaptive::engine::{add_character, pick_character};
 use poe2filters_adaptive::*;
 
 const REAL: &str = include_str!("fixtures/real-2026-12-09.txt");
@@ -233,6 +233,34 @@ fn frequent_switching_with_similar_characters_asks_instead_of_guessing() {
     assert_eq!(s.state.names(), vec!["B".to_string(), "A".to_string()]);
     pick_character(&mut s.state, "A");
     assert_eq!((s.d().character.as_str(), s.d().sure, s.d().class.as_str()), ("A", Sure::Confirmed, "Witch"));
+}
+
+#[test]
+fn characters_added_by_hand() {
+    let mut s = Sim::new(1);
+    // The game names a character only when it levels up: a level 91 Oracle may not level for hours.
+    assert!(add_character(&s.pack, &mut s.state, "EldinThorncaller", "Oracle", 91, 1));
+    let c = &s.state.characters["EldinThorncaller"];
+    assert_eq!((c.shown.as_str(), c.level, c.mine), ("Oracle", 91, true));
+    // A class works too, and its name as the game writes it is kept.
+    assert!(add_character(&s.pack, &mut s.state, "Storm_Waver", "sorceress", 90, 1));
+    assert_eq!(s.state.characters["Storm_Waver"].shown, "Sorceress");
+    // Nothing is guessed: added is not playing. Following it makes it known at login.
+    s.session();
+    assert_eq!(s.d().sure, Sure::Unknown);
+    s.t.follow = "EldinThorncaller".into();
+    s.session();
+    assert_eq!((s.d().character.as_str(), s.d().sure, s.d().ascendancy.as_str()), ("EldinThorncaller", Sure::Confirmed, "Oracle"));
+    // Bad input is refused; a known character keeps its record.
+    assert!(!add_character(&s.pack, &mut s.state, "Two Words", "Monk", 5, 1));
+    assert!(!add_character(&s.pack, &mut s.state, "X", "Pirate", 5, 1));
+    assert!(!add_character(&s.pack, &mut s.state, "X", "Monk", 0, 1));
+    assert!(!add_character(&s.pack, &mut s.state, "", "Monk", 5, 1));
+    assert!(add_character(&s.pack, &mut s.state, "EldinThorncaller", "Monk", 3, 1));
+    assert_eq!(s.state.characters["EldinThorncaller"].level, 91);
+    // Removed (deleted in the game): gone from the list.
+    s.state.forget("Storm_Waver");
+    assert!(!s.state.names().contains(&"Storm_Waver".to_string()));
 }
 
 #[test]
