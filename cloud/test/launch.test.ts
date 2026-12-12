@@ -25,12 +25,18 @@ describe("PoE2 1.0 launch prep", () => {
     expect(out[1].conds).toEqual(["Rarity == Rare"]);
   });
 
-  it("applies to whole filters in both layouts", () => {
-    const r: Recipe = { v: 1, base: { level: 3, style: "NORMAL" }, rules: [rule(["Rarity <= Magic", `Class == "Daggers" "Traps"`])] };
+  it("turns a saved rule's old \"Shields\" class into the three 1.0 shield classes", () => {
+    const base = `Show\n\tClass == "Tower Shields" "Crest Shields" "Targes" "Bows"\n`;
+    const out = fitClasses([rule([`Class == "Shields" "Bows"`]), rule([`Class == "Shields"`])], base);
+    expect(out.map((r) => r.conds[0])).toEqual([`Class == "Tower Shields" "Crest Shields" "Targes" "Bows"`, `Class == "Tower Shields" "Crest Shields" "Targes"`]);
+  });
+
+  it("keeps the 1.0 weapon classes in whole filters, and never the removed \"Shields\" class", () => {
+    const r: Recipe = { v: 1, base: { level: 3, style: "NORMAL" }, rules: [rule(["Rarity <= Magic", `Class == "Daggers" "Traps" "Shields"`])] };
     for (const look of [undefined, { id: "ember" }]) {
       const { text } = applyRecipe(MINI, { ...r, look }, "x");
-      expect(text).not.toContain('"Daggers"');
-      expect(text).not.toContain('"Traps"');
+      expect(text).toContain(`Class == "Daggers" "Traps" "Tower Shields" "Crest Shields" "Targes"\n`);
+      expect(text).not.toContain('"Shields"');
     }
   });
 });

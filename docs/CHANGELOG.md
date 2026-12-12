@@ -15,6 +15,16 @@ How this file is written (scripts/changelog.mjs reads it; `node scripts/changelo
 
 ## Unreleased
 
+### Fixed
+
+- [Filters] [App] Every filter loads again in Path of Exile 2 1.0. The game split shields into Tower Shields, Crest Shields and Targes and removed or renamed some items, and it refuses a whole filter that names one of the old ones. All filters (every look, strictness, class and sound choice, plus Adaptive Filtering in the app) now use the 1.0 names, and an automatic check stops any filter with an unknown name from going out.
+
+### Filters & data packs
+
+- [Filters] One Hand Swords, Two Hand Swords, Daggers, Traps and the three new shield types are treated like all other gear, and Duelist and Shadow filters keep their own weapons.
+- [Filters] New: the 1.0 league's castle treasury materials (irons, golds, hides, bloodvials, Raw Bloodstone, Mark of Silas) get their own tiers, and pinnacle keys and Expedition logbooks always show.
+- [Data] Adaptive Filtering knows the 1.0 weapon and shield types, and the Duelist's and Shadow's weapons.
+
 ## Beta V12 - 2026-12-11
 <!-- build: 0.14.0 -->
 
