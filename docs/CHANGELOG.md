@@ -15,6 +15,10 @@ How this file is written (scripts/changelog.mjs reads it; `node scripts/changelo
 
 ## Unreleased
 
+### Changed
+
+- [Website] The Path of Exile 2 1.0 note on the home page now says every filter supports 1.0 and the new Duelist and Shadow classes, with a link to report any problem.
+
 ### Fixed
 
 - [Website] [App] Duelist and Shadow filters can be picked and downloaded on the site and in the app. Since 1.0 came out they were refused as an unknown class.
