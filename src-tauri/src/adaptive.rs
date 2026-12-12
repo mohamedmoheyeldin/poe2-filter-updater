@@ -1333,6 +1333,21 @@ mod tests {
     }
 
     #[test]
+    fn characters_once_taken_for_party_members_are_repaired_once() {
+        let mut m: Memory = serde_json::from_value(serde_json::json!({
+            "state": { "characters": { "Steelgrudge": { "shown": "Duelist", "level": 10, "mine": false } } }
+        }))
+        .unwrap();
+        heal(&mut m);
+        assert!(m.state.characters["Steelgrudge"].mine);
+        assert_eq!(m.healed, 1);
+        // Later party members stay party members: the repair runs only once.
+        m.state.characters.insert("Friend".into(), engine::Character { shown: "Monk".into(), level: 30, ..Default::default() });
+        heal(&mut m);
+        assert!(!m.state.characters["Friend"].mine);
+    }
+
+    #[test]
     fn adaptive_file_is_named_auto() {
         assert_eq!(auto_name("Frostbound Strict (Monk)"), "Frostbound Auto");
         assert_eq!(auto_name("Frostbound Torch (Monk)"), "Frostbound Auto");
